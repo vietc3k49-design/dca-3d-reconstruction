@@ -1,0 +1,512 @@
+{
+  "pipeline": "stage5_mesh_export",
+  "passed": true,
+  "gates": {
+    "glb_strict_gltf2_valid": true,
+    "modular_node_coverage_ge_90pct": true,
+    "paper3_dca_monotonic_verified": true,
+    "bottom_caps_closed_ok": true,
+    "quad_obj_export_valid": true,
+    "zero_nan_or_degenerate_geometry": true,
+    "mesh_multiview_alpha_iou_ge_0_88": true
+  },
+  "coverage": {
+    "objects_with_mesh": 205,
+    "total_stage4_objects": 205,
+    "coverage_pct": 100.0
+  },
+  "nan_total": 0,
+  "degenerate_tri_total": 0,
+  "glb_check": {
+    "passed": true,
+    "khronos_valid": true,
+    "trimesh_valid": true,
+    "trimesh_geom_count": 205,
+    "file_mb": 24.849,
+    "node_count": 205,
+    "mesh_count": 205,
+    "total_vertices": 245920,
+    "total_faces": 113890,
+    "nan_count": 0,
+    "degenerate_tri_count": 0,
+    "errors": []
+  },
+  "quad_obj_check": {
+    "passed": true,
+    "obj_exists": true,
+    "mtl_exists": true,
+    "mtl_name": "lowpoly_city_quad.mtl",
+    "file_mb": 26.396,
+    "vertex_count": 245920,
+    "vt_count": 245920,
+    "vn_count": 245920,
+    "object_groups": 205,
+    "quad_faces": 13017,
+    "tri_faces": 87856,
+    "ngon_faces": 0,
+    "quad_face_pct": 12.9,
+    "nan_count": 0,
+    "errors": []
+  },
+  "per_object_exports": {
+    "glb_count": 205,
+    "glb_valid_count": 205,
+    "glb_total_mb": 20.562,
+    "obj_count": 205,
+    "obj_valid_count": 205,
+    "obj_total_mb": 24.612,
+    "invalid_file_count": 0,
+    "invalid_files": [],
+    "all_valid": true
+  },
+  "splat_to_mesh_error": {
+    "active_splats": 117929,
+    "total_splats": 242015,
+    "mesh_surface_samples": 200000,
+    "D_xz": 0.956627,
+    "norm_scale": 2.946204,
+    "median_dist_yup": 0.009258,
+    "p90_dist_yup": 0.023251,
+    "mean_dist_yup": 0.012732,
+    "median_pct_dxz": 0.9678,
+    "p90_pct_dxz": 2.4305,
+    "mesh_to_splat_median_yup": 0.013314,
+    "mesh_to_splat_p90_yup": 0.051835,
+    "pack_nan_count": 0,
+    "pack_degenerate_tri_count": 0
+  },
+  "photometric_50views": {
+    "render_res": 768,
+    "ssaa": 2,
+    "flip_v_applied": false,
+    "elapsed_s": 11.959,
+    "overall": {
+      "n_views": 50,
+      "mean_psnr_db": 22.6605,
+      "min_psnr_db": 18.8953,
+      "max_psnr_db": 25.9284,
+      "mean_ssim": 0.79499,
+      "mean_alpha_iou": 0.97497
+    },
+    "overview": {
+      "n_views": 30,
+      "mean_psnr_db": 24.2999,
+      "min_psnr_db": 23.12,
+      "max_psnr_db": 25.9284,
+      "mean_ssim": 0.85933,
+      "mean_alpha_iou": 0.96685
+    },
+    "closeup": {
+      "n_views": 20,
+      "mean_psnr_db": 20.2013,
+      "min_psnr_db": 18.8953,
+      "max_psnr_db": 22.2569,
+      "mean_ssim": 0.69847,
+      "mean_alpha_iou": 0.98713
+    },
+    "per_view": [
+      {
+        "view_idx": 0,
+        "name": "view_000_tierA_mid_full_el+28_az000.png",
+        "split": "overview",
+        "psnr_db": 23.5131,
+        "ssim": 0.85166,
+        "alpha_iou": 0.95464
+      },
+      {
+        "view_idx": 1,
+        "name": "view_001_tierA_mid_full_el+28_az030.png",
+        "split": "overview",
+        "psnr_db": 23.6791,
+        "ssim": 0.85526,
+        "alpha_iou": 0.95845
+      },
+      {
+        "view_idx": 2,
+        "name": "view_002_tierA_mid_full_el+28_az060.png",
+        "split": "overview",
+        "psnr_db": 23.865,
+        "ssim": 0.86352,
+        "alpha_iou": 0.95978
+      },
+      {
+        "view_idx": 3,
+        "name": "view_003_tierA_mid_full_el+28_az090.png",
+        "split": "overview",
+        "psnr_db": 24.555,
+        "ssim": 0.86264,
+        "alpha_iou": 0.97376
+      },
+      {
+        "view_idx": 4,
+        "name": "view_004_tierA_mid_full_el+28_az120.png",
+        "split": "overview",
+        "psnr_db": 24.8744,
+        "ssim": 0.86585,
+        "alpha_iou": 0.97119
+      },
+      {
+        "view_idx": 5,
+        "name": "view_005_tierA_mid_full_el+28_az150.png",
+        "split": "overview",
+        "psnr_db": 24.7696,
+        "ssim": 0.86035,
+        "alpha_iou": 0.97271
+      },
+      {
+        "view_idx": 6,
+        "name": "view_006_tierA_mid_full_el+28_az180.png",
+        "split": "overview",
+        "psnr_db": 25.1052,
+        "ssim": 0.87466,
+        "alpha_iou": 0.97031
+      },
+      {
+        "view_idx": 7,
+        "name": "view_007_tierA_mid_full_el+28_az210.png",
+        "split": "overview",
+        "psnr_db": 24.5943,
+        "ssim": 0.86395,
+        "alpha_iou": 0.97249
+      },
+      {
+        "view_idx": 8,
+        "name": "view_008_tierA_mid_full_el+28_az240.png",
+        "split": "overview",
+        "psnr_db": 24.1356,
+        "ssim": 0.85455,
+        "alpha_iou": 0.96852
+      },
+      {
+        "view_idx": 9,
+        "name": "view_009_tierA_mid_full_el+28_az270.png",
+        "split": "overview",
+        "psnr_db": 23.8215,
+        "ssim": 0.8494,
+        "alpha_iou": 0.96489
+      },
+      {
+        "view_idx": 10,
+        "name": "view_010_tierA_mid_full_el+28_az300.png",
+        "split": "overview",
+        "psnr_db": 23.5611,
+        "ssim": 0.84929,
+        "alpha_iou": 0.96213
+      },
+      {
+        "view_idx": 11,
+        "name": "view_011_tierA_mid_full_el+28_az330.png",
+        "split": "overview",
+        "psnr_db": 23.8315,
+        "ssim": 0.85853,
+        "alpha_iou": 0.95617
+      },
+      {
+        "view_idx": 12,
+        "name": "view_012_tierB_low_full_el+14_az015.png",
+        "split": "overview",
+        "psnr_db": 24.408,
+        "ssim": 0.88644,
+        "alpha_iou": 0.94081
+      },
+      {
+        "view_idx": 13,
+        "name": "view_013_tierB_low_full_el+14_az060.png",
+        "split": "overview",
+        "psnr_db": 24.6891,
+        "ssim": 0.89428,
+        "alpha_iou": 0.94207
+      },
+      {
+        "view_idx": 14,
+        "name": "view_014_tierB_low_full_el+14_az105.png",
+        "split": "overview",
+        "psnr_db": 25.4,
+        "ssim": 0.90023,
+        "alpha_iou": 0.94403
+      },
+      {
+        "view_idx": 15,
+        "name": "view_015_tierB_low_full_el+14_az150.png",
+        "split": "overview",
+        "psnr_db": 25.7125,
+        "ssim": 0.89737,
+        "alpha_iou": 0.95477
+      },
+      {
+        "view_idx": 16,
+        "name": "view_016_tierB_low_full_el+14_az195.png",
+        "split": "overview",
+        "psnr_db": 25.9284,
+        "ssim": 0.90705,
+        "alpha_iou": 0.95579
+      },
+      {
+        "view_idx": 17,
+        "name": "view_017_tierB_low_full_el+14_az240.png",
+        "split": "overview",
+        "psnr_db": 25.4502,
+        "ssim": 0.89786,
+        "alpha_iou": 0.94178
+      },
+      {
+        "view_idx": 18,
+        "name": "view_018_tierB_low_full_el+14_az285.png",
+        "split": "overview",
+        "psnr_db": 25.5047,
+        "ssim": 0.89734,
+        "alpha_iou": 0.95706
+      },
+      {
+        "view_idx": 19,
+        "name": "view_019_tierB_low_full_el+14_az330.png",
+        "split": "overview",
+        "psnr_db": 24.7785,
+        "ssim": 0.89375,
+        "alpha_iou": 0.95659
+      },
+      {
+        "view_idx": 20,
+        "name": "view_020_tierC_high_full_el+52_az022.png",
+        "split": "overview",
+        "psnr_db": 23.5053,
+        "ssim": 0.8347,
+        "alpha_iou": 0.97546
+      },
+      {
+        "view_idx": 21,
+        "name": "view_021_tierC_high_full_el+52_az068.png",
+        "split": "overview",
+        "psnr_db": 23.7528,
+        "ssim": 0.84509,
+        "alpha_iou": 0.97588
+      },
+      {
+        "view_idx": 22,
+        "name": "view_022_tierC_high_full_el+52_az112.png",
+        "split": "overview",
+        "psnr_db": 24.1503,
+        "ssim": 0.8417,
+        "alpha_iou": 0.98123
+      },
+      {
+        "view_idx": 23,
+        "name": "view_023_tierC_high_full_el+52_az158.png",
+        "split": "overview",
+        "psnr_db": 24.0687,
+        "ssim": 0.83772,
+        "alpha_iou": 0.98173
+      },
+      {
+        "view_idx": 24,
+        "name": "view_024_tierC_high_full_el+52_az202.png",
+        "split": "overview",
+        "psnr_db": 23.5362,
+        "ssim": 0.82488,
+        "alpha_iou": 0.97784
+      },
+      {
+        "view_idx": 25,
+        "name": "view_025_tierC_high_full_el+52_az248.png",
+        "split": "overview",
+        "psnr_db": 23.12,
+        "ssim": 0.81454,
+        "alpha_iou": 0.98352
+      },
+      {
+        "view_idx": 26,
+        "name": "view_026_tierC_high_full_el+52_az292.png",
+        "split": "overview",
+        "psnr_db": 23.1537,
+        "ssim": 0.82077,
+        "alpha_iou": 0.98436
+      },
+      {
+        "view_idx": 27,
+        "name": "view_027_tierC_high_full_el+52_az338.png",
+        "split": "overview",
+        "psnr_db": 23.6791,
+        "ssim": 0.84134,
+        "alpha_iou": 0.97842
+      },
+      {
+        "view_idx": 28,
+        "name": "view_028_tierC_high_full_el+76_az000.png",
+        "split": "overview",
+        "psnr_db": 23.9919,
+        "ssim": 0.82032,
+        "alpha_iou": 0.99467
+      },
+      {
+        "view_idx": 29,
+        "name": "view_029_tierC_high_full_el+76_az180.png",
+        "split": "overview",
+        "psnr_db": 23.8616,
+        "ssim": 0.81491,
+        "alpha_iou": 0.9946
+      },
+      {
+        "view_idx": 30,
+        "name": "view_036_tierE_closeup_quad_NE_el+34_az025.png",
+        "split": "closeup",
+        "psnr_db": 20.0393,
+        "ssim": 0.71617,
+        "alpha_iou": 0.99043
+      },
+      {
+        "view_idx": 31,
+        "name": "view_037_tierE_closeup_quad_NE_el+19_az139.png",
+        "split": "closeup",
+        "psnr_db": 19.1025,
+        "ssim": 0.69078,
+        "alpha_iou": 0.99047
+      },
+      {
+        "view_idx": 32,
+        "name": "view_038_tierE_closeup_quad_NE_el+34_az205.png",
+        "split": "closeup",
+        "psnr_db": 19.8141,
+        "ssim": 0.68273,
+        "alpha_iou": 0.98593
+      },
+      {
+        "view_idx": 33,
+        "name": "view_039_tierE_closeup_quad_NE_el+50_az295.png",
+        "split": "closeup",
+        "psnr_db": 19.3617,
+        "ssim": 0.6393,
+        "alpha_iou": 0.98717
+      },
+      {
+        "view_idx": 34,
+        "name": "view_040_tierE_closeup_quad_NW_el+34_az045.png",
+        "split": "closeup",
+        "psnr_db": 19.2507,
+        "ssim": 0.6733,
+        "alpha_iou": 0.962
+      },
+      {
+        "view_idx": 35,
+        "name": "view_041_tierE_closeup_quad_NW_el+50_az135.png",
+        "split": "closeup",
+        "psnr_db": 20.2781,
+        "ssim": 0.7107,
+        "alpha_iou": 0.99533
+      },
+      {
+        "view_idx": 36,
+        "name": "view_042_tierE_closeup_quad_NW_el+19_az211.png",
+        "split": "closeup",
+        "psnr_db": 18.8953,
+        "ssim": 0.68077,
+        "alpha_iou": 0.98915
+      },
+      {
+        "view_idx": 37,
+        "name": "view_043_tierE_closeup_quad_NW_el+50_az315.png",
+        "split": "closeup",
+        "psnr_db": 20.2804,
+        "ssim": 0.67717,
+        "alpha_iou": 0.99356
+      },
+      {
+        "view_idx": 38,
+        "name": "view_044_tierE_closeup_quad_SW_el+34_az065.png",
+        "split": "closeup",
+        "psnr_db": 20.8764,
+        "ssim": 0.75065,
+        "alpha_iou": 0.9573
+      },
+      {
+        "view_idx": 39,
+        "name": "view_045_tierE_closeup_quad_SW_el+50_az155.png",
+        "split": "closeup",
+        "psnr_db": 21.5404,
+        "ssim": 0.74203,
+        "alpha_iou": 0.99402
+      },
+      {
+        "view_idx": 40,
+        "name": "view_046_tierE_closeup_quad_SW_el+19_az221.png",
+        "split": "closeup",
+        "psnr_db": 21.7172,
+        "ssim": 0.76592,
+        "alpha_iou": 0.9918
+      },
+      {
+        "view_idx": 41,
+        "name": "view_047_tierE_closeup_quad_SW_el+22_az335.png",
+        "split": "closeup",
+        "psnr_db": 21.732,
+        "ssim": 0.76912,
+        "alpha_iou": 0.98934
+      },
+      {
+        "view_idx": 42,
+        "name": "view_048_tierE_closeup_quad_SE_el+19_az346.png",
+        "split": "closeup",
+        "psnr_db": 20.8635,
+        "ssim": 0.75226,
+        "alpha_iou": 0.98866
+      },
+      {
+        "view_idx": 43,
+        "name": "view_049_tierE_closeup_quad_SE_el+50_az100.png",
+        "split": "closeup",
+        "psnr_db": 22.2569,
+        "ssim": 0.74056,
+        "alpha_iou": 0.99557
+      },
+      {
+        "view_idx": 44,
+        "name": "view_050_tierE_closeup_quad_SE_el+34_az190.png",
+        "split": "closeup",
+        "psnr_db": 21.086,
+        "ssim": 0.71103,
+        "alpha_iou": 0.96046
+      },
+      {
+        "view_idx": 45,
+        "name": "view_051_tierE_closeup_quad_SE_el+50_az280.png",
+        "split": "closeup",
+        "psnr_db": 20.4247,
+        "ssim": 0.705,
+        "alpha_iou": 0.9952
+      },
+      {
+        "view_idx": 46,
+        "name": "view_052_tierE_closeup_center_el+38_az000.png",
+        "split": "closeup",
+        "psnr_db": 19.1546,
+        "ssim": 0.6417,
+        "alpha_iou": 0.99467
+      },
+      {
+        "view_idx": 47,
+        "name": "view_053_tierE_closeup_center_el+56_az090.png",
+        "split": "closeup",
+        "psnr_db": 19.1224,
+        "ssim": 0.61627,
+        "alpha_iou": 0.99679
+      },
+      {
+        "view_idx": 48,
+        "name": "view_054_tierE_closeup_center_el+38_az180.png",
+        "split": "closeup",
+        "psnr_db": 19.3182,
+        "ssim": 0.64972,
+        "alpha_iou": 0.99507
+      },
+      {
+        "view_idx": 49,
+        "name": "view_055_tierE_closeup_center_el+22_az246.png",
+        "split": "closeup",
+        "psnr_db": 18.9123,
+        "ssim": 0.65428,
+        "alpha_iou": 0.98977
+      }
+    ]
+  },
+  "audit_elapsed_s": 19.651,
+  "generated_at_utc": "2026-11-30T18:13:12.873153+00:00"
+}

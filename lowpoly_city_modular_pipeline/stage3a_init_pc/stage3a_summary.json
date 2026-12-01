@@ -1,0 +1,58 @@
+{
+  "stage": "stage3a_mvs_fastsam_init_pc",
+  "device": "cuda",
+  "fusion_mode": "cached_raw_ply",
+  "num_views": 50,
+  "raw_mvs_count": 467919,
+  "post_hull_mvs_count": 450069,
+  "hull_rejected_count": 17850,
+  "hull_rejection_frac": 0.03815,
+  "post_hull_tier_counts": {
+    "0": 114440,
+    "1": 57185,
+    "2": 278444
+  },
+  "dca_anchor_count": 4580,
+  "adaptive_output": {
+    "total_points": 109736,
+    "mvs_kept": 105156,
+    "dca_kept": 4580,
+    "mvs_dedup_removed": 1580,
+    "tier_counts": {
+      "0": 15553,
+      "1": 12817,
+      "2": 81366
+    },
+    "v_fine": 0.0024028564019038462,
+    "v_mid": 0.003484141782760577,
+    "v_coarse": 0.004204998703331731,
+    "coarse_ratio": 1.75
+  },
+  "uniform_baseline": {
+    "total_points": 109495,
+    "mvs_kept": 104915,
+    "dca_kept": 4580,
+    "mvs_dedup_removed": 1836,
+    "v_unif": 0.002737387040149479,
+    "count_diff_frac": 0.0022
+  },
+  "density_gain_tier2_vs_tier0": {
+    "theoretical_area_ratio": 3.062,
+    "measured_nn_area_ratio": 2.964
+  },
+  "peak_vram_mb": 280.43,
+  "timings_s": {
+    "step_3a4_read_cached_ply_s": 0.022,
+    "step_3a5_hull_and_vote_s": 8.677,
+    "step_3a5_voxel_downsample_s": 7.36,
+    "step_3a5_normals_s": 1.025,
+    "step_3a5_rgb_backfill_s": 8.476,
+    "step_3a5_write_outputs_s": 0.49,
+    "total_stage3a_s": 26.908
+  },
+  "artifacts": {
+    "init_point_cloud_ply": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage3a_init_pc\\init_point_cloud.ply",
+    "init_pc_uniform_baseline_ply": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage3a_init_pc\\init_pc_uniform_baseline.ply",
+    "init_point_cloud_meta_npz": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage3a_init_pc\\init_point_cloud_meta.npz"
+  }
+}

@@ -1,0 +1,325 @@
+{
+  "passed": true,
+  "port": 8794,
+  "browser_channel": "msedge",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "split_viewer_stats": {
+    "url": "http://127.0.0.1:8794/lowpoly_city_a1_before_vs_after_viewer.html",
+    "fps": 87.32,
+    "fps_info": {
+      "fps": 87.32,
+      "frames": 57,
+      "window_ms": 652.8,
+      "viewer_reported_fps": 86.9,
+      "hud_stat_fps": "87 FPS (15.5ms)"
+    },
+    "gl_error_init": 0,
+    "gl_error_after": 0,
+    "gl_error": 0,
+    "hud_no_dash_ok": true,
+    "hud_dash_bugs": [],
+    "hud_fields": {
+      "hudTitle": "Stage 3 A1: Seed vs V5_DCA",
+      "metric-k": "V5 Stop | covScale",
+      "metric-v gold": "+0.559 dB",
+      "metric-v hi": "83.5% → 88.9%",
+      "metric-v ": "epsilon_converged | 43408×",
+      "metric-v cyan": "0.71 → 0.71 mm",
+      "splatScaleVal": "1.00×",
+      "liveSplats": "242.0k | 242.0k packed",
+      "liveGl": "GL OK"
+    },
+    "split_iso_canvas_std": 42.303,
+    "split_iso_stats": {
+      "full_mean_rgb": 36.729,
+      "full_std_rgb": 42.14,
+      "canvas_mean_rgb": 36.92,
+      "canvas_std_rgb": 42.303,
+      "canvas_w": 1280,
+      "canvas_h": 800
+    },
+    "split_closeup_canvas_std": 43.249,
+    "split_closeup_stats": {
+      "full_mean_rgb": 43.254,
+      "full_std_rgb": 42.93,
+      "canvas_mean_rgb": 44.376,
+      "canvas_std_rgb": 43.249,
+      "canvas_w": 1280,
+      "canvas_h": 800
+    },
+    "split_diff_mean_abs": 1.5158,
+    "split_diff_mid_band_mean_abs": 1.9361,
+    "set_split_025_ret": 0.25,
+    "set_split_075_ret": 0.75,
+    "set_preset_closeup_ret": true,
+    "ready_raf_frames": 10,
+    "viewer_stats": {
+      "viewerKind": "before_vs_after_split",
+      "viewMode": "split",
+      "splitRatio": 0.5,
+      "preset": "street",
+      "presets": [
+        "iso",
+        "top",
+        "street",
+        "parking"
+      ],
+      "bgMode": "dark",
+      "renderMode": 0,
+      "splatScale": 1,
+      "useSh": true,
+      "shDegreeA": 2,
+      "shDegreeB": 2,
+      "splatsA": 242015,
+      "splatsB": 242015,
+      "activeSplatsA": 234816,
+      "activeSplatsB": 234818,
+      "covScaleA": 43276.7268,
+      "covScaleB": 43407.5833,
+      "fps": 56.7,
+      "lastSortMs": 23.8,
+      "canvasSize": {
+        "width": 1280,
+        "height": 800
+      },
+      "hudWidthPx": 280,
+      "showCams": false,
+      "cameraCount": 0,
+      "fullCameraCount": 30,
+      "closeupCameraCount": 20,
+      "metrics": {
+        "seed": {
+          "n_splats": 242015,
+          "packed_splats": 242015,
+          "sh_degree": 2,
+          "psnr_db": 35.914,
+          "bbox_psnr_db": 34.257,
+          "ssim": 0.98086,
+          "alpha_iou": 0.99712,
+          "tenengrad_pct": 83.46,
+          "time_s": 158.44,
+          "steps": 3500,
+          "op_med": 0.0957,
+          "rg_p50_mm": 0.709,
+          "cov_scale": 43276.7268,
+          "stop_reason": "brush_800px",
+          "eval_res": 1024
+        },
+        "refined": {
+          "n_splats": 242015,
+          "packed_splats": 242015,
+          "sh_degree": 2,
+          "psnr_db": 36.473,
+          "bbox_psnr_db": 34.817,
+          "ssim": 0.98354,
+          "alpha_iou": 0.99752,
+          "tenengrad_pct": 88.88,
+          "time_s": 598.44,
+          "steps": 30,
+          "op_med": 0.0962,
+          "rg_p50_mm": 0.71,
+          "cov_scale": 43407.5833,
+          "stop_reason": "epsilon_converged",
+          "eval_res": 1024
+        },
+        "deltas": {
+          "psnr_delta_db": 0.559,
+          "ssim_delta": 0.00268,
+          "tenengrad_delta_pct": 5.42
+        },
+        "stage2": {
+          "registered": 50,
+          "total_views": 56,
+          "reg_str": "50/56",
+          "rot_mean_deg": 0.0479,
+          "focal_error_pct": 0.1938
+        },
+        "n_cameras": 50,
+        "n_full_cameras": 30,
+        "n_closeup_cameras": 20
+      }
+    },
+    "screenshots": {
+      "iso": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage3_v5_dca_a1\\qa_a1_split_iso.png",
+      "closeup": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage3_v5_dca_a1\\qa_a1_split_closeup.png"
+    }
+  },
+  "single_viewer_stats": {
+    "url": "http://127.0.0.1:8794/lowpoly_city_a1_v5_dca_50cams_viewer.html",
+    "fps": 107.25,
+    "fps_info": {
+      "fps": 107.25,
+      "frames": 70,
+      "window_ms": 652.7,
+      "viewer_reported_fps": 104.3,
+      "hud_stat_fps": "104 FPS (8.7ms)"
+    },
+    "gl_error_init": 0,
+    "gl_error_after": 0,
+    "gl_error": 0,
+    "hud_no_dash_ok": true,
+    "hud_dash_bugs": [],
+    "hud_fields": {
+      "hudTitle": "Stage 3 A1: V5_DCA (50 Cams)",
+      "metric-k": "V5 Stop | covScale",
+      "metric-v gold": "36.473 dB (+0.56)",
+      "metric-v hi": "88.9%",
+      "metric-v cyan": "0.096 | 0.71 mm",
+      "metric-v ": "epsilon_converged | 43408×",
+      "camCountLbl": "50 Camera Frustums",
+      "node_15": "30 Full",
+      "fullCamLbl": "30 Full",
+      "node_18": "20 Close-up",
+      "closeCamLbl": "20 Close-up",
+      "camSizeVal": "1.00×",
+      "splatScaleVal": "1.00×",
+      "liveSplats": "242,015 packed splats",
+      "liveGl": "GL OK"
+    },
+    "single_50cams_canvas_std": 42.909,
+    "single_50cams_stats": {
+      "full_mean_rgb": 37.048,
+      "full_std_rgb": 42.444,
+      "canvas_mean_rgb": 37.221,
+      "canvas_std_rgb": 42.909,
+      "canvas_w": 1280,
+      "canvas_h": 800
+    },
+    "single_top_canvas_std": 46.132,
+    "single_top_stats": {
+      "full_mean_rgb": 39.118,
+      "full_std_rgb": 45.153,
+      "canvas_mean_rgb": 39.75,
+      "canvas_std_rgb": 46.132,
+      "canvas_w": 1280,
+      "canvas_h": 800
+    },
+    "show_cams_set_true": true,
+    "set_preset_iso_ret": true,
+    "set_preset_top_ret": true,
+    "camera_count": 50,
+    "ready_raf_frames": 10,
+    "viewer_stats": {
+      "viewerKind": "v5_dca_50cams",
+      "viewMode": "B",
+      "splitRatio": 0.5,
+      "preset": "top",
+      "presets": [
+        "iso",
+        "top",
+        "street",
+        "parking"
+      ],
+      "bgMode": "dark",
+      "renderMode": 0,
+      "splatScale": 1,
+      "useSh": true,
+      "shDegreeA": 2,
+      "shDegreeB": 2,
+      "splatsA": 242015,
+      "splatsB": 242015,
+      "activeSplatsA": 242015,
+      "activeSplatsB": 242015,
+      "covScaleA": 43407.5833,
+      "covScaleB": 43407.5833,
+      "fps": 76.9,
+      "lastSortMs": 10.2,
+      "canvasSize": {
+        "width": 1280,
+        "height": 800
+      },
+      "hudWidthPx": 280,
+      "showCams": true,
+      "cameraCount": 50,
+      "fullCameraCount": 30,
+      "closeupCameraCount": 20,
+      "metrics": {
+        "seed": {
+          "n_splats": 242015,
+          "packed_splats": 242015,
+          "sh_degree": 2,
+          "psnr_db": 35.914,
+          "bbox_psnr_db": 34.257,
+          "ssim": 0.98086,
+          "alpha_iou": 0.99712,
+          "tenengrad_pct": 83.46,
+          "time_s": 158.44,
+          "steps": 3500,
+          "op_med": 0.0957,
+          "rg_p50_mm": 0.709,
+          "cov_scale": 43276.7268,
+          "stop_reason": "brush_800px",
+          "eval_res": 1024
+        },
+        "refined": {
+          "n_splats": 242015,
+          "packed_splats": 242015,
+          "sh_degree": 2,
+          "psnr_db": 36.473,
+          "bbox_psnr_db": 34.817,
+          "ssim": 0.98354,
+          "alpha_iou": 0.99752,
+          "tenengrad_pct": 88.88,
+          "time_s": 598.44,
+          "steps": 30,
+          "op_med": 0.0962,
+          "rg_p50_mm": 0.71,
+          "cov_scale": 43407.5833,
+          "stop_reason": "epsilon_converged",
+          "eval_res": 1024
+        },
+        "deltas": {
+          "psnr_delta_db": 0.559,
+          "ssim_delta": 0.00268,
+          "tenengrad_delta_pct": 5.42
+        },
+        "stage2": {
+          "registered": 50,
+          "total_views": 56,
+          "reg_str": "50/56",
+          "rot_mean_deg": 0.0479,
+          "focal_error_pct": 0.1938
+        },
+        "n_cameras": 50,
+        "n_full_cameras": 30,
+        "n_closeup_cameras": 20
+      }
+    },
+    "screenshots": {
+      "iso_50cams": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage3_v5_dca_a1\\qa_a1_single_50cams.png",
+      "top": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage3_v5_dca_a1\\qa_a1_single_top.png"
+    }
+  },
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "assertions": {
+    "zero_console_errors": true,
+    "zero_page_errors": true,
+    "zero_failed_requests": true,
+    "split_gl_error_zero": true,
+    "single_gl_error_zero": true,
+    "split_fps_ge_30": true,
+    "single_fps_ge_45": true,
+    "split_hud_no_dash": true,
+    "single_hud_no_dash": true,
+    "split_iso_non_blank_std_gt_8": true,
+    "split_closeup_non_blank_std_gt_8": true,
+    "split_interactive_diff_gt_1": true,
+    "single_50cams_non_blank_std_gt_8": true,
+    "single_top_non_blank_std_gt_8": true,
+    "audit_sheet_created": true,
+    "port_released_after_shutdown": true
+  },
+  "audit_sheet_png": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage3_v5_dca_a1\\qa_a1_webgl_audit_sheet.png",
+  "audit_sheet_size": [
+    1322,
+    946
+  ],
+  "port_open_after_shutdown": false,
+  "elapsed_s": 16.467,
+  "generated_at_utc": "2026-11-30T16:11:09.586445+00:00"
+}

@@ -1,0 +1,43 @@
+{
+  "pipeline": "stage5_mesh_export",
+  "status": "completed",
+  "steps": [
+    {
+      "name": "step1_tsdf_dca",
+      "script": "mod_s5_01_tsdf_mc_and_dca.py",
+      "status": "completed",
+      "elapsed_s": 89.539,
+      "required_output": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\intermediate\\raw_dca_scene_mesh.npz"
+    },
+    {
+      "name": "step2_modular_qem",
+      "script": "mod_s5_02_modular_split_cap_qem.py",
+      "status": "completed",
+      "elapsed_s": 371.651,
+      "required_output": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\intermediate\\modular_objects_mesh.npz"
+    },
+    {
+      "name": "step3_atlas_glb_obj",
+      "script": "mod_s5_03_atlas_glb_and_obj.py",
+      "status": "completed",
+      "elapsed_s": 77.62,
+      "required_output": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\stage5_mesh_manifest.json"
+    },
+    {
+      "name": "step4_webgl_viewer",
+      "script": "mod_s5_04_build_s5_viewer.py",
+      "status": "completed",
+      "elapsed_s": 4.836,
+      "required_output": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\lowpoly_city_stage5_modular_viewer.html"
+    },
+    {
+      "name": "step5_audit_qa_report",
+      "script": "mod_s5_05_audit_qa_and_report.py",
+      "status": "completed",
+      "elapsed_s": 48.58,
+      "required_output": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\STAGE5_MODULAR_MESH_REPORT.md"
+    }
+  ],
+  "updated_at_epoch_s": 1796062410.999,
+  "total_elapsed_s": 592.226
+}

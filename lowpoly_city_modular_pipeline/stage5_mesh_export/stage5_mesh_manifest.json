@@ -1,0 +1,3751 @@
+{
+  "master_glb": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\lowpoly_city_modular.glb",
+  "master_glb_mb": 24.849,
+  "master_obj": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\lowpoly_city_quad.obj",
+  "master_obj_mb": 26.396,
+  "atlas_png": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\atlas_4k_srgb.png",
+  "atlas_size": [
+    4096,
+    4096
+  ],
+  "px_per_unit": 1095.04,
+  "uv_charts": 67050,
+  "uv_coverage_pct": 13.44,
+  "unseen_before_inpaint_pct": 31.7,
+  "diff_opt_steps": 60,
+  "diff_loss_init": 0.058554,
+  "diff_loss_final": 0.058619,
+  "diff_loss_drop_pct": -0.11,
+  "total_uv_vertices": 245920,
+  "total_triangles": 113890,
+  "total_obj_quads": 13017,
+  "total_obj_res_tris": 87856,
+  "obj_quad_face_pct": 12.9,
+  "glb_validation": {
+    "valid": true,
+    "glb_path": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\lowpoly_city_modular.glb",
+    "file_bytes": 26056416,
+    "node_count": 205,
+    "mesh_count": 205,
+    "total_vertices": 245920,
+    "total_triangles": 113890,
+    "has_color_0": false,
+    "max_normal_unit_error": 1.1e-07,
+    "max_position_bounds_error": 0.0,
+    "uv_range": [
+      0.001099,
+      0.998901
+    ],
+    "textures": [
+      {
+        "image_index": 0,
+        "width": 4096,
+        "height": 4096,
+        "png_bytes": 17319604,
+        "luma_mean": 0.1966
+      }
+    ],
+    "trimesh_type": "Scene",
+    "trimesh_geometries": 205,
+    "trimesh_triangles": 113890,
+    "warnings": [],
+    "errors": []
+  },
+  "per_object_glb_dir": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb",
+  "per_object_obj_dir": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad",
+  "per_object_glb_total_mb": 20.562,
+  "objects": [
+    {
+      "object_id": 0,
+      "label": "obj_000_base_support",
+      "tier": 0,
+      "uv_verts": 60818,
+      "triangles": 30011,
+      "obj_quads": 2850,
+      "obj_res_tris": 24311,
+      "bottom_capped": 0,
+      "centroid_yup": [
+        -0.00317,
+        -0.218075,
+        0.033981
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_000_base_support.glb",
+      "glb_kb": 3327.91,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_000_base_support.obj"
+    },
+    {
+      "object_id": 1,
+      "label": "obj_001",
+      "tier": 1,
+      "uv_verts": 5766,
+      "triangles": 2687,
+      "obj_quads": 326,
+      "obj_res_tris": 2035,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.625956,
+        -0.193052,
+        0.224001
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_001.glb",
+      "glb_kb": 791.92,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_001.obj"
+    },
+    {
+      "object_id": 2,
+      "label": "obj_002",
+      "tier": 1,
+      "uv_verts": 2274,
+      "triangles": 1184,
+      "obj_quads": 186,
+      "obj_res_tris": 812,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.228047,
+        -0.1508,
+        -0.624849
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_002.glb",
+      "glb_kb": 273.78,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_002.obj"
+    },
+    {
+      "object_id": 3,
+      "label": "obj_003",
+      "tier": 2,
+      "uv_verts": 1764,
+      "triangles": 942,
+      "obj_quads": 169,
+      "obj_res_tris": 604,
+      "bottom_capped": 0,
+      "centroid_yup": [
+        -0.282135,
+        0.351923,
+        -0.407268
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_003.glb",
+      "glb_kb": 251.39,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_003.obj"
+    },
+    {
+      "object_id": 4,
+      "label": "obj_004",
+      "tier": 1,
+      "uv_verts": 3648,
+      "triangles": 1899,
+      "obj_quads": 277,
+      "obj_res_tris": 1345,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.568889,
+        -0.140202,
+        -0.441293
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_004.glb",
+      "glb_kb": 472.98,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_004.obj"
+    },
+    {
+      "object_id": 5,
+      "label": "obj_005",
+      "tier": 1,
+      "uv_verts": 2577,
+      "triangles": 1256,
+      "obj_quads": 166,
+      "obj_res_tris": 924,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.152568,
+        -0.170253,
+        0.153152
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_005.glb",
+      "glb_kb": 333.44,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_005.obj"
+    },
+    {
+      "object_id": 6,
+      "label": "obj_006",
+      "tier": 1,
+      "uv_verts": 3325,
+      "triangles": 1644,
+      "obj_quads": 219,
+      "obj_res_tris": 1206,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.24353,
+        -0.157647,
+        0.010519
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_006.glb",
+      "glb_kb": 400.59,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_006.obj"
+    },
+    {
+      "object_id": 7,
+      "label": "obj_007",
+      "tier": 2,
+      "uv_verts": 1621,
+      "triangles": 913,
+      "obj_quads": 159,
+      "obj_res_tris": 595,
+      "bottom_capped": 0,
+      "centroid_yup": [
+        0.394663,
+        0.346937,
+        0.247017
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_007.glb",
+      "glb_kb": 243.53,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_007.obj"
+    },
+    {
+      "object_id": 8,
+      "label": "obj_008",
+      "tier": 2,
+      "uv_verts": 1115,
+      "triangles": 603,
+      "obj_quads": 105,
+      "obj_res_tris": 393,
+      "bottom_capped": 0,
+      "centroid_yup": [
+        -0.292955,
+        0.351297,
+        0.008578
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_008.glb",
+      "glb_kb": 140.04,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_008.obj"
+    },
+    {
+      "object_id": 9,
+      "label": "obj_009",
+      "tier": 2,
+      "uv_verts": 1095,
+      "triangles": 602,
+      "obj_quads": 115,
+      "obj_res_tris": 372,
+      "bottom_capped": 0,
+      "centroid_yup": [
+        0.543441,
+        0.365621,
+        -0.349341
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_009.glb",
+      "glb_kb": 141.03,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_009.obj"
+    },
+    {
+      "object_id": 10,
+      "label": "obj_010",
+      "tier": 1,
+      "uv_verts": 2377,
+      "triangles": 1072,
+      "obj_quads": 124,
+      "obj_res_tris": 824,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.035634,
+        -0.188044,
+        -0.261449
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_010.glb",
+      "glb_kb": 268.69,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_010.obj"
+    },
+    {
+      "object_id": 11,
+      "label": "obj_011",
+      "tier": 1,
+      "uv_verts": 2270,
+      "triangles": 1065,
+      "obj_quads": 134,
+      "obj_res_tris": 797,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.029098,
+        -0.186918,
+        -0.477216
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_011.glb",
+      "glb_kb": 251.09,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_011.obj"
+    },
+    {
+      "object_id": 12,
+      "label": "obj_012",
+      "tier": 2,
+      "uv_verts": 859,
+      "triangles": 451,
+      "obj_quads": 84,
+      "obj_res_tris": 283,
+      "bottom_capped": 0,
+      "centroid_yup": [
+        0.071359,
+        0.327832,
+        0.283599
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_012.glb",
+      "glb_kb": 99.0,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_012.obj"
+    },
+    {
+      "object_id": 13,
+      "label": "obj_013",
+      "tier": 1,
+      "uv_verts": 2204,
+      "triangles": 953,
+      "obj_quads": 103,
+      "obj_res_tris": 747,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.058067,
+        -0.199041,
+        0.307019
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_013.glb",
+      "glb_kb": 243.51,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_013.obj"
+    },
+    {
+      "object_id": 14,
+      "label": "obj_014",
+      "tier": 2,
+      "uv_verts": 780,
+      "triangles": 494,
+      "obj_quads": 108,
+      "obj_res_tris": 278,
+      "bottom_capped": 0,
+      "centroid_yup": [
+        0.574559,
+        0.317305,
+        -0.048769
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_014.glb",
+      "glb_kb": 94.17,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_014.obj"
+    },
+    {
+      "object_id": 15,
+      "label": "obj_015",
+      "tier": 2,
+      "uv_verts": 780,
+      "triangles": 476,
+      "obj_quads": 98,
+      "obj_res_tris": 280,
+      "bottom_capped": 0,
+      "centroid_yup": [
+        0.108561,
+        0.34962,
+        -0.688776
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_015.glb",
+      "glb_kb": 99.24,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_015.obj"
+    },
+    {
+      "object_id": 16,
+      "label": "obj_016",
+      "tier": 2,
+      "uv_verts": 678,
+      "triangles": 412,
+      "obj_quads": 85,
+      "obj_res_tris": 242,
+      "bottom_capped": 0,
+      "centroid_yup": [
+        0.186483,
+        0.343784,
+        -0.38902
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_016.glb",
+      "glb_kb": 78.54,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_016.obj"
+    },
+    {
+      "object_id": 17,
+      "label": "obj_017",
+      "tier": 1,
+      "uv_verts": 1813,
+      "triangles": 839,
+      "obj_quads": 103,
+      "obj_res_tris": 633,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.186024,
+        -0.194428,
+        0.392767
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_017.glb",
+      "glb_kb": 194.04,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_017.obj"
+    },
+    {
+      "object_id": 18,
+      "label": "obj_018",
+      "tier": 1,
+      "uv_verts": 1863,
+      "triangles": 1036,
+      "obj_quads": 166,
+      "obj_res_tris": 704,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.576597,
+        -0.161404,
+        -0.041968
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_018.glb",
+      "glb_kb": 234.55,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_018.obj"
+    },
+    {
+      "object_id": 19,
+      "label": "obj_019",
+      "tier": 1,
+      "uv_verts": 3699,
+      "triangles": 1503,
+      "obj_quads": 133,
+      "obj_res_tris": 1237,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.36696,
+        -0.197811,
+        -0.021671
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_019.glb",
+      "glb_kb": 357.67,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_019.obj"
+    },
+    {
+      "object_id": 20,
+      "label": "obj_020",
+      "tier": 1,
+      "uv_verts": 2628,
+      "triangles": 1121,
+      "obj_quads": 118,
+      "obj_res_tris": 885,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.629577,
+        -0.195885,
+        -0.275305
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_020.glb",
+      "glb_kb": 291.43,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_020.obj"
+    },
+    {
+      "object_id": 21,
+      "label": "obj_021",
+      "tier": 2,
+      "uv_verts": 533,
+      "triangles": 298,
+      "obj_quads": 53,
+      "obj_res_tris": 192,
+      "bottom_capped": 0,
+      "centroid_yup": [
+        0.102769,
+        0.317301,
+        -0.088594
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_021.glb",
+      "glb_kb": 59.21,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_021.obj"
+    },
+    {
+      "object_id": 22,
+      "label": "obj_022",
+      "tier": 1,
+      "uv_verts": 2551,
+      "triangles": 1101,
+      "obj_quads": 112,
+      "obj_res_tris": 877,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.172521,
+        -0.17807,
+        -0.846094
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_022.glb",
+      "glb_kb": 286.43,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_022.obj"
+    },
+    {
+      "object_id": 23,
+      "label": "obj_023",
+      "tier": 1,
+      "uv_verts": 2439,
+      "triangles": 1090,
+      "obj_quads": 126,
+      "obj_res_tris": 838,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.695488,
+        -0.20129,
+        -0.135098
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_023.glb",
+      "glb_kb": 261.88,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_023.obj"
+    },
+    {
+      "object_id": 24,
+      "label": "obj_024",
+      "tier": 1,
+      "uv_verts": 2180,
+      "triangles": 964,
+      "obj_quads": 96,
+      "obj_res_tris": 772,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.295157,
+        -0.177637,
+        -0.768762
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_024.glb",
+      "glb_kb": 236.39,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_024.obj"
+    },
+    {
+      "object_id": 25,
+      "label": "obj_025",
+      "tier": 2,
+      "uv_verts": 317,
+      "triangles": 177,
+      "obj_quads": 32,
+      "obj_res_tris": 113,
+      "bottom_capped": 0,
+      "centroid_yup": [
+        0.56178,
+        0.302199,
+        0.34306
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_025.glb",
+      "glb_kb": 30.67,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_025.obj"
+    },
+    {
+      "object_id": 26,
+      "label": "obj_026",
+      "tier": 1,
+      "uv_verts": 1038,
+      "triangles": 450,
+      "obj_quads": 40,
+      "obj_res_tris": 370,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.096552,
+        -0.2033,
+        -0.223021
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_026.glb",
+      "glb_kb": 94.82,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_026.obj"
+    },
+    {
+      "object_id": 27,
+      "label": "obj_027",
+      "tier": 1,
+      "uv_verts": 841,
+      "triangles": 430,
+      "obj_quads": 66,
+      "obj_res_tris": 298,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.417637,
+        -0.207745,
+        0.342016
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_027.glb",
+      "glb_kb": 90.66,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_027.obj"
+    },
+    {
+      "object_id": 28,
+      "label": "obj_028",
+      "tier": 2,
+      "uv_verts": 213,
+      "triangles": 132,
+      "obj_quads": 28,
+      "obj_res_tris": 76,
+      "bottom_capped": 0,
+      "centroid_yup": [
+        -0.443539,
+        0.341617,
+        -0.340821
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_028.glb",
+      "glb_kb": 19.38,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_028.obj"
+    },
+    {
+      "object_id": 29,
+      "label": "obj_029",
+      "tier": 1,
+      "uv_verts": 803,
+      "triangles": 377,
+      "obj_quads": 44,
+      "obj_res_tris": 289,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.030916,
+        -0.201156,
+        0.277555
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_029.glb",
+      "glb_kb": 76.14,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_029.obj"
+    },
+    {
+      "object_id": 30,
+      "label": "obj_030",
+      "tier": 2,
+      "uv_verts": 220,
+      "triangles": 114,
+      "obj_quads": 22,
+      "obj_res_tris": 70,
+      "bottom_capped": 0,
+      "centroid_yup": [
+        -0.385992,
+        0.315918,
+        0.120998
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_030.glb",
+      "glb_kb": 19.24,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_030.obj"
+    },
+    {
+      "object_id": 31,
+      "label": "obj_031",
+      "tier": 1,
+      "uv_verts": 464,
+      "triangles": 234,
+      "obj_quads": 40,
+      "obj_res_tris": 154,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.15048,
+        -0.208778,
+        -0.363371
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_031.glb",
+      "glb_kb": 41.56,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_031.obj"
+    },
+    {
+      "object_id": 32,
+      "label": "obj_032",
+      "tier": 1,
+      "uv_verts": 932,
+      "triangles": 430,
+      "obj_quads": 53,
+      "obj_res_tris": 324,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.618824,
+        -0.1958,
+        -0.038836
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_032.glb",
+      "glb_kb": 87.9,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_032.obj"
+    },
+    {
+      "object_id": 33,
+      "label": "obj_033",
+      "tier": 2,
+      "uv_verts": 223,
+      "triangles": 134,
+      "obj_quads": 34,
+      "obj_res_tris": 66,
+      "bottom_capped": 0,
+      "centroid_yup": [
+        0.502397,
+        0.338485,
+        0.363104
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_033.glb",
+      "glb_kb": 21.12,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_033.obj"
+    },
+    {
+      "object_id": 34,
+      "label": "obj_034",
+      "tier": 1,
+      "uv_verts": 1476,
+      "triangles": 640,
+      "obj_quads": 64,
+      "obj_res_tris": 512,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.483929,
+        -0.19796,
+        -0.167633
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_034.glb",
+      "glb_kb": 144.04,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_034.obj"
+    },
+    {
+      "object_id": 35,
+      "label": "obj_035",
+      "tier": 2,
+      "uv_verts": 200,
+      "triangles": 112,
+      "obj_quads": 28,
+      "obj_res_tris": 56,
+      "bottom_capped": 0,
+      "centroid_yup": [
+        0.53349,
+        0.33601,
+        -0.490613
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_035.glb",
+      "glb_kb": 16.77,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_035.obj"
+    },
+    {
+      "object_id": 36,
+      "label": "obj_036",
+      "tier": 2,
+      "uv_verts": 158,
+      "triangles": 93,
+      "obj_quads": 24,
+      "obj_res_tris": 45,
+      "bottom_capped": 0,
+      "centroid_yup": [
+        0.081232,
+        0.337302,
+        -0.42866
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_036.glb",
+      "glb_kb": 13.18,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_036.obj"
+    },
+    {
+      "object_id": 37,
+      "label": "obj_037",
+      "tier": 2,
+      "uv_verts": 154,
+      "triangles": 88,
+      "obj_quads": 16,
+      "obj_res_tris": 56,
+      "bottom_capped": 0,
+      "centroid_yup": [
+        -0.03192,
+        0.303622,
+        0.260773
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_037.glb",
+      "glb_kb": 13.11,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_037.obj"
+    },
+    {
+      "object_id": 38,
+      "label": "obj_038",
+      "tier": 1,
+      "uv_verts": 1138,
+      "triangles": 465,
+      "obj_quads": 45,
+      "obj_res_tris": 375,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.327499,
+        -0.204127,
+        0.285951
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_038.glb",
+      "glb_kb": 100.83,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_038.obj"
+    },
+    {
+      "object_id": 39,
+      "label": "obj_039",
+      "tier": 1,
+      "uv_verts": 626,
+      "triangles": 304,
+      "obj_quads": 39,
+      "obj_res_tris": 226,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.563237,
+        -0.205299,
+        -0.517579
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_039.glb",
+      "glb_kb": 58.23,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_039.obj"
+    },
+    {
+      "object_id": 40,
+      "label": "obj_040",
+      "tier": 1,
+      "uv_verts": 700,
+      "triangles": 333,
+      "obj_quads": 41,
+      "obj_res_tris": 251,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.249233,
+        -0.200541,
+        -0.606243
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_040.glb",
+      "glb_kb": 66.88,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_040.obj"
+    },
+    {
+      "object_id": 41,
+      "label": "obj_041",
+      "tier": 1,
+      "uv_verts": 462,
+      "triangles": 211,
+      "obj_quads": 24,
+      "obj_res_tris": 163,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.012554,
+        -0.219253,
+        0.187545
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_041.glb",
+      "glb_kb": 38.73,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_041.obj"
+    },
+    {
+      "object_id": 42,
+      "label": "obj_042",
+      "tier": 2,
+      "uv_verts": 169,
+      "triangles": 100,
+      "obj_quads": 25,
+      "obj_res_tris": 50,
+      "bottom_capped": 0,
+      "centroid_yup": [
+        -0.393819,
+        0.34192,
+        0.078628
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_042.glb",
+      "glb_kb": 14.25,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_042.obj"
+    },
+    {
+      "object_id": 43,
+      "label": "obj_043",
+      "tier": 1,
+      "uv_verts": 679,
+      "triangles": 308,
+      "obj_quads": 33,
+      "obj_res_tris": 242,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.051011,
+        -0.195532,
+        -0.590376
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_043.glb",
+      "glb_kb": 58.12,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_043.obj"
+    },
+    {
+      "object_id": 44,
+      "label": "obj_044",
+      "tier": 1,
+      "uv_verts": 471,
+      "triangles": 221,
+      "obj_quads": 34,
+      "obj_res_tris": 153,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.163561,
+        -0.204106,
+        -0.277212
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_044.glb",
+      "glb_kb": 36.58,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_044.obj"
+    },
+    {
+      "object_id": 45,
+      "label": "obj_045",
+      "tier": 1,
+      "uv_verts": 792,
+      "triangles": 338,
+      "obj_quads": 35,
+      "obj_res_tris": 268,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.343794,
+        -0.217594,
+        -0.572252
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_045.glb",
+      "glb_kb": 58.96,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_045.obj"
+    },
+    {
+      "object_id": 46,
+      "label": "obj_046",
+      "tier": 1,
+      "uv_verts": 888,
+      "triangles": 388,
+      "obj_quads": 41,
+      "obj_res_tris": 306,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.315419,
+        -0.202722,
+        -0.400204
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_046.glb",
+      "glb_kb": 76.45,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_046.obj"
+    },
+    {
+      "object_id": 47,
+      "label": "obj_047",
+      "tier": 1,
+      "uv_verts": 396,
+      "triangles": 194,
+      "obj_quads": 27,
+      "obj_res_tris": 140,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.167818,
+        -0.201492,
+        -0.461423
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_047.glb",
+      "glb_kb": 36.07,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_047.obj"
+    },
+    {
+      "object_id": 48,
+      "label": "obj_048",
+      "tier": 2,
+      "uv_verts": 200,
+      "triangles": 114,
+      "obj_quads": 21,
+      "obj_res_tris": 72,
+      "bottom_capped": 0,
+      "centroid_yup": [
+        0.210605,
+        0.341696,
+        -0.618604
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_048.glb",
+      "glb_kb": 16.75,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_048.obj"
+    },
+    {
+      "object_id": 49,
+      "label": "obj_049",
+      "tier": 1,
+      "uv_verts": 699,
+      "triangles": 351,
+      "obj_quads": 49,
+      "obj_res_tris": 253,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.322123,
+        -0.207472,
+        -0.470956
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_049.glb",
+      "glb_kb": 61.17,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_049.obj"
+    },
+    {
+      "object_id": 50,
+      "label": "obj_050",
+      "tier": 1,
+      "uv_verts": 1959,
+      "triangles": 807,
+      "obj_quads": 59,
+      "obj_res_tris": 689,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.473312,
+        -0.190422,
+        -0.129225
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_050.glb",
+      "glb_kb": 162.41,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_050.obj"
+    },
+    {
+      "object_id": 51,
+      "label": "obj_051",
+      "tier": 1,
+      "uv_verts": 2138,
+      "triangles": 891,
+      "obj_quads": 81,
+      "obj_res_tris": 729,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.334049,
+        -0.206152,
+        0.092604
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_051.glb",
+      "glb_kb": 181.35,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_051.obj"
+    },
+    {
+      "object_id": 52,
+      "label": "obj_052",
+      "tier": 1,
+      "uv_verts": 1501,
+      "triangles": 636,
+      "obj_quads": 55,
+      "obj_res_tris": 526,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.276442,
+        -0.2218,
+        0.608805
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_052.glb",
+      "glb_kb": 130.85,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_052.obj"
+    },
+    {
+      "object_id": 53,
+      "label": "obj_053",
+      "tier": 1,
+      "uv_verts": 478,
+      "triangles": 231,
+      "obj_quads": 34,
+      "obj_res_tris": 163,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.029425,
+        -0.212202,
+        0.120943
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_053.glb",
+      "glb_kb": 40.86,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_053.obj"
+    },
+    {
+      "object_id": 54,
+      "label": "obj_054",
+      "tier": 2,
+      "uv_verts": 170,
+      "triangles": 96,
+      "obj_quads": 21,
+      "obj_res_tris": 54,
+      "bottom_capped": 0,
+      "centroid_yup": [
+        0.568317,
+        0.361369,
+        -0.459807
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_054.glb",
+      "glb_kb": 14.23,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_054.obj"
+    },
+    {
+      "object_id": 55,
+      "label": "obj_055",
+      "tier": 1,
+      "uv_verts": 538,
+      "triangles": 303,
+      "obj_quads": 49,
+      "obj_res_tris": 205,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.489448,
+        -0.205375,
+        -0.482365
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_055.glb",
+      "glb_kb": 49.49,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_055.obj"
+    },
+    {
+      "object_id": 56,
+      "label": "obj_056",
+      "tier": 1,
+      "uv_verts": 538,
+      "triangles": 252,
+      "obj_quads": 30,
+      "obj_res_tris": 192,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.064925,
+        -0.208482,
+        -0.073675
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_056.glb",
+      "glb_kb": 48.63,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_056.obj"
+    },
+    {
+      "object_id": 57,
+      "label": "obj_057",
+      "tier": 1,
+      "uv_verts": 452,
+      "triangles": 220,
+      "obj_quads": 33,
+      "obj_res_tris": 154,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.031407,
+        -0.211487,
+        -0.028933
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_057.glb",
+      "glb_kb": 38.59,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_057.obj"
+    },
+    {
+      "object_id": 58,
+      "label": "obj_058",
+      "tier": 1,
+      "uv_verts": 528,
+      "triangles": 254,
+      "obj_quads": 33,
+      "obj_res_tris": 188,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.51307,
+        -0.205093,
+        0.038352
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_058.glb",
+      "glb_kb": 44.63,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_058.obj"
+    },
+    {
+      "object_id": 59,
+      "label": "obj_059",
+      "tier": 1,
+      "uv_verts": 573,
+      "triangles": 285,
+      "obj_quads": 44,
+      "obj_res_tris": 197,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.439397,
+        -0.204297,
+        -0.454327
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_059.glb",
+      "glb_kb": 50.98,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_059.obj"
+    },
+    {
+      "object_id": 60,
+      "label": "obj_060",
+      "tier": 1,
+      "uv_verts": 523,
+      "triangles": 247,
+      "obj_quads": 31,
+      "obj_res_tris": 185,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.400866,
+        -0.204369,
+        -0.421111
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_060.glb",
+      "glb_kb": 45.52,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_060.obj"
+    },
+    {
+      "object_id": 61,
+      "label": "obj_061",
+      "tier": 1,
+      "uv_verts": 427,
+      "triangles": 205,
+      "obj_quads": 21,
+      "obj_res_tris": 163,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.179343,
+        -0.202287,
+        -0.344356
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_061.glb",
+      "glb_kb": 38.09,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_061.obj"
+    },
+    {
+      "object_id": 62,
+      "label": "obj_062",
+      "tier": 2,
+      "uv_verts": 111,
+      "triangles": 56,
+      "obj_quads": 14,
+      "obj_res_tris": 28,
+      "bottom_capped": 0,
+      "centroid_yup": [
+        0.100937,
+        0.316699,
+        -0.173813
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_062.glb",
+      "glb_kb": 8.73,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_062.obj"
+    },
+    {
+      "object_id": 63,
+      "label": "obj_063",
+      "tier": 1,
+      "uv_verts": 530,
+      "triangles": 242,
+      "obj_quads": 34,
+      "obj_res_tris": 174,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.493671,
+        -0.201679,
+        -0.325295
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_063.glb",
+      "glb_kb": 44.75,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_063.obj"
+    },
+    {
+      "object_id": 64,
+      "label": "obj_064",
+      "tier": 1,
+      "uv_verts": 2575,
+      "triangles": 1050,
+      "obj_quads": 88,
+      "obj_res_tris": 874,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.29636,
+        -0.206335,
+        0.244214
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_064.glb",
+      "glb_kb": 250.23,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_064.obj"
+    },
+    {
+      "object_id": 65,
+      "label": "obj_065",
+      "tier": 1,
+      "uv_verts": 368,
+      "triangles": 193,
+      "obj_quads": 35,
+      "obj_res_tris": 123,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.152366,
+        -0.210301,
+        -0.135807
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_065.glb",
+      "glb_kb": 33.52,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_065.obj"
+    },
+    {
+      "object_id": 66,
+      "label": "obj_066",
+      "tier": 1,
+      "uv_verts": 552,
+      "triangles": 261,
+      "obj_quads": 37,
+      "obj_res_tris": 187,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.086853,
+        -0.211455,
+        0.00373
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_066.glb",
+      "glb_kb": 48.63,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_066.obj"
+    },
+    {
+      "object_id": 67,
+      "label": "obj_067",
+      "tier": 1,
+      "uv_verts": 417,
+      "triangles": 195,
+      "obj_quads": 25,
+      "obj_res_tris": 145,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.095776,
+        -0.202877,
+        -0.405412
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_067.glb",
+      "glb_kb": 36.4,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_067.obj"
+    },
+    {
+      "object_id": 68,
+      "label": "obj_068",
+      "tier": 1,
+      "uv_verts": 407,
+      "triangles": 209,
+      "obj_quads": 33,
+      "obj_res_tris": 143,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.063577,
+        -0.199633,
+        -0.510276
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_068.glb",
+      "glb_kb": 32.84,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_068.obj"
+    },
+    {
+      "object_id": 69,
+      "label": "obj_069",
+      "tier": 1,
+      "uv_verts": 487,
+      "triangles": 228,
+      "obj_quads": 22,
+      "obj_res_tris": 184,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.419319,
+        -0.201253,
+        -0.695449
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_069.glb",
+      "glb_kb": 42.5,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_069.obj"
+    },
+    {
+      "object_id": 70,
+      "label": "obj_070",
+      "tier": 1,
+      "uv_verts": 2198,
+      "triangles": 920,
+      "obj_quads": 78,
+      "obj_res_tris": 764,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.056482,
+        -0.178434,
+        -0.698176
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_070.glb",
+      "glb_kb": 215.53,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_070.obj"
+    },
+    {
+      "object_id": 71,
+      "label": "obj_071",
+      "tier": 1,
+      "uv_verts": 1811,
+      "triangles": 786,
+      "obj_quads": 72,
+      "obj_res_tris": 642,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.407967,
+        -0.185897,
+        -0.16811
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_071.glb",
+      "glb_kb": 155.77,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_071.obj"
+    },
+    {
+      "object_id": 72,
+      "label": "obj_072",
+      "tier": 1,
+      "uv_verts": 937,
+      "triangles": 394,
+      "obj_quads": 40,
+      "obj_res_tris": 314,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.636853,
+        -0.201487,
+        -0.180139
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_072.glb",
+      "glb_kb": 74.97,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_072.obj"
+    },
+    {
+      "object_id": 73,
+      "label": "obj_073",
+      "tier": 2,
+      "uv_verts": 280,
+      "triangles": 168,
+      "obj_quads": 28,
+      "obj_res_tris": 112,
+      "bottom_capped": 0,
+      "centroid_yup": [
+        -0.440027,
+        0.303464,
+        -0.280083
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_073.glb",
+      "glb_kb": 26.92,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_073.obj"
+    },
+    {
+      "object_id": 74,
+      "label": "obj_074",
+      "tier": 1,
+      "uv_verts": 1660,
+      "triangles": 691,
+      "obj_quads": 62,
+      "obj_res_tris": 567,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.396958,
+        -0.18435,
+        -0.251771
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_074.glb",
+      "glb_kb": 149.86,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_074.obj"
+    },
+    {
+      "object_id": 75,
+      "label": "obj_075",
+      "tier": 1,
+      "uv_verts": 1264,
+      "triangles": 537,
+      "obj_quads": 63,
+      "obj_res_tris": 411,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.852958,
+        -0.204895,
+        -0.415225
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_075.glb",
+      "glb_kb": 113.57,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_075.obj"
+    },
+    {
+      "object_id": 76,
+      "label": "obj_076",
+      "tier": 1,
+      "uv_verts": 806,
+      "triangles": 358,
+      "obj_quads": 40,
+      "obj_res_tris": 278,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.892932,
+        -0.189565,
+        -0.413344
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_076.glb",
+      "glb_kb": 69.61,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_076.obj"
+    },
+    {
+      "object_id": 77,
+      "label": "obj_077",
+      "tier": 1,
+      "uv_verts": 792,
+      "triangles": 356,
+      "obj_quads": 53,
+      "obj_res_tris": 250,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.516249,
+        -0.196718,
+        -0.213489
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_077.glb",
+      "glb_kb": 68.79,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_077.obj"
+    },
+    {
+      "object_id": 78,
+      "label": "obj_078",
+      "tier": 1,
+      "uv_verts": 421,
+      "triangles": 225,
+      "obj_quads": 39,
+      "obj_res_tris": 147,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.396832,
+        -0.205575,
+        -0.654563
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_078.glb",
+      "glb_kb": 40.34,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_078.obj"
+    },
+    {
+      "object_id": 79,
+      "label": "obj_079",
+      "tier": 1,
+      "uv_verts": 1615,
+      "triangles": 686,
+      "obj_quads": 70,
+      "obj_res_tris": 546,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.586514,
+        -0.185092,
+        -0.768087
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_079.glb",
+      "glb_kb": 149.0,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_079.obj"
+    },
+    {
+      "object_id": 80,
+      "label": "obj_080",
+      "tier": 1,
+      "uv_verts": 3280,
+      "triangles": 1317,
+      "obj_quads": 97,
+      "obj_res_tris": 1123,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.006621,
+        -0.211982,
+        0.847866
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_080.glb",
+      "glb_kb": 331.54,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_080.obj"
+    },
+    {
+      "object_id": 81,
+      "label": "obj_081",
+      "tier": 1,
+      "uv_verts": 756,
+      "triangles": 319,
+      "obj_quads": 38,
+      "obj_res_tris": 243,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.993076,
+        -0.197331,
+        0.023646
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_081.glb",
+      "glb_kb": 61.68,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_081.obj"
+    },
+    {
+      "object_id": 82,
+      "label": "obj_082",
+      "tier": 1,
+      "uv_verts": 867,
+      "triangles": 377,
+      "obj_quads": 45,
+      "obj_res_tris": 287,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.95112,
+        -0.207963,
+        -0.241947
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_082.glb",
+      "glb_kb": 73.59,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_082.obj"
+    },
+    {
+      "object_id": 83,
+      "label": "obj_083",
+      "tier": 1,
+      "uv_verts": 916,
+      "triangles": 377,
+      "obj_quads": 29,
+      "obj_res_tris": 319,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.986076,
+        -0.211981,
+        -0.074777
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_083.glb",
+      "glb_kb": 75.41,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_083.obj"
+    },
+    {
+      "object_id": 84,
+      "label": "obj_084",
+      "tier": 1,
+      "uv_verts": 961,
+      "triangles": 422,
+      "obj_quads": 42,
+      "obj_res_tris": 338,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.39239,
+        -0.184143,
+        -0.887372
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_084.glb",
+      "glb_kb": 84.12,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_084.obj"
+    },
+    {
+      "object_id": 85,
+      "label": "obj_085",
+      "tier": 1,
+      "uv_verts": 1376,
+      "triangles": 580,
+      "obj_quads": 52,
+      "obj_res_tris": 476,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.934462,
+        -0.217544,
+        0.225429
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_085.glb",
+      "glb_kb": 119.99,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_085.obj"
+    },
+    {
+      "object_id": 86,
+      "label": "obj_086",
+      "tier": 1,
+      "uv_verts": 317,
+      "triangles": 149,
+      "obj_quads": 21,
+      "obj_res_tris": 107,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -1.017728,
+        -0.215878,
+        0.127579
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_086.glb",
+      "glb_kb": 25.59,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_086.obj"
+    },
+    {
+      "object_id": 87,
+      "label": "obj_087",
+      "tier": 1,
+      "uv_verts": 570,
+      "triangles": 266,
+      "obj_quads": 36,
+      "obj_res_tris": 194,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.187168,
+        -0.208596,
+        0.05789
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_087.glb",
+      "glb_kb": 48.59,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_087.obj"
+    },
+    {
+      "object_id": 88,
+      "label": "obj_088",
+      "tier": 1,
+      "uv_verts": 813,
+      "triangles": 361,
+      "obj_quads": 45,
+      "obj_res_tris": 271,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.537655,
+        -0.214978,
+        0.804596
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_088.glb",
+      "glb_kb": 67.93,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_088.obj"
+    },
+    {
+      "object_id": 89,
+      "label": "obj_089",
+      "tier": 1,
+      "uv_verts": 465,
+      "triangles": 224,
+      "obj_quads": 35,
+      "obj_res_tris": 154,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        1.009533,
+        -0.199496,
+        0.095479
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_089.glb",
+      "glb_kb": 38.66,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_089.obj"
+    },
+    {
+      "object_id": 90,
+      "label": "obj_090",
+      "tier": 1,
+      "uv_verts": 3202,
+      "triangles": 1333,
+      "obj_quads": 105,
+      "obj_res_tris": 1123,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.626877,
+        -0.214728,
+        0.49394
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_090.glb",
+      "glb_kb": 305.44,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_090.obj"
+    },
+    {
+      "object_id": 91,
+      "label": "obj_091",
+      "tier": 1,
+      "uv_verts": 514,
+      "triangles": 244,
+      "obj_quads": 37,
+      "obj_res_tris": 170,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.94297,
+        -0.186835,
+        -0.337622
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_091.glb",
+      "glb_kb": 44.41,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_091.obj"
+    },
+    {
+      "object_id": 92,
+      "label": "obj_092",
+      "tier": 1,
+      "uv_verts": 1660,
+      "triangles": 684,
+      "obj_quads": 50,
+      "obj_res_tris": 584,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.533302,
+        -0.185273,
+        -0.155317
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_092.glb",
+      "glb_kb": 144.06,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_092.obj"
+    },
+    {
+      "object_id": 93,
+      "label": "obj_093",
+      "tier": 1,
+      "uv_verts": 950,
+      "triangles": 426,
+      "obj_quads": 55,
+      "obj_res_tris": 316,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.951476,
+        -0.191812,
+        -0.231529
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_093.glb",
+      "glb_kb": 85.32,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_093.obj"
+    },
+    {
+      "object_id": 94,
+      "label": "obj_094",
+      "tier": 1,
+      "uv_verts": 969,
+      "triangles": 417,
+      "obj_quads": 43,
+      "obj_res_tris": 331,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.021842,
+        -0.188765,
+        -0.976455
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_094.glb",
+      "glb_kb": 85.25,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_094.obj"
+    },
+    {
+      "object_id": 95,
+      "label": "obj_095",
+      "tier": 1,
+      "uv_verts": 1702,
+      "triangles": 699,
+      "obj_quads": 60,
+      "obj_res_tris": 579,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.506381,
+        -0.220207,
+        0.824038
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_095.glb",
+      "glb_kb": 155.58,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_095.obj"
+    },
+    {
+      "object_id": 96,
+      "label": "obj_096",
+      "tier": 1,
+      "uv_verts": 1512,
+      "triangles": 624,
+      "obj_quads": 67,
+      "obj_res_tris": 490,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.312463,
+        -0.18806,
+        -0.926723
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_096.glb",
+      "glb_kb": 132.38,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_096.obj"
+    },
+    {
+      "object_id": 97,
+      "label": "obj_097",
+      "tier": 1,
+      "uv_verts": 597,
+      "triangles": 253,
+      "obj_quads": 31,
+      "obj_res_tris": 191,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.436669,
+        -0.193319,
+        -0.871831
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_097.glb",
+      "glb_kb": 50.38,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_097.obj"
+    },
+    {
+      "object_id": 98,
+      "label": "obj_098",
+      "tier": 1,
+      "uv_verts": 1126,
+      "triangles": 484,
+      "obj_quads": 52,
+      "obj_res_tris": 380,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.749155,
+        -0.183806,
+        -0.647369
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_098.glb",
+      "glb_kb": 100.44,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_098.obj"
+    },
+    {
+      "object_id": 99,
+      "label": "obj_099",
+      "tier": 1,
+      "uv_verts": 751,
+      "triangles": 324,
+      "obj_quads": 33,
+      "obj_res_tris": 258,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.801841,
+        -0.201237,
+        -0.547858
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_099.glb",
+      "glb_kb": 62.65,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_099.obj"
+    },
+    {
+      "object_id": 100,
+      "label": "obj_100",
+      "tier": 1,
+      "uv_verts": 1451,
+      "triangles": 621,
+      "obj_quads": 72,
+      "obj_res_tris": 477,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.931691,
+        -0.211334,
+        -0.156531
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_100.glb",
+      "glb_kb": 128.02,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_100.obj"
+    },
+    {
+      "object_id": 101,
+      "label": "obj_101",
+      "tier": 1,
+      "uv_verts": 857,
+      "triangles": 374,
+      "obj_quads": 42,
+      "obj_res_tris": 290,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.31325,
+        -0.213173,
+        0.900885
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_101.glb",
+      "glb_kb": 70.93,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_101.obj"
+    },
+    {
+      "object_id": 102,
+      "label": "obj_102",
+      "tier": 1,
+      "uv_verts": 873,
+      "triangles": 385,
+      "obj_quads": 47,
+      "obj_res_tris": 291,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.907141,
+        -0.202212,
+        0.357183
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_102.glb",
+      "glb_kb": 75.96,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_102.obj"
+    },
+    {
+      "object_id": 103,
+      "label": "obj_103",
+      "tier": 1,
+      "uv_verts": 1087,
+      "triangles": 456,
+      "obj_quads": 37,
+      "obj_res_tris": 382,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.217118,
+        -0.20735,
+        0.10395
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_103.glb",
+      "glb_kb": 84.73,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_103.obj"
+    },
+    {
+      "object_id": 104,
+      "label": "obj_104",
+      "tier": 1,
+      "uv_verts": 569,
+      "triangles": 254,
+      "obj_quads": 36,
+      "obj_res_tris": 182,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.811654,
+        -0.181978,
+        -0.549522
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_104.glb",
+      "glb_kb": 46.18,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_104.obj"
+    },
+    {
+      "object_id": 105,
+      "label": "obj_105",
+      "tier": 1,
+      "uv_verts": 1267,
+      "triangles": 523,
+      "obj_quads": 55,
+      "obj_res_tris": 413,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.68523,
+        -0.219211,
+        0.692414
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_105.glb",
+      "glb_kb": 111.65,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_105.obj"
+    },
+    {
+      "object_id": 106,
+      "label": "obj_106",
+      "tier": 1,
+      "uv_verts": 373,
+      "triangles": 181,
+      "obj_quads": 29,
+      "obj_res_tris": 123,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.731327,
+        -0.211403,
+        0.70731
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_106.glb",
+      "glb_kb": 29.8,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_106.obj"
+    },
+    {
+      "object_id": 107,
+      "label": "obj_107",
+      "tier": 1,
+      "uv_verts": 885,
+      "triangles": 405,
+      "obj_quads": 52,
+      "obj_res_tris": 301,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.274955,
+        -0.187844,
+        -0.934808
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_107.glb",
+      "glb_kb": 80.61,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_107.obj"
+    },
+    {
+      "object_id": 108,
+      "label": "obj_108",
+      "tier": 1,
+      "uv_verts": 1224,
+      "triangles": 499,
+      "obj_quads": 43,
+      "obj_res_tris": 413,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.578006,
+        -0.211827,
+        0.749817
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_108.glb",
+      "glb_kb": 103.41,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_108.obj"
+    },
+    {
+      "object_id": 109,
+      "label": "obj_109",
+      "tier": 1,
+      "uv_verts": 671,
+      "triangles": 283,
+      "obj_quads": 35,
+      "obj_res_tris": 213,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.811526,
+        -0.207964,
+        0.579369
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_109.glb",
+      "glb_kb": 53.39,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_109.obj"
+    },
+    {
+      "object_id": 110,
+      "label": "obj_110",
+      "tier": 1,
+      "uv_verts": 617,
+      "triangles": 269,
+      "obj_quads": 35,
+      "obj_res_tris": 199,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.183412,
+        -0.215604,
+        0.946113
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_110.glb",
+      "glb_kb": 52.34,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_110.obj"
+    },
+    {
+      "object_id": 111,
+      "label": "obj_111",
+      "tier": 1,
+      "uv_verts": 1173,
+      "triangles": 510,
+      "obj_quads": 62,
+      "obj_res_tris": 386,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.901203,
+        -0.207461,
+        -0.313625
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_111.glb",
+      "glb_kb": 105.72,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_111.obj"
+    },
+    {
+      "object_id": 112,
+      "label": "obj_112",
+      "tier": 1,
+      "uv_verts": 944,
+      "triangles": 397,
+      "obj_quads": 46,
+      "obj_res_tris": 305,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.966574,
+        -0.21082,
+        -0.003002
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_112.glb",
+      "glb_kb": 80.29,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_112.obj"
+    },
+    {
+      "object_id": 113,
+      "label": "obj_113",
+      "tier": 1,
+      "uv_verts": 885,
+      "triangles": 360,
+      "obj_quads": 30,
+      "obj_res_tris": 300,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.57572,
+        -0.224867,
+        0.808954
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_113.glb",
+      "glb_kb": 77.27,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_113.obj"
+    },
+    {
+      "object_id": 114,
+      "label": "obj_114",
+      "tier": 1,
+      "uv_verts": 735,
+      "triangles": 327,
+      "obj_quads": 50,
+      "obj_res_tris": 227,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.435806,
+        -0.221295,
+        0.864917
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_114.glb",
+      "glb_kb": 63.72,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_114.obj"
+    },
+    {
+      "object_id": 115,
+      "label": "obj_115",
+      "tier": 1,
+      "uv_verts": 911,
+      "triangles": 395,
+      "obj_quads": 37,
+      "obj_res_tris": 321,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.903285,
+        -0.21923,
+        0.412172
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_115.glb",
+      "glb_kb": 75.31,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_115.obj"
+    },
+    {
+      "object_id": 116,
+      "label": "obj_116",
+      "tier": 1,
+      "uv_verts": 1017,
+      "triangles": 435,
+      "obj_quads": 49,
+      "obj_res_tris": 337,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.819153,
+        -0.204684,
+        -0.503294
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_116.glb",
+      "glb_kb": 85.19,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_116.obj"
+    },
+    {
+      "object_id": 117,
+      "label": "obj_117",
+      "tier": 1,
+      "uv_verts": 529,
+      "triangles": 250,
+      "obj_quads": 37,
+      "obj_res_tris": 176,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.077476,
+        -0.218713,
+        0.979643
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_117.glb",
+      "glb_kb": 45.41,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_117.obj"
+    },
+    {
+      "object_id": 118,
+      "label": "obj_118",
+      "tier": 1,
+      "uv_verts": 978,
+      "triangles": 421,
+      "obj_quads": 44,
+      "obj_res_tris": 333,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.832613,
+        -0.223483,
+        0.512924
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_118.glb",
+      "glb_kb": 83.16,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_118.obj"
+    },
+    {
+      "object_id": 119,
+      "label": "obj_119",
+      "tier": 1,
+      "uv_verts": 960,
+      "triangles": 390,
+      "obj_quads": 39,
+      "obj_res_tris": 312,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.362656,
+        -0.198716,
+        0.036955
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_119.glb",
+      "glb_kb": 74.55,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_119.obj"
+    },
+    {
+      "object_id": 120,
+      "label": "obj_120",
+      "tier": 1,
+      "uv_verts": 998,
+      "triangles": 418,
+      "obj_quads": 38,
+      "obj_res_tris": 342,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.48877,
+        -0.183694,
+        -0.854163
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_120.glb",
+      "glb_kb": 87.52,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_120.obj"
+    },
+    {
+      "object_id": 121,
+      "label": "obj_121",
+      "tier": 1,
+      "uv_verts": 857,
+      "triangles": 369,
+      "obj_quads": 34,
+      "obj_res_tris": 301,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.982441,
+        -0.196921,
+        -0.079863
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_121.glb",
+      "glb_kb": 72.98,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_121.obj"
+    },
+    {
+      "object_id": 122,
+      "label": "obj_122",
+      "tier": 2,
+      "uv_verts": 154,
+      "triangles": 82,
+      "obj_quads": 17,
+      "obj_res_tris": 48,
+      "bottom_capped": 0,
+      "centroid_yup": [
+        -0.004239,
+        0.321671,
+        0.24107
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_122.glb",
+      "glb_kb": 12.5,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_122.obj"
+    },
+    {
+      "object_id": 123,
+      "label": "obj_123",
+      "tier": 1,
+      "uv_verts": 186,
+      "triangles": 96,
+      "obj_quads": 23,
+      "obj_res_tris": 50,
+      "bottom_capped": 0,
+      "centroid_yup": [
+        -0.67592,
+        -0.184092,
+        -0.758567
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_123.glb",
+      "glb_kb": 15.16,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_123.obj"
+    },
+    {
+      "object_id": 124,
+      "label": "obj_124",
+      "tier": 1,
+      "uv_verts": 337,
+      "triangles": 161,
+      "obj_quads": 26,
+      "obj_res_tris": 109,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.497145,
+        -0.19195,
+        -0.86641
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_124.glb",
+      "glb_kb": 25.21,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_124.obj"
+    },
+    {
+      "object_id": 125,
+      "label": "obj_125",
+      "tier": 1,
+      "uv_verts": 738,
+      "triangles": 313,
+      "obj_quads": 39,
+      "obj_res_tris": 235,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.236872,
+        -0.217089,
+        0.952534
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_125.glb",
+      "glb_kb": 63.68,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_125.obj"
+    },
+    {
+      "object_id": 126,
+      "label": "obj_126",
+      "tier": 1,
+      "uv_verts": 715,
+      "triangles": 291,
+      "obj_quads": 30,
+      "obj_res_tris": 231,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.785076,
+        -0.227847,
+        0.57126
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_126.glb",
+      "glb_kb": 58.39,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_126.obj"
+    },
+    {
+      "object_id": 127,
+      "label": "obj_127",
+      "tier": 1,
+      "uv_verts": 1007,
+      "triangles": 433,
+      "obj_quads": 42,
+      "obj_res_tris": 349,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.226103,
+        -0.204009,
+        0.171976
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_127.glb",
+      "glb_kb": 87.06,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_127.obj"
+    },
+    {
+      "object_id": 128,
+      "label": "obj_128",
+      "tier": 1,
+      "uv_verts": 472,
+      "triangles": 213,
+      "obj_quads": 29,
+      "obj_res_tris": 155,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.986829,
+        -0.22204,
+        0.181349
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_128.glb",
+      "glb_kb": 35.4,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_128.obj"
+    },
+    {
+      "object_id": 129,
+      "label": "obj_129",
+      "tier": 1,
+      "uv_verts": 367,
+      "triangles": 177,
+      "obj_quads": 24,
+      "obj_res_tris": 129,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.504277,
+        -0.213941,
+        0.864556
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_129.glb",
+      "glb_kb": 29.34,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_129.obj"
+    },
+    {
+      "object_id": 130,
+      "label": "obj_130",
+      "tier": 1,
+      "uv_verts": 975,
+      "triangles": 414,
+      "obj_quads": 43,
+      "obj_res_tris": 328,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.459275,
+        -0.2128,
+        0.815676
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_130.glb",
+      "glb_kb": 83.83,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_130.obj"
+    },
+    {
+      "object_id": 131,
+      "label": "obj_131",
+      "tier": 1,
+      "uv_verts": 555,
+      "triangles": 255,
+      "obj_quads": 34,
+      "obj_res_tris": 187,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.490948,
+        -0.197262,
+        -0.256936
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_131.glb",
+      "glb_kb": 46.04,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_131.obj"
+    },
+    {
+      "object_id": 132,
+      "label": "obj_132",
+      "tier": 1,
+      "uv_verts": 966,
+      "triangles": 409,
+      "obj_quads": 39,
+      "obj_res_tris": 331,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.264909,
+        -0.202293,
+        0.119821
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_132.glb",
+      "glb_kb": 69.97,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_132.obj"
+    },
+    {
+      "object_id": 133,
+      "label": "obj_133",
+      "tier": 1,
+      "uv_verts": 415,
+      "triangles": 196,
+      "obj_quads": 18,
+      "obj_res_tris": 160,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.009628,
+        -0.223393,
+        0.997374
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_133.glb",
+      "glb_kb": 35.34,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_133.obj"
+    },
+    {
+      "object_id": 134,
+      "label": "obj_134",
+      "tier": 1,
+      "uv_verts": 369,
+      "triangles": 178,
+      "obj_quads": 31,
+      "obj_res_tris": 116,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.068207,
+        -0.177869,
+        -1.011058
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_134.glb",
+      "glb_kb": 30.95,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_134.obj"
+    },
+    {
+      "object_id": 135,
+      "label": "obj_135",
+      "tier": 1,
+      "uv_verts": 687,
+      "triangles": 319,
+      "obj_quads": 46,
+      "obj_res_tris": 227,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.37104,
+        -0.191049,
+        -0.897924
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_135.glb",
+      "glb_kb": 57.24,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_135.obj"
+    },
+    {
+      "object_id": 136,
+      "label": "obj_136",
+      "tier": 1,
+      "uv_verts": 799,
+      "triangles": 350,
+      "obj_quads": 33,
+      "obj_res_tris": 284,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.329273,
+        -0.19259,
+        -0.929346
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_136.glb",
+      "glb_kb": 69.61,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_136.obj"
+    },
+    {
+      "object_id": 137,
+      "label": "obj_137",
+      "tier": 1,
+      "uv_verts": 268,
+      "triangles": 131,
+      "obj_quads": 23,
+      "obj_res_tris": 85,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.624509,
+        -0.179339,
+        -0.803502
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_137.glb",
+      "glb_kb": 20.93,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_137.obj"
+    },
+    {
+      "object_id": 138,
+      "label": "obj_138",
+      "tier": 1,
+      "uv_verts": 1191,
+      "triangles": 494,
+      "obj_quads": 47,
+      "obj_res_tris": 400,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.928003,
+        -0.198482,
+        0.158574
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_138.glb",
+      "glb_kb": 100.68,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_138.obj"
+    },
+    {
+      "object_id": 139,
+      "label": "obj_139",
+      "tier": 1,
+      "uv_verts": 330,
+      "triangles": 168,
+      "obj_quads": 26,
+      "obj_res_tris": 116,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.999742,
+        -0.191264,
+        -0.182342
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_139.glb",
+      "glb_kb": 27.23,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_139.obj"
+    },
+    {
+      "object_id": 140,
+      "label": "obj_140",
+      "tier": 1,
+      "uv_verts": 508,
+      "triangles": 228,
+      "obj_quads": 23,
+      "obj_res_tris": 182,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.169302,
+        -0.218287,
+        0.97254
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_140.glb",
+      "glb_kb": 43.39,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_140.obj"
+    },
+    {
+      "object_id": 141,
+      "label": "obj_141",
+      "tier": 1,
+      "uv_verts": 491,
+      "triangles": 219,
+      "obj_quads": 29,
+      "obj_res_tris": 161,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.935487,
+        -0.215414,
+        0.303475
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_141.glb",
+      "glb_kb": 38.1,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_141.obj"
+    },
+    {
+      "object_id": 142,
+      "label": "obj_142",
+      "tier": 1,
+      "uv_verts": 396,
+      "triangles": 183,
+      "obj_quads": 26,
+      "obj_res_tris": 131,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.957455,
+        -0.201999,
+        0.312389
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_142.glb",
+      "glb_kb": 32.7,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_142.obj"
+    },
+    {
+      "object_id": 143,
+      "label": "obj_143",
+      "tier": 1,
+      "uv_verts": 459,
+      "triangles": 211,
+      "obj_quads": 33,
+      "obj_res_tris": 145,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.916582,
+        -0.208698,
+        -0.368865
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_143.glb",
+      "glb_kb": 37.37,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_143.obj"
+    },
+    {
+      "object_id": 144,
+      "label": "obj_144",
+      "tier": 1,
+      "uv_verts": 464,
+      "triangles": 212,
+      "obj_quads": 27,
+      "obj_res_tris": 158,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.895644,
+        -0.204886,
+        0.437985
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_144.glb",
+      "glb_kb": 37.93,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_144.obj"
+    },
+    {
+      "object_id": 145,
+      "label": "obj_145",
+      "tier": 1,
+      "uv_verts": 1019,
+      "triangles": 424,
+      "obj_quads": 34,
+      "obj_res_tris": 356,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.75747,
+        -0.211005,
+        0.628908
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_145.glb",
+      "glb_kb": 84.33,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_145.obj"
+    },
+    {
+      "object_id": 146,
+      "label": "obj_146",
+      "tier": 1,
+      "uv_verts": 560,
+      "triangles": 254,
+      "obj_quads": 26,
+      "obj_res_tris": 202,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.624326,
+        -0.199638,
+        -0.770765
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_146.glb",
+      "glb_kb": 46.76,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_146.obj"
+    },
+    {
+      "object_id": 147,
+      "label": "obj_147",
+      "tier": 1,
+      "uv_verts": 257,
+      "triangles": 133,
+      "obj_quads": 26,
+      "obj_res_tris": 81,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        1.004601,
+        -0.192344,
+        0.1819
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_147.glb",
+      "glb_kb": 20.98,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_147.obj"
+    },
+    {
+      "object_id": 148,
+      "label": "obj_148",
+      "tier": 1,
+      "uv_verts": 540,
+      "triangles": 252,
+      "obj_quads": 32,
+      "obj_res_tris": 188,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.724036,
+        -0.202833,
+        -0.660276
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_148.glb",
+      "glb_kb": 45.2,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_148.obj"
+    },
+    {
+      "object_id": 149,
+      "label": "obj_149",
+      "tier": 1,
+      "uv_verts": 998,
+      "triangles": 433,
+      "obj_quads": 49,
+      "obj_res_tris": 335,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.235737,
+        -0.220199,
+        0.952745
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_149.glb",
+      "glb_kb": 90.21,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_149.obj"
+    },
+    {
+      "object_id": 150,
+      "label": "obj_150",
+      "tier": 1,
+      "uv_verts": 713,
+      "triangles": 299,
+      "obj_quads": 33,
+      "obj_res_tris": 233,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.455797,
+        -0.193071,
+        -0.024008
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_150.glb",
+      "glb_kb": 55.23,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_150.obj"
+    },
+    {
+      "object_id": 151,
+      "label": "obj_151",
+      "tier": 1,
+      "uv_verts": 1234,
+      "triangles": 541,
+      "obj_quads": 63,
+      "obj_res_tris": 415,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.297199,
+        -0.187263,
+        -0.231247
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_151.glb",
+      "glb_kb": 109.92,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_151.obj"
+    },
+    {
+      "object_id": 152,
+      "label": "obj_152",
+      "tier": 1,
+      "uv_verts": 1358,
+      "triangles": 550,
+      "obj_quads": 52,
+      "obj_res_tris": 446,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.48364,
+        -0.184644,
+        -0.204005
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_152.glb",
+      "glb_kb": 109.4,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_152.obj"
+    },
+    {
+      "object_id": 153,
+      "label": "obj_153",
+      "tier": 1,
+      "uv_verts": 416,
+      "triangles": 205,
+      "obj_quads": 35,
+      "obj_res_tris": 135,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.265249,
+        -0.20783,
+        -0.153404
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_153.glb",
+      "glb_kb": 32.93,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_153.obj"
+    },
+    {
+      "object_id": 154,
+      "label": "obj_154",
+      "tier": 1,
+      "uv_verts": 727,
+      "triangles": 315,
+      "obj_quads": 39,
+      "obj_res_tris": 237,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.328014,
+        -0.191838,
+        -0.094619
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_154.glb",
+      "glb_kb": 56.25,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_154.obj"
+    },
+    {
+      "object_id": 155,
+      "label": "obj_155",
+      "tier": 1,
+      "uv_verts": 1002,
+      "triangles": 426,
+      "obj_quads": 45,
+      "obj_res_tris": 336,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.834923,
+        -0.205656,
+        0.48107
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_155.glb",
+      "glb_kb": 86.32,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_155.obj"
+    },
+    {
+      "object_id": 156,
+      "label": "obj_156",
+      "tier": 1,
+      "uv_verts": 637,
+      "triangles": 289,
+      "obj_quads": 33,
+      "obj_res_tris": 223,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.329058,
+        -0.179364,
+        -0.279755
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_156.glb",
+      "glb_kb": 52.83,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_156.obj"
+    },
+    {
+      "object_id": 157,
+      "label": "obj_157",
+      "tier": 1,
+      "uv_verts": 437,
+      "triangles": 249,
+      "obj_quads": 49,
+      "obj_res_tris": 151,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.038168,
+        -0.1993,
+        -0.380642
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_157.glb",
+      "glb_kb": 37.95,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_157.obj"
+    },
+    {
+      "object_id": 158,
+      "label": "obj_158",
+      "tier": 1,
+      "uv_verts": 252,
+      "triangles": 126,
+      "obj_quads": 25,
+      "obj_res_tris": 76,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.615797,
+        -0.194912,
+        -0.812215
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_158.glb",
+      "glb_kb": 19.65,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_158.obj"
+    },
+    {
+      "object_id": 159,
+      "label": "obj_159",
+      "tier": 1,
+      "uv_verts": 858,
+      "triangles": 381,
+      "obj_quads": 39,
+      "obj_res_tris": 303,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.190908,
+        -0.187007,
+        -0.961409
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_159.glb",
+      "glb_kb": 73.04,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_159.obj"
+    },
+    {
+      "object_id": 160,
+      "label": "obj_160",
+      "tier": 1,
+      "uv_verts": 960,
+      "triangles": 392,
+      "obj_quads": 41,
+      "obj_res_tris": 310,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.38835,
+        -0.212299,
+        0.863528
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_160.glb",
+      "glb_kb": 80.38,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_160.obj"
+    },
+    {
+      "object_id": 161,
+      "label": "obj_161",
+      "tier": 1,
+      "uv_verts": 399,
+      "triangles": 194,
+      "obj_quads": 25,
+      "obj_res_tris": 144,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.683331,
+        -0.183502,
+        -0.733274
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_161.glb",
+      "glb_kb": 31.45,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_161.obj"
+    },
+    {
+      "object_id": 162,
+      "label": "obj_162",
+      "tier": 1,
+      "uv_verts": 205,
+      "triangles": 100,
+      "obj_quads": 17,
+      "obj_res_tris": 66,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.048828,
+        -0.208789,
+        1.011276
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_162.glb",
+      "glb_kb": 16.57,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_162.obj"
+    },
+    {
+      "object_id": 163,
+      "label": "obj_163",
+      "tier": 1,
+      "uv_verts": 525,
+      "triangles": 247,
+      "obj_quads": 31,
+      "obj_res_tris": 185,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.665959,
+        -0.199946,
+        -0.700233
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_163.glb",
+      "glb_kb": 45.98,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_163.obj"
+    },
+    {
+      "object_id": 164,
+      "label": "obj_164",
+      "tier": 1,
+      "uv_verts": 361,
+      "triangles": 158,
+      "obj_quads": 23,
+      "obj_res_tris": 112,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.446547,
+        -0.213212,
+        0.903009
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_164.glb",
+      "glb_kb": 28.69,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_164.obj"
+    },
+    {
+      "object_id": 165,
+      "label": "obj_165",
+      "tier": 1,
+      "uv_verts": 671,
+      "triangles": 313,
+      "obj_quads": 46,
+      "obj_res_tris": 221,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.363293,
+        -0.219925,
+        0.911094
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_165.glb",
+      "glb_kb": 58.95,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_165.obj"
+    },
+    {
+      "object_id": 166,
+      "label": "obj_166",
+      "tier": 1,
+      "uv_verts": 570,
+      "triangles": 250,
+      "obj_quads": 23,
+      "obj_res_tris": 204,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.055743,
+        -0.188968,
+        -0.985278
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_166.glb",
+      "glb_kb": 46.79,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_166.obj"
+    },
+    {
+      "object_id": 167,
+      "label": "obj_167",
+      "tier": 1,
+      "uv_verts": 244,
+      "triangles": 120,
+      "obj_quads": 18,
+      "obj_res_tris": 84,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.187757,
+        -0.214675,
+        0.999489
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_167.glb",
+      "glb_kb": 19.96,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_167.obj"
+    },
+    {
+      "object_id": 168,
+      "label": "obj_168",
+      "tier": 1,
+      "uv_verts": 542,
+      "triangles": 235,
+      "obj_quads": 24,
+      "obj_res_tris": 187,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.307771,
+        -0.215659,
+        0.951046
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_168.glb",
+      "glb_kb": 41.79,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_168.obj"
+    },
+    {
+      "object_id": 169,
+      "label": "obj_169",
+      "tier": 1,
+      "uv_verts": 970,
+      "triangles": 413,
+      "obj_quads": 46,
+      "obj_res_tris": 321,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.741671,
+        -0.223778,
+        0.62372
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_169.glb",
+      "glb_kb": 84.42,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_169.obj"
+    },
+    {
+      "object_id": 170,
+      "label": "obj_170",
+      "tier": 1,
+      "uv_verts": 471,
+      "triangles": 226,
+      "obj_quads": 36,
+      "obj_res_tris": 154,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.519679,
+        -0.193675,
+        -0.819135
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_170.glb",
+      "glb_kb": 39.19,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_170.obj"
+    },
+    {
+      "object_id": 171,
+      "label": "obj_171",
+      "tier": 1,
+      "uv_verts": 582,
+      "triangles": 247,
+      "obj_quads": 30,
+      "obj_res_tris": 187,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.572187,
+        -0.195521,
+        -0.782457
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_171.glb",
+      "glb_kb": 44.86,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_171.obj"
+    },
+    {
+      "object_id": 172,
+      "label": "obj_172",
+      "tier": 1,
+      "uv_verts": 207,
+      "triangles": 104,
+      "obj_quads": 18,
+      "obj_res_tris": 68,
+      "bottom_capped": 0,
+      "centroid_yup": [
+        0.058535,
+        -0.207674,
+        1.0039
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_172.glb",
+      "glb_kb": 17.62,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_172.obj"
+    },
+    {
+      "object_id": 173,
+      "label": "obj_173",
+      "tier": 1,
+      "uv_verts": 336,
+      "triangles": 155,
+      "obj_quads": 21,
+      "obj_res_tris": 113,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.623236,
+        -0.213104,
+        0.791551
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_173.glb",
+      "glb_kb": 27.24,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_173.obj"
+    },
+    {
+      "object_id": 174,
+      "label": "obj_174",
+      "tier": 1,
+      "uv_verts": 352,
+      "triangles": 167,
+      "obj_quads": 20,
+      "obj_res_tris": 127,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.139578,
+        -0.184482,
+        -1.005354
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_174.glb",
+      "glb_kb": 28.29,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_174.obj"
+    },
+    {
+      "object_id": 175,
+      "label": "obj_175",
+      "tier": 1,
+      "uv_verts": 423,
+      "triangles": 190,
+      "obj_quads": 20,
+      "obj_res_tris": 150,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.129669,
+        -0.222234,
+        0.991394
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_175.glb",
+      "glb_kb": 35.07,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_175.obj"
+    },
+    {
+      "object_id": 176,
+      "label": "obj_176",
+      "tier": 1,
+      "uv_verts": 391,
+      "triangles": 185,
+      "obj_quads": 27,
+      "obj_res_tris": 131,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.367634,
+        -0.218002,
+        0.937548
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_176.glb",
+      "glb_kb": 32.55,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_176.obj"
+    },
+    {
+      "object_id": 177,
+      "label": "obj_177",
+      "tier": 1,
+      "uv_verts": 578,
+      "triangles": 275,
+      "obj_quads": 48,
+      "obj_res_tris": 179,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.17357,
+        -0.19027,
+        -0.956837
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_177.glb",
+      "glb_kb": 49.41,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_177.obj"
+    },
+    {
+      "object_id": 178,
+      "label": "obj_178",
+      "tier": 2,
+      "uv_verts": 143,
+      "triangles": 86,
+      "obj_quads": 17,
+      "obj_res_tris": 52,
+      "bottom_capped": 0,
+      "centroid_yup": [
+        0.507133,
+        0.316414,
+        0.067602
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_178.glb",
+      "glb_kb": 12.78,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_178.obj"
+    },
+    {
+      "object_id": 179,
+      "label": "obj_179",
+      "tier": 1,
+      "uv_verts": 627,
+      "triangles": 285,
+      "obj_quads": 38,
+      "obj_res_tris": 209,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.755134,
+        -0.202016,
+        -0.58867
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_179.glb",
+      "glb_kb": 51.87,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_179.obj"
+    },
+    {
+      "object_id": 180,
+      "label": "obj_180",
+      "tier": 1,
+      "uv_verts": 452,
+      "triangles": 203,
+      "obj_quads": 24,
+      "obj_res_tris": 155,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.996302,
+        -0.213795,
+        -0.149487
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_180.glb",
+      "glb_kb": 35.65,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_180.obj"
+    },
+    {
+      "object_id": 181,
+      "label": "obj_181",
+      "tier": 1,
+      "uv_verts": 246,
+      "triangles": 159,
+      "obj_quads": 31,
+      "obj_res_tris": 97,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.106822,
+        -0.203958,
+        -0.408878
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_181.glb",
+      "glb_kb": 22.5,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_181.obj"
+    },
+    {
+      "object_id": 182,
+      "label": "obj_182",
+      "tier": 1,
+      "uv_verts": 871,
+      "triangles": 368,
+      "obj_quads": 41,
+      "obj_res_tris": 286,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.946567,
+        -0.196062,
+        0.004098
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_182.glb",
+      "glb_kb": 72.27,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_182.obj"
+    },
+    {
+      "object_id": 183,
+      "label": "obj_183",
+      "tier": 1,
+      "uv_verts": 1212,
+      "triangles": 499,
+      "obj_quads": 47,
+      "obj_res_tris": 405,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.852806,
+        -0.221743,
+        0.43405
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_183.glb",
+      "glb_kb": 103.8,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_183.obj"
+    },
+    {
+      "object_id": 184,
+      "label": "obj_184",
+      "tier": 1,
+      "uv_verts": 317,
+      "triangles": 154,
+      "obj_quads": 23,
+      "obj_res_tris": 108,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.961132,
+        -0.217216,
+        0.33805
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_184.glb",
+      "glb_kb": 25.27,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_184.obj"
+    },
+    {
+      "object_id": 185,
+      "label": "obj_185",
+      "tier": 1,
+      "uv_verts": 498,
+      "triangles": 223,
+      "obj_quads": 27,
+      "obj_res_tris": 169,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.596412,
+        -0.193437,
+        -0.736718
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_185.glb",
+      "glb_kb": 38.46,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_185.obj"
+    },
+    {
+      "object_id": 186,
+      "label": "obj_186",
+      "tier": 1,
+      "uv_verts": 809,
+      "triangles": 352,
+      "obj_quads": 32,
+      "obj_res_tris": 288,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.658462,
+        -0.212923,
+        0.710908
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_186.glb",
+      "glb_kb": 67.45,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_186.obj"
+    },
+    {
+      "object_id": 187,
+      "label": "obj_187",
+      "tier": 1,
+      "uv_verts": 2666,
+      "triangles": 1065,
+      "obj_quads": 67,
+      "obj_res_tris": 931,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.209072,
+        -0.209688,
+        0.459989
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_187.glb",
+      "glb_kb": 245.57,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_187.obj"
+    },
+    {
+      "object_id": 188,
+      "label": "obj_188",
+      "tier": 1,
+      "uv_verts": 368,
+      "triangles": 170,
+      "obj_quads": 16,
+      "obj_res_tris": 138,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.872011,
+        -0.208599,
+        -0.468845
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_188.glb",
+      "glb_kb": 30.14,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_188.obj"
+    },
+    {
+      "object_id": 189,
+      "label": "obj_189",
+      "tier": 1,
+      "uv_verts": 439,
+      "triangles": 274,
+      "obj_quads": 62,
+      "obj_res_tris": 150,
+      "bottom_capped": 0,
+      "centroid_yup": [
+        -0.163474,
+        -0.158279,
+        0.079689
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_189.glb",
+      "glb_kb": 38.83,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_189.obj"
+    },
+    {
+      "object_id": 190,
+      "label": "obj_190",
+      "tier": 1,
+      "uv_verts": 327,
+      "triangles": 144,
+      "obj_quads": 16,
+      "obj_res_tris": 112,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.107816,
+        -0.214615,
+        0.969435
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_190.glb",
+      "glb_kb": 26.42,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_190.obj"
+    },
+    {
+      "object_id": 191,
+      "label": "obj_191",
+      "tier": 1,
+      "uv_verts": 705,
+      "triangles": 317,
+      "obj_quads": 42,
+      "obj_res_tris": 233,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.168456,
+        -0.201982,
+        0.121388
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_191.glb",
+      "glb_kb": 55.66,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_191.obj"
+    },
+    {
+      "object_id": 192,
+      "label": "obj_192",
+      "tier": 1,
+      "uv_verts": 265,
+      "triangles": 130,
+      "obj_quads": 16,
+      "obj_res_tris": 98,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.025842,
+        -0.215481,
+        0.99498
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_192.glb",
+      "glb_kb": 21.43,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_192.obj"
+    },
+    {
+      "object_id": 193,
+      "label": "obj_193",
+      "tier": 1,
+      "uv_verts": 371,
+      "triangles": 180,
+      "obj_quads": 28,
+      "obj_res_tris": 124,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.120185,
+        -0.184268,
+        -0.991833
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_193.glb",
+      "glb_kb": 30.98,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_193.obj"
+    },
+    {
+      "object_id": 194,
+      "label": "obj_194",
+      "tier": 1,
+      "uv_verts": 256,
+      "triangles": 137,
+      "obj_quads": 26,
+      "obj_res_tris": 85,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.20426,
+        -0.18848,
+        -0.99062
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_194.glb",
+      "glb_kb": 20.77,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_194.obj"
+    },
+    {
+      "object_id": 195,
+      "label": "obj_195",
+      "tier": 1,
+      "uv_verts": 1422,
+      "triangles": 579,
+      "obj_quads": 44,
+      "obj_res_tris": 491,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.946797,
+        -0.199857,
+        0.085489
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_195.glb",
+      "glb_kb": 115.07,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_195.obj"
+    },
+    {
+      "object_id": 196,
+      "label": "obj_196",
+      "tier": 1,
+      "uv_verts": 788,
+      "triangles": 342,
+      "obj_quads": 52,
+      "obj_res_tris": 238,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.354281,
+        -0.18475,
+        -0.170647
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_196.glb",
+      "glb_kb": 62.98,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_196.obj"
+    },
+    {
+      "object_id": 197,
+      "label": "obj_197",
+      "tier": 1,
+      "uv_verts": 1161,
+      "triangles": 474,
+      "obj_quads": 30,
+      "obj_res_tris": 414,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.962437,
+        -0.215538,
+        0.063106
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_197.glb",
+      "glb_kb": 96.69,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_197.obj"
+    },
+    {
+      "object_id": 198,
+      "label": "obj_198",
+      "tier": 1,
+      "uv_verts": 341,
+      "triangles": 155,
+      "obj_quads": 12,
+      "obj_res_tris": 131,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.772372,
+        -0.202262,
+        -0.642337
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_198.glb",
+      "glb_kb": 28.02,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_198.obj"
+    },
+    {
+      "object_id": 199,
+      "label": "obj_199",
+      "tier": 1,
+      "uv_verts": 724,
+      "triangles": 318,
+      "obj_quads": 41,
+      "obj_res_tris": 236,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.045886,
+        -0.173589,
+        -0.648283
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_199.glb",
+      "glb_kb": 61.14,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_199.obj"
+    },
+    {
+      "object_id": 200,
+      "label": "obj_200",
+      "tier": 1,
+      "uv_verts": 652,
+      "triangles": 277,
+      "obj_quads": 27,
+      "obj_res_tris": 223,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.421731,
+        -0.196608,
+        -0.225287
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_200.glb",
+      "glb_kb": 53.04,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_200.obj"
+    },
+    {
+      "object_id": 201,
+      "label": "obj_201",
+      "tier": 1,
+      "uv_verts": 321,
+      "triangles": 148,
+      "obj_quads": 15,
+      "obj_res_tris": 118,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        1.010064,
+        -0.196443,
+        -0.048797
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_201.glb",
+      "glb_kb": 27.72,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_201.obj"
+    },
+    {
+      "object_id": 202,
+      "label": "obj_202",
+      "tier": 1,
+      "uv_verts": 241,
+      "triangles": 125,
+      "obj_quads": 20,
+      "obj_res_tris": 85,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.092332,
+        -0.182406,
+        -0.966853
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_202.glb",
+      "glb_kb": 20.07,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_202.obj"
+    },
+    {
+      "object_id": 203,
+      "label": "obj_203",
+      "tier": 1,
+      "uv_verts": 431,
+      "triangles": 192,
+      "obj_quads": 30,
+      "obj_res_tris": 132,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        -0.123264,
+        -0.220468,
+        0.974144
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_203.glb",
+      "glb_kb": 34.17,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_203.obj"
+    },
+    {
+      "object_id": 204,
+      "label": "obj_204",
+      "tier": 1,
+      "uv_verts": 486,
+      "triangles": 215,
+      "obj_quads": 25,
+      "obj_res_tris": 165,
+      "bottom_capped": 1,
+      "centroid_yup": [
+        0.2987,
+        -0.20917,
+        -0.121139
+      ],
+      "glb_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\glb\\obj_204.glb",
+      "glb_kb": 35.61,
+      "obj_file": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage5_mesh_export\\objects\\obj_quad\\obj_204.obj"
+    }
+  ],
+  "peak_vram_mb": 2037.35,
+  "elapsed_s": 67.38
+}

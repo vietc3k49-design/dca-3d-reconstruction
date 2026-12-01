@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lowpoly City - 56-View Anti-Occlusion Capture</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #090d14;
+    --panel: #111826;
+    --panel-2: #162033;
+    --border: #24324a;
+    --border-hi: #3a5075;
+    --text: #e6edf7;
+    --muted: #93a4bd;
+    --accent: #38bdf8;
+    --tier-a: #38bdf8;
+    --tier-b: #34d399;
+    --tier-c: #a78bfa;
+    --tier-d: #fb923c;
+    --tier-e: #f472b6;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.4;
+    min-block-size: 100dvh;
+  }
+
+  img, canvas, svg {
+    display: block;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .app-shell {
+    max-inline-size: 1680px;
+    margin-inline: auto;
+    padding: 16px 20px 36px;
+    display: grid;
+    gap: 14px;
+  }
+
+  /* Top Summary Bar */
+  .summary-bar {
+    background: linear-gradient(180deg, #131c2c 0%, #0f1623 100%);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .title-block {
+    display: grid;
+    gap: 4px;
+  }
+
+  .title-block h1 {
+    margin: 0;
+    font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #f8fafc;
+  }
+
+  .subtitle-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    font-size: 0.78rem;
+    font-family: var(--mono);
+    color: var(--muted);
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    color: #bae6fd;
+  }
+
+  .metrics-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .metric-chip {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 7px 12px;
+    min-inline-size: 128px;
+    display: grid;
+    gap: 2px;
+  }
+
+  .metric-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+
+  .metric-value {
+    font-family: var(--mono);
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #f1f5f9;
+  }
+
+  /* Controls Bar */
+  .controls-bar {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    position: sticky;
+    inset-block-start: 8px;
+    z-index: 20;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  .tier-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    flex: 1 1 560px;
+  }
+
+  .tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #161f30;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 11px;
+    font-size: 0.81rem;
+    font-weight: 600;
+    color: #cbd5e1;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .tab-btn:hover {
+    border-color: var(--border-hi);
+    background: #1c283e;
+  }
+
+  .tab-btn[aria-pressed="true"] {
+    background: rgba(56, 189, 248, 0.16);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
+  .tier-dot {
+    inline-size: 9px;
+    block-size: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .controls-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-inline-start: auto;
+  }
+
+  .segmented {
+    display: inline-flex;
+    background: #0c121c;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2px;
+    gap: 2px;
+  }
+
+  .seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  .seg-btn[aria-pressed="true"] {
+    background: #23324b;
+    color: #f8fafc;
+  }
+
+  .rig-toggle-btn {
+    background: #19263c;
+    border: 1px solid var(--border-hi);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #bae6fd;
+  }
+
+  .rig-toggle-btn[aria-expanded="false"] {
+    color: var(--muted);
+    border-color: var(--border);
+    background: #131c2b;
+  }
+
+  /* 3D Camera Rig Orbit Panel */
+  .rig-panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: grid;
+    grid-template-rows: auto 1fr;
+  }
+
+  .rig-panel[hidden] {
+    display: none;
+  }
+
+  .rig-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    border-block-end: 1px solid var(--border);
+    background: #101724;
+  }
+
+  .rig-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+
+  .rig-hint {
+    font-size: 0.76rem;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+
+  .rig-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mini-btn {
+    background: #182336;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 0.76rem;
+    color: #cbd5e1;
+  }
+
+  .mini-btn:hover {
+    border-color: var(--border-hi);
+  }
+
+  .rig-canvas-wrap {
+    position: relative;
+    block-size: 380px;
+    background: radial-gradient(circle at 50% 45%, #121c2e 0%, #090d14 78%);
+    touch-action: none;
+  }
+
+  #rig-canvas {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .rig-legend {
+    position: absolute;
+    inset-block-end: 10px;
+    inset-inline-start: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: rgba(9, 13, 20, 0.8);
+    border: 1px solid var(--border);
+    font-size: 0.73rem;
+    color: #cbd5e1;
+    pointer-events: none;
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .rig-readout {
+    position: absolute;
+    inset-block-start: 10px;
+    inset-inline-end: 12px;
+    padding: 4px 9px;
+    border-radius: 6px;
+    background: rgba(9, 13, 20, 0.78);
+    border: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  .rig-tooltip {
+    position: absolute;
+    z-index: 5;
+    pointer-events: none;
+    background: rgba(10, 15, 24, 0.94);
+    border: 1px solid var(--border-hi);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: #f8fafc;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    white-space: nowrap;
+  }
+
+  .rig-tooltip[hidden] {
+    display: none;
+  }
+
+  /* Thumbnail Grid */
+  .gallery-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+    padding-inline: 2px;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+    gap: 14px;
+  }
+
+  .view-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    overflow: hidden;
+    transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+  }
+
+  .view-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-hi);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  .view-card.is-selected {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+
+  .card-trigger {
+    inline-size: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    text-align: start;
+    display: grid;
+  }
+
+  .thumb-stage {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    inline-size: 100%;
+    border-block-end: 1px solid var(--border);
+  }
+
+  .thumb-stage img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+  }
+
+  .bg-checker {
+    background-color: #1e2530;
+    background-image:
+      linear-gradient(45deg, #2a3342 25%, transparent 25%),
+      linear-gradient(-45deg, #2a3342 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #2a3342 75%),
+      linear-gradient(-45deg, transparent 75%, #2a3342 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+  }
+
+  .bg-dark {
+    background: #070a10;
+  }
+
+  .bg-light {
+    background: #eef2f6;
+  }
+
+  .card-top-badge {
+    position: absolute;
+    inset-block-start: 8px;
+    inset-inline-start: 8px;
+    inset-inline-end: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+  }
+
+  .idx-badge {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: rgba(9, 13, 20, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #f8fafc;
+  }
+
+  .tier-badge {
+    font-family: var(--mono);
+    font-size: 0.71rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: rgba(9, 13, 20, 0.84);
+    border: 1px solid currentColor;
+  }
+
+  .card-meta {
+    padding: 9px 11px;
+    display: grid;
+    gap: 4px;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+  }
+
+  .meta-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    color: #cbd5e1;
+  }
+
+  .meta-muted {
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Native Modal Inspector Dialog */
+  dialog#inspector-modal {
+    border: 1px solid var(--border-hi);
+    border-radius: 14px;
+    background: #0e1522;
+    color: var(--text);
+    padding: 0;
+    inline-size: min(95vw, 1340px);
+    block-size: min(92dvh, 920px);
+    max-inline-size: none;
+    max-block-size: none;
+    margin: auto;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+  }
+
+  dialog#inspector-modal[open] {
+    display: grid;
+    grid-template-rows: auto 1fr;
+  }
+
+  dialog#inspector-modal:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog#inspector-modal::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: rgba(4, 7, 13, 0.82);
+    backdrop-filter: blur(4px);
+  }
+
+  .modal-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 16px;
+    border-block-end: 1px solid var(--border);
+    background: #121b2b;
+  }
+
+  .modal-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-inline-size: 0;
+  }
+
+  .modal-title-group h1 {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .modal-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .modal-btn {
+    background: #1a263b;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 5px 11px;
+    font-size: 0.79rem;
+    font-weight: 600;
+    color: #e2e8f0;
+  }
+
+  .modal-btn:hover {
+    border-color: var(--border-hi);
+    background: #23334f;
+  }
+
+  .modal-btn[aria-pressed="true"] {
+    background: rgba(56, 189, 248, 0.2);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
+  .modal-close-btn {
+    background: #2a1822;
+    border: 1px solid #5b283c;
+    color: #fecdd3;
+    border-radius: 7px;
+    padding: 5px 11px;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .modal-body {
+    display: grid;
+    grid-template-columns: 1fr 330px;
+    min-block-size: 0;
+  }
+
+  .modal-viewport {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    min-block-size: 0;
+    touch-action: none;
+    user-select: none;
+    cursor: zoom-in;
+  }
+
+  .modal-viewport.is-zoomed {
+    cursor: grab;
+  }
+
+  .modal-viewport.is-dragging {
+    cursor: grabbing;
+  }
+
+  #modal-img {
+    max-inline-size: 100%;
+    max-block-size: 100%;
+    object-fit: contain;
+    transform-origin: center center;
+    will-change: transform;
+    pointer-events: none;
+  }
+
+  .viewport-hud {
+    position: absolute;
+    inset-block-end: 12px;
+    inset-inline-start: 12px;
+    padding: 4px 10px;
+    border-radius: 7px;
+    background: rgba(9, 13, 20, 0.82);
+    border: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: #cbd5e1;
+    pointer-events: none;
+  }
+
+  .modal-sidebar {
+    border-inline-start: 1px solid var(--border);
+    background: #101724;
+    padding: 14px 16px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    display: grid;
+    align-content: start;
+    gap: 12px;
+  }
+
+  .kv-section {
+    background: #151f30;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px 12px;
+    display: grid;
+    gap: 7px;
+  }
+
+  .kv-section h2 {
+    margin: 0 0 2px;
+    font-size: 0.73rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+
+  .kv-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 0.79rem;
+  }
+
+  .kv-key {
+    color: var(--muted);
+  }
+
+  .kv-val {
+    font-family: var(--mono);
+    color: #f1f5f9;
+    text-align: end;
+    word-break: break-word;
+  }
+
+  .margins-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+  }
+
+  .margin-cell {
+    background: #0e1522;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 8px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  @media (max-width: 960px) {
+    .modal-body {
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr auto;
+    }
+    .modal-sidebar {
+      border-inline-start: none;
+      border-block-start: 1px solid var(--border);
+      max-block-size: 38dvh;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="summary-bar">
+      <div class="title-block">
+        <h1>Lowpoly City - 56-View Anti-Occlusion Capture</h1>
+        <div class="subtitle-pills">
+          <span class="pill">1536×1536 RGBA</span>
+          <span class="pill">Total Views: 56</span>
+          <span class="pill">Source: capture_1536/</span>
+        </div>
+      </div>
+      <div class="metrics-row">
+        <div class="metric-chip">
+          <span class="metric-label">Coverage (Min / Mean)</span>
+          <span class="metric-value">32 / 40.8 views</span>
+        </div>
+        <div class="metric-chip">
+          <span class="metric-label">Deck ≥3 Compass Dirs</span>
+          <span class="metric-value">100.0%</span>
+        </div>
+        <div class="metric-chip">
+          <span class="metric-label">Deck 4 Compass Dirs</span>
+          <span class="metric-value">100.0%</span>
+        </div>
+        <div class="metric-chip">
+          <span class="metric-label">Close-Up Density Boost</span>
+          <span class="metric-value">2.90x</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="controls-bar" aria-label="Gallery Controls">
+      <div class="tier-tabs" id="tier-tabs" role="group" aria-label="Tier Filters"></div>
+      <div class="controls-right">
+        <div class="segmented" id="bg-toggle-main" role="group" aria-label="Transparency Background">
+          <button type="button" class="seg-btn" data-bg="checker" aria-pressed="true">Checkerboard</button>
+          <button type="button" class="seg-btn" data-bg="dark" aria-pressed="false">Dark</button>
+          <button type="button" class="seg-btn" data-bg="light" aria-pressed="false">Light</button>
+        </div>
+        <button type="button" class="rig-toggle-btn" id="rig-toggle-btn" aria-expanded="true" aria-controls="rig-panel">
+          Hide 3D Camera Rig
+        </button>
+      </div>
+    </section>
+
+    <section class="rig-panel" id="rig-panel" aria-label="Interactive 3D Camera Rig Orbit">
+      <div class="rig-header">
+        <div class="rig-title">
+          <span>Interactive 3D Camera Rig Orbit (2D Canvas Projection)</span>
+          <span class="rig-hint">Drag: Orbit Yaw/Pitch · Scroll: Zoom · Hover: Telemetry · Click Dot: Inspect</span>
+        </div>
+        <div class="rig-actions">
+          <button type="button" class="mini-btn" id="rig-reset-btn">Reset Orbit</button>
+          <button type="button" class="mini-btn" id="rig-top-btn">Top View</button>
+        </div>
+      </div>
+      <div class="rig-canvas-wrap" id="rig-canvas-wrap">
+        <canvas id="rig-canvas"></canvas>
+        <div class="rig-readout" id="rig-readout">Yaw: 35° · Pitch: 28° · Zoom: 1.00x</div>
+        <div class="rig-legend" id="rig-legend"></div>
+        <div class="rig-tooltip" id="rig-tooltip" hidden></div>
+      </div>
+    </section>
+
+    <div class="gallery-status">
+      <span id="gallery-count-label">Showing 56 of 56 views</span>
+      <span>Click any card or 3D camera dot for full-resolution 1536×1536 inspection</span>
+    </div>
+
+    <main class="gallery-grid" id="gallery-grid" aria-label="Captured Views Grid"></main>
+  </div>
+
+  <dialog id="inspector-modal" closedby="any" aria-labelledby="modal-title">
+    <div class="modal-header">
+      <div class="modal-title-group">
+        <h1 id="modal-title">View #00</h1>
+        <span class="tier-badge" id="modal-tier-badge">Tier A</span>
+      </div>
+      <div class="modal-controls">
+        <button type="button" class="modal-btn" id="modal-prev-btn" title="Previous (ArrowLeft)">← Prev</button>
+        <button type="button" class="modal-btn" id="modal-next-btn" title="Next (ArrowRight)">Next →</button>
+        <div class="segmented" id="bg-toggle-modal" role="group" aria-label="Modal Background">
+          <button type="button" class="seg-btn" data-bg="checker" aria-pressed="true">Checker</button>
+          <button type="button" class="seg-btn" data-bg="dark" aria-pressed="false">Dark</button>
+          <button type="button" class="seg-btn" data-bg="light" aria-pressed="false">Light</button>
+        </div>
+        <button type="button" class="modal-btn" id="zoom-1x-btn" aria-pressed="true">1x Fit</button>
+        <button type="button" class="modal-btn" id="zoom-2x-btn" aria-pressed="false">2x Zoom</button>
+        <button type="button" class="modal-close-btn" id="modal-close-btn" autofocus>Close (Esc)</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-viewport bg-checker" id="modal-viewport">
+        <img id="modal-img" alt="Full resolution captured view">
+        <div class="viewport-hud" id="viewport-hud">1.00x · Drag when zoomed · Double-click to toggle 1x/2x</div>
+      </div>
+      <aside class="modal-sidebar" id="modal-sidebar" aria-label="Camera and Framing Metadata"></aside>
+    </div>
+  </dialog>
+
+  <script id="inspector-data" type="application/json">{"title":"Lowpoly City - 56-View Anti-Occlusion Capture","resolution":[1536,1536],"capture_res_dir":"capture_1536","total_views":56,"deck_target":[-863.62055,530.65115,1583.9455],"island_radius":7095.90379,"tiers":[{"code":"A","label":"Tier A Mid +28°","color":"#38bdf8","count":12},{"code":"B","label":"Tier B Low +14°","color":"#34d399","count":8},{"code":"C","label":"Tier C High +52°/+76°","color":"#a78bfa","count":10},{"code":"D","label":"Tier D Rim -12°","color":"#fb923c","count":6},{"code":"E","label":"Tier E Close-Up","color":"#f472b6","count":20}],"audit":{"has_audit":true,"min_cov_views":32.0,"mean_cov_views":40.809,"pct_ge3_dirs":100.0,"pct_4_dirs":100.0,"closeup_boost":2.895},"frames":[{"view_index":0,"src":"capture_1536/images/view_000_tierA_mid_full_el+28_az000.png","file_path":"images/view_000_tierA_mid_full_el+28_az000.png","tier":"A","tier_label":"Tier A Mid +28°","group":"tierA_mid","zone":"full","elev":28.0,"az":132.09,"eye":[-12181.14862,12852.46896,11060.90257],"target":[-181.8662,-431.32004,1542.83103],"radius":20274.01082,"fovy":45.0,"fg_pct":33.54,"margins_lrtb":[0.0684,0.0677,0.1784,0.222]},{"view_index":1,"src":"capture_1536/images/view_001_tierA_mid_full_el+28_az030.png","file_path":"images/view_001_tierA_mid_full_el+28_az030.png","tier":"A","tier_label":"Tier A Mid +28°","group":"tierA_mid","zone":"full","elev":28.0,"az":162.09,"eye":[-17215.4441,5073.13748,11060.90257],"target":[-181.8662,-431.32004,1542.83103],"radius":20274.01082,"fovy":45.0,"fg_pct":33.46,"margins_lrtb":[0.0664,0.0677,0.166,0.2253]},{"view_index":2,"src":"capture_1536/images/view_002_tierA_mid_full_el+28_az060.png","file_path":"images/view_002_tierA_mid_full_el+28_az060.png","tier":"A","tier_label":"Tier A Mid +28°","group":"tierA_mid","zone":"full","elev":28.0,"az":192.09,"eye":[-17685.60614,-4181.10895,11060.90257],"target":[-181.8662,-431.32004,1542.83103],"radius":20274.01082,"fovy":45.0,"fg_pct":33.52,"margins_lrtb":[0.0671,0.0723,0.1647,0.2233]},{"view_index":3,"src":"capture_1536/images/view_003_tierA_mid_full_el+28_az090.png","file_path":"images/view_003_tierA_mid_full_el+28_az090.png","tier":"A","tier_label":"Tier A Mid +28°","group":"tierA_mid","zone":"full","elev":28.0,"az":222.09,"eye":[-13465.6552,-12430.60246,11060.90257],"target":[-181.8662,-431.32004,1542.83103],"radius":20274.01082,"fovy":45.0,"fg_pct":33.48,"margins_lrtb":[0.0723,0.0749,0.1576,0.2201]},{"view_index":4,"src":"capture_1536/images/view_004_tierA_mid_full_el+28_az120.png","file_path":"images/view_004_tierA_mid_full_el+28_az120.png","tier":"A","tier_label":"Tier A Mid +28°","group":"tierA_mid","zone":"full","elev":28.0,"az":252.09,"eye":[-5686.32372,-17464.89794,11060.90257],"target":[-181.8662,-431.32004,1542.83103],"radius":20274.01082,"fovy":45.0,"fg_pct":33.43,"margins_lrtb":[0.0723,0.0723,0.1549,0.2266]},{"view_index":5,"src":"capture_1536/images/view_005_tierA_mid_full_el+28_az150.png","file_path":"images/view_005_tierA_mid_full_el+28_az150.png","tier":"A","tier_label":"Tier A Mid +28°","group":"tierA_mid","zone":"full","elev":28.0,"az":282.09,"eye":[3567.92271,-17935.05998,11060.90257],"target":[-181.8662,-431.32004,1542.83103],"radius":20274.01082,"fovy":45.0,"fg_pct":33.37,"margins_lrtb":[0.0684,0.0703,0.1576,0.2266]},{"view_index":6,"src":"capture_1536/images/view_006_tierA_mid_full_el+28_az180.png","file_path":"images/view_006_tierA_mid_full_el+28_az180.png","tier":"A","tier_label":"Tier A Mid +28°","group":"tierA_mid","zone":"full","elev":28.0,"az":312.09,"eye":[11817.41622,-13715.10904,11060.90257],"target":[-181.8662,-431.32004,1542.83103],"radius":20274.01082,"fovy":45.0,"fg_pct":33.47,"margins_lrtb":[0.0716,0.0651,0.1602,0.2227]},{"view_index":7,"src":"capture_1536/images/view_007_tierA_mid_full_el+28_az210.png","file_path":"images/view_007_tierA_mid_full_el+28_az210.png","tier":"A","tier_label":"Tier A Mid +28°","group":"tierA_mid","zone":"full","elev":28.0,"az":342.09,"eye":[16851.71171,-5935.77756,11060.90257],"target":[-181.8662,-431.32004,1542.83103],"radius":20274.01082,"fovy":45.0,"fg_pct":33.39,"margins_lrtb":[0.0729,0.0671,0.1615,0.224]},{"view_index":8,"src":"capture_1536/images/view_008_tierA_mid_full_el+28_az240.png","file_path":"images/view_008_tierA_mid_full_el+28_az240.png","tier":"A","tier_label":"Tier A Mid +28°","group":"tierA_mid","zone":"full","elev":28.0,"az":12.09,"eye":[17321.87375,3318.46886,11060.90257],"target":[-181.8662,-431.32004,1542.83103],"radius":20274.01082,"fovy":45.0,"fg_pct":33.48,"margins_lrtb":[0.0749,0.0684,0.1719,0.224]},{"view_index":9,"src":"capture_1536/images/view_009_tierA_mid_full_el+28_az270.png","file_path":"images/view_009_tierA_mid_full_el+28_az270.png","tier":"A","tier_label":"Tier A Mid +28°","group":"tierA_mid","zone":"full","elev":28.0,"az":42.09,"eye":[13101.9228,11567.96238,11060.90257],"target":[-181.8662,-431.32004,1542.83103],"radius":20274.01082,"fovy":45.0,"fg_pct":33.53,"margins_lrtb":[0.0729,0.0664,0.1849,0.2194]},{"view_index":10,"src":"capture_1536/images/view_010_tierA_mid_full_el+28_az300.png","file_path":"images/view_010_tierA_mid_full_el+28_az300.png","tier":"A","tier_label":"Tier A Mid +28°","group":"tierA_mid","zone":"full","elev":28.0,"az":72.09,"eye":[5322.59132,16602.25786,11060.90257],"target":[-181.8662,-431.32004,1542.83103],"radius":20274.01082,"fovy":45.0,"fg_pct":33.67,"margins_lrtb":[0.069,0.0703,0.1914,0.2207]},{"view_index":11,"src":"capture_1536/images/view_011_tierA_mid_full_el+28_az330.png","file_path":"images/view_011_tierA_mid_full_el+28_az330.png","tier":"A","tier_label":"Tier A Mid +28°","group":"tierA_mid","zone":"full","elev":28.0,"az":102.09,"eye":[-3931.6551,17072.4199,11060.90257],"target":[-181.8662,-431.32004,1542.83103],"radius":20274.01082,"fovy":45.0,"fg_pct":33.61,"margins_lrtb":[0.0684,0.0729,0.1999,0.2194]},{"view_index":12,"src":"capture_1536/images/view_012_tierB_low_full_el+14_az015.png","file_path":"images/view_012_tierB_low_full_el+14_az015.png","tier":"B","tier_label":"Tier B Low +14°","group":"tierB_low","zone":"full","elev":14.0,"az":147.09,"eye":[-16697.11963,10256.31629,6447.55816],"target":[-181.8662,-431.32004,1542.83103],"radius":20274.01082,"fovy":45.0,"fg_pct":21.35,"margins_lrtb":[0.0645,0.0677,0.2005,0.3424]},{"view_index":13,"src":"capture_1536/images/view_013_tierB_low_full_el+14_az060.png","file_path":"images/view_013_tierB_low_full_el+14_az060.png","tier":"B","tier_label":"Tier B Low +14°","group":"tierB_low","zone":"full","elev":14.0,"az":192.09,"eye":[-19417.21402,-4552.06761,6447.55816],"target":[-181.8662,-431.32004,1542.83103],"radius":20274.01082,"fovy":45.0,"fg_pct":21.01,"margins_lrtb":[0.069,0.0736,0.2005,0.3418]},{"view_index":14,"src":"capture_1536/images/view_014_tierB_low_full_el+14_az105.png","file_path":"images/view_014_tierB_low_full_el+14_az105.png","tier":"B","tier_label":"Tier B Low +14°","group":"tierB_low","zone":"full","elev":14.0,"az":237.09,"eye":[-10869.50253,-16946.57348,6447.55816],"target":[-181.8662,-431.32004,1542.83103],"radius":20274.01082,"fovy":45.0,"fg_pct":21.05,"margins_lrtb":[0.069,0.0697,0.2005,0.3418]},{"view_index":15,"src":"capture_1536/images/view_015_tierB_low_full_el+14_az150.png","file_path":"images/view_015_tierB_low_full_el+14_az150.png","tier":"B","tier_label":"Tier B Low +14°","group":"tierB_low","zone":"full","elev":14.0,"az":282.09,"eye":[3938.88137,-19666.66787,6447.55816],"target":[-181.8662,-431.32004,1542.83103],"radius":20274.01082,"fovy":45.0,"fg_pct":21.07,"margins_lrtb":[0.0684,0.071,0.2005,0.3438]},{"view_index":16,"src":"capture_1536/images/view_016_tierB_low_full_el+14_az195.png","file_path":"images/view_016_tierB_low_full_el+14_az195.png","tier":"B","tier_label":"Tier B Low +14°","group":"tierB_low","zone":"full","elev":14.0,"az":327.09,"eye":[16333.38724,-11118.95638,6447.55816],"target":[-181.8662,-431.32004,1542.83103],"radius":20274.01082,"fovy":45.0,"fg_pct":21.23,"margins_lrtb":[0.0716,0.0677,0.2005,0.3438]},{"view_index":17,"src":"capture_1536/images/view_017_tierB_low_full_el+14_az240.png","file_path":"images/view_017_tierB_low_full_el+14_az240.png","tier":"B","tier_label":"Tier B Low +14°","group":"tierB_low","zone":"full","elev":14.0,"az":12.09,"eye":[19053.48163,3689.42753,6447.55816],"target":[-181.8662,-431.32004,1542.83103],"radius":20274.01082,"fovy":45.0,"fg_pct":21.22,"margins_lrtb":[0.0742,0.0638,0.2005,0.3424]},{"view_index":18,"src":"capture_1536/images/view_018_tierB_low_full_el+14_az285.png","file_path":"images/view_018_tierB_low_full_el+14_az285.png","tier":"B","tier_label":"Tier B Low +14°","group":"tierB_low","zone":"full","elev":14.0,"az":57.09,"eye":[10505.77014,16083.93339,6447.55816],"target":[-181.8662,-431.32004,1542.83103],"radius":20274.01082,"fovy":45.0,"fg_pct":21.41,"margins_lrtb":[0.069,0.0684,0.2005,0.3411]},{"view_index":19,"src":"capture_1536/images/view_019_tierB_low_full_el+14_az330.png","file_path":"images/view_019_tierB_low_full_el+14_az330.png","tier":"B","tier_label":"Tier B Low +14°","group":"tierB_low","zone":"full","elev":14.0,"az":102.09,"eye":[-4302.61377,18804.02778,6447.55816],"target":[-181.8662,-431.32004,1542.83103],"radius":20274.01082,"fovy":45.0,"fg_pct":21.23,"margins_lrtb":[0.069,0.069,0.2005,0.3398]},{"view_index":20,"src":"capture_1536/images/view_020_tierC_high_full_el+52_az022.png","file_path":"images/view_020_tierC_high_full_el+52_az022.png","tier":"C","tier_label":"Tier C High +52°/+76°","group":"tierC_high","zone":"full","elev":52.0,"az":154.59,"eye":[-11456.4456,4924.27247,17518.96958],"target":[-181.8662,-431.32004,1542.83103],"radius":20274.01082,"fovy":45.0,"fg_pct":47.11,"margins_lrtb":[0.0742,0.071,0.1302,0.1029]},{"view_index":21,"src":"capture_1536/images/view_021_tierC_high_full_el+52_az068.png","file_path":"images/view_021_tierC_high_full_el+52_az068.png","tier":"C","tier_label":"Tier C High +52°/+76°","group":"tierC_high","zone":"full","elev":52.0,"az":199.59,"eye":[-11941.17353,-4616.67581,17518.96958],"target":[-181.8662,-431.32004,1542.83103],"radius":20274.01082,"fovy":45.0,"fg_pct":47.22,"margins_lrtb":[0.0716,0.0781,0.1328,0.0964]},{"view_index":22,"src":"capture_1536/images/view_022_tierC_high_full_el+52_az112.png","file_path":"images/view_022_tierC_high_full_el+52_az112.png","tier":"C","tier_label":"Tier C High +52°/+76°","group":"tierC_high","zone":"full","elev":52.0,"az":244.59,"eye":[-5537.45871,-11705.89945,17518.96958],"target":[-181.8662,-431.32004,1542.83103],"radius":20274.01082,"fovy":45.0,"fg_pct":47.05,"margins_lrtb":[0.0768,0.0762,0.0911,0.1048]},{"view_index":23,"src":"capture_1536/images/view_023_tierC_high_full_el+52_az158.png","file_path":"images/view_023_tierC_high_full_el+52_az158.png","tier":"C","tier_label":"Tier C High +52°/+76°","group":"tierC_high","zone":"full","elev":52.0,"az":289.59,"eye":[4003.48957,-12190.62737,17518.96958],"target":[-181.8662,-431.32004,1542.83103],"radius":20274.01082,"fovy":45.0,"fg_pct":47.16,"margins_lrtb":[0.0736,0.0749,0.0872,0.1042]},{"view_index":24,"src":"capture_1536/images/view_024_tierC_high_full_el+52_az202.png","file_path":"images/view_024_tierC_high_full_el+52_az202.png","tier":"C","tier_label":"Tier C High +52°/+76°","group":"tierC_high","zone":"full","elev":52.0,"az":334.59,"eye":[11092.71321,-5786.91255,17518.96958],"target":[-181.8662,-431.32004,1542.83103],"radius":20274.01082,"fovy":45.0,"fg_pct":47.01,"margins_lrtb":[0.0781,0.071,0.1204,0.1029]},{"view_index":25,"src":"capture_1536/images/view_025_tierC_high_full_el+52_az248.png","file_path":"images/view_025_tierC_high_full_el+52_az248.png","tier":"C","tier_label":"Tier C High +52°/+76°","group":"tierC_high","zone":"full","elev":52.0,"az":19.59,"eye":[11577.44114,3754.03573,17518.96958],"target":[-181.8662,-431.32004,1542.83103],"radius":20274.01082,"fovy":45.0,"fg_pct":47.05,"margins_lrtb":[0.0794,0.0729,0.1523,0.0957]},{"view_index":26,"src":"capture_1536/images/view_026_tierC_high_full_el+52_az292.png","file_path":"images/view_026_tierC_high_full_el+52_az292.png","tier":"C","tier_label":"Tier C High +52°/+76°","group":"tierC_high","zone":"full","elev":52.0,"az":64.59,"eye":[5173.72631,10843.25936,17518.96958],"target":[-181.8662,-431.32004,1542.83103],"radius":20274.01082,"fovy":45.0,"fg_pct":46.43,"margins_lrtb":[0.0742,0.0749,0.1888,0.1003]},{"view_index":27,"src":"capture_1536/images/view_027_tierC_high_full_el+52_az338.png","file_path":"images/view_027_tierC_high_full_el+52_az338.png","tier":"C","tier_label":"Tier C High +52°/+76°","group":"tierC_high","zone":"full","elev":52.0,"az":109.59,"eye":[-4367.22197,11327.98729,17518.96958],"target":[-181.8662,-431.32004,1542.83103],"radius":20274.01082,"fovy":45.0,"fg_pct":46.56,"margins_lrtb":[0.0736,0.0768,0.1986,0.0983]},{"view_index":28,"src":"capture_1536/images/view_028_tierC_high_full_el+76_az000.png","file_path":"images/view_028_tierC_high_full_el+76_az000.png","tier":"C","tier_label":"Tier C High +52°/+76°","group":"tierC_high","zone":"full","elev":76.0,"az":132.09,"eye":[-3469.59151,3208.35171,21214.61708],"target":[-181.8662,-431.32004,1542.83103],"radius":20274.01082,"fovy":45.0,"fg_pct":53.69,"margins_lrtb":[0.0742,0.0755,0.1113,0.0684]},{"view_index":29,"src":"capture_1536/images/view_029_tierC_high_full_el+76_az180.png","file_path":"images/view_029_tierC_high_full_el+76_az180.png","tier":"C","tier_label":"Tier C High +52°/+76°","group":"tierC_high","zone":"full","elev":76.0,"az":312.09,"eye":[3105.85911,-4070.9918,21214.61708],"target":[-181.8662,-431.32004,1542.83103],"radius":20274.01082,"fovy":45.0,"fg_pct":53.71,"margins_lrtb":[0.0749,0.0755,0.097,0.0684]},{"view_index":30,"src":"capture_1536/images/view_030_tierD_rim_full_el-12_az030.png","file_path":"images/view_030_tierD_rim_full_el-12_az030.png","tier":"D","tier_label":"Tier D Rim -12°","group":"tierD_rim","zone":"full","elev":-12.0,"az":162.09,"eye":[-19052.01601,5666.63182,-2672.37284],"target":[-181.8662,-431.32004,1542.83103],"radius":20274.01082,"fovy":45.0,"fg_pct":20.58,"margins_lrtb":[0.071,0.069,0.127,0.4284]},{"view_index":31,"src":"capture_1536/images/view_031_tierD_rim_full_el-12_az090.png","file_path":"images/view_031_tierD_rim_full_el-12_az090.png","tier":"D","tier_label":"Tier D Rim -12°","group":"tierD_rim","zone":"full","elev":-12.0,"az":222.09,"eye":[-14897.92233,-13724.37322,-2672.37284],"target":[-181.8662,-431.32004,1542.83103],"radius":20274.01082,"fovy":45.0,"fg_pct":20.15,"margins_lrtb":[0.0723,0.0801,0.1751,0.4277]},{"view_index":32,"src":"capture_1536/images/view_032_tierD_rim_full_el-12_az150.png","file_path":"images/view_032_tierD_rim_full_el-12_az150.png","tier":"D","tier_label":"Tier D Rim -12°","group":"tierD_rim","zone":"full","elev":-12.0,"az":282.09,"eye":[3972.22749,-19822.32509,-2672.37284],"target":[-181.8662,-431.32004,1542.83103],"radius":20274.01082,"fovy":45.0,"fg_pct":20.15,"margins_lrtb":[0.071,0.0749,0.2018,0.4277]},{"view_index":33,"src":"capture_1536/images/view_033_tierD_rim_full_el-12_az210.png","file_path":"images/view_033_tierD_rim_full_el-12_az210.png","tier":"D","tier_label":"Tier D Rim -12°","group":"tierD_rim","zone":"full","elev":-12.0,"az":342.09,"eye":[18688.28362,-6529.2719,-2672.37284],"target":[-181.8662,-431.32004,1542.83103],"radius":20274.01082,"fovy":45.0,"fg_pct":20.31,"margins_lrtb":[0.0755,0.069,0.1322,0.4284]},{"view_index":34,"src":"capture_1536/images/view_034_tierD_rim_full_el-12_az270.png","file_path":"images/view_034_tierD_rim_full_el-12_az270.png","tier":"D","tier_label":"Tier D Rim -12°","group":"tierD_rim","zone":"full","elev":-12.0,"az":42.09,"eye":[14534.18994,12861.73314,-2672.37284],"target":[-181.8662,-431.32004,1542.83103],"radius":20274.01082,"fovy":45.0,"fg_pct":20.97,"margins_lrtb":[0.0762,0.0677,0.11,0.4277]},{"view_index":35,"src":"capture_1536/images/view_035_tierD_rim_full_el-12_az330.png","file_path":"images/view_035_tierD_rim_full_el-12_az330.png","tier":"D","tier_label":"Tier D Rim -12°","group":"tierD_rim","zone":"full","elev":-12.0,"az":102.09,"eye":[-4335.95988,18959.685,-2672.37284],"target":[-181.8662,-431.32004,1542.83103],"radius":20274.01082,"fovy":45.0,"fg_pct":21.18,"margins_lrtb":[0.0703,0.0703,0.0957,0.429]},{"view_index":36,"src":"capture_1536/images/view_036_tierE_closeup_quad_NE_el+34_az025.png","file_path":"images/view_036_tierE_closeup_quad_NE_el+34_az025.png","tier":"E","tier_label":"Tier E Close-Up","group":"tierE_closeup","zone":"quad_NE","elev":34.0,"az":157.09,"eye":[-4995.53603,5088.23914,7857.34982],"target":[2268.13953,2018.68569,2538.42606],"radius":9511.78695,"fovy":45.0,"fg_pct":72.36,"margins_lrtb":[0.0,0.0,0.0,0.0]},{"view_index":37,"src":"capture_1536/images/view_037_tierE_closeup_quad_NE_el+19_az139.png","file_path":"images/view_037_tierE_closeup_quad_NE_el+19_az139.png","tier":"E","tier_label":"Tier E Close-Up","group":"tierE_closeup","zone":"quad_NE","elev":19.0,"az":271.09,"eye":[2439.47297,-6973.25341,5635.16098],"target":[2268.13953,2018.68569,2538.42606],"radius":9511.78695,"fovy":45.0,"fg_pct":64.33,"margins_lrtb":[0.0,0.0,0.0,0.0]},{"view_index":38,"src":"capture_1536/images/view_038_tierE_closeup_quad_NE_el+34_az205.png","file_path":"images/view_038_tierE_closeup_quad_NE_el+34_az205.png","tier":"E","tier_label":"Tier E Close-Up","group":"tierE_closeup","zone":"quad_NE","elev":34.0,"az":337.09,"eye":[9531.8151,-1050.86776,7857.34982],"target":[2268.13953,2018.68569,2538.42606],"radius":9511.78695,"fovy":45.0,"fg_pct":73.91,"margins_lrtb":[0.0,0.0553,0.0,0.0]},{"view_index":39,"src":"capture_1536/images/view_039_tierE_closeup_quad_NE_el+50_az295.png","file_path":"images/view_039_tierE_closeup_quad_NE_el+50_az295.png","tier":"E","tier_label":"Tier E Close-Up","group":"tierE_closeup","zone":"quad_NE","elev":50.0,"az":67.09,"eye":[4648.0931,7650.51808,9824.8776],"target":[2268.13953,2018.68569,2538.42606],"radius":9511.78695,"fovy":45.0,"fg_pct":92.28,"margins_lrtb":[0.0,0.0,0.0,0.0]},{"view_index":40,"src":"capture_1536/images/view_040_tierE_closeup_quad_NW_el+34_az045.png","file_path":"images/view_040_tierE_closeup_quad_NW_el+34_az045.png","tier":"E","tier_label":"Tier E Close-Up","group":"tierE_closeup","zone":"quad_NW","elev":34.0,"az":177.09,"eye":[-10507.34336,2418.79906,7857.34982],"target":[-2631.87193,2018.68569,2538.42606],"radius":9511.78695,"fovy":45.0,"fg_pct":77.38,"margins_lrtb":[0.0,0.0,0.0,0.0]},{"view_index":41,"src":"capture_1536/images/view_041_tierE_closeup_quad_NW_el+50_az135.png","file_path":"images/view_041_tierE_closeup_quad_NW_el+50_az135.png","tier":"E","tier_label":"Tier E Close-Up","group":"tierE_closeup","zone":"quad_NW","elev":50.0,"az":267.09,"eye":[-2942.09661,-4087.49771,9824.8776],"target":[-2631.87193,2018.68569,2538.42606],"radius":9511.78695,"fovy":45.0,"fg_pct":77.23,"margins_lrtb":[0.0,0.0,0.0234,0.0]},{"view_index":42,"src":"capture_1536/images/view_042_tierE_closeup_quad_NW_el+19_az211.png","file_path":"images/view_042_tierE_closeup_quad_NW_el+19_az211.png","tier":"E","tier_label":"Tier E Close-Up","group":"tierE_closeup","zone":"quad_NW","elev":19.0,"az":343.09,"eye":[5972.91529,-597.02852,5635.16098],"target":[-2631.87193,2018.68569,2538.42606],"radius":9511.78695,"fovy":45.0,"fg_pct":63.41,"margins_lrtb":[0.0,0.0,0.0,0.0]},{"view_index":43,"src":"capture_1536/images/view_043_tierE_closeup_quad_NW_el+50_az315.png","file_path":"images/view_043_tierE_closeup_quad_NW_el+50_az315.png","tier":"E","tier_label":"Tier E Close-Up","group":"tierE_closeup","zone":"quad_NW","elev":50.0,"az":87.09,"eye":[-2321.64725,8124.86908,9824.8776],"target":[-2631.87193,2018.68569,2538.42606],"radius":9511.78695,"fovy":45.0,"fg_pct":86.46,"margins_lrtb":[0.0,0.0215,0.0,0.0]},{"view_index":44,"src":"capture_1536/images/view_044_tierE_closeup_quad_SW_el+34_az065.png","file_path":"images/view_044_tierE_closeup_quad_SW_el+34_az065.png","tier":"E","tier_label":"Tier E Close-Up","group":"tierE_closeup","zone":"quad_SW","elev":34.0,"az":197.09,"eye":[-10169.24115,-5198.91206,7857.34982],"target":[-2631.87193,-2881.32577,2538.42606],"radius":9511.78695,"fovy":45.0,"fg_pct":77.4,"margins_lrtb":[0.0,0.0,0.0,0.0]},{"view_index":45,"src":"capture_1536/images/view_045_tierE_closeup_quad_SW_el+50_az155.png","file_path":"images/view_045_tierE_closeup_quad_SW_el+50_az155.png","tier":"E","tier_label":"Tier E Close-Up","group":"tierE_closeup","zone":"quad_SW","elev":50.0,"az":287.09,"eye":[-834.95005,-8725.36434,9824.8776],"target":[-2631.87193,-2881.32577,2538.42606],"radius":9511.78695,"fovy":45.0,"fg_pct":82.97,"margins_lrtb":[0.0612,0.0,0.0,0.0]},{"view_index":46,"src":"capture_1536/images/view_046_tierE_closeup_quad_SW_el+19_az221.png","file_path":"images/view_046_tierE_closeup_quad_SW_el+19_az221.png","tier":"E","tier_label":"Tier E Close-Up","group":"tierE_closeup","zone":"quad_SW","elev":19.0,"az":353.09,"eye":[6296.40324,-3963.09579,5635.16098],"target":[-2631.87193,-2881.32577,2538.42606],"radius":9511.78695,"fovy":45.0,"fg_pct":60.91,"margins_lrtb":[0.0,0.0,0.0,0.0]},{"view_index":47,"src":"capture_1536/images/view_047_tierE_closeup_quad_SW_el+22_az335.png","file_path":"images/view_047_tierE_closeup_quad_SW_el+22_az335.png","tier":"E","tier_label":"Tier E Close-Up","group":"tierE_closeup","zone":"quad_SW","elev":21.5,"az":107.09,"eye":[-5232.86743,5577.76098,6024.50765],"target":[-2631.87193,-2881.32577,2538.42606],"radius":9511.78695,"fovy":45.0,"fg_pct":64.25,"margins_lrtb":[0.0,0.0,0.0,0.0]},{"view_index":48,"src":"capture_1536/images/view_048_tierE_closeup_quad_SE_el+19_az346.png","file_path":"images/view_048_tierE_closeup_quad_SE_el+19_az346.png","tier":"E","tier_label":"Tier E Close-Up","group":"tierE_closeup","zone":"quad_SE","elev":19.0,"az":118.09,"eye":[-1966.7746,5052.76688,5635.16098],"target":[2268.13953,-2881.32577,2538.42606],"radius":9511.78695,"fovy":45.0,"fg_pct":60.5,"margins_lrtb":[0.0,0.0,0.0,0.0]},{"view_index":49,"src":"capture_1536/images/view_049_tierE_closeup_quad_SE_el+50_az100.png","file_path":"images/view_049_tierE_closeup_quad_SE_el+50_az100.png","tier":"E","tier_label":"Tier E Close-Up","group":"tierE_closeup","zone":"quad_SE","elev":50.0,"az":232.09,"eye":[-1488.34456,-7705.28082,9824.8776],"target":[2268.13953,-2881.32577,2538.42606],"radius":9511.78695,"fovy":45.0,"fg_pct":78.42,"margins_lrtb":[0.0,0.0749,0.0104,0.0]},{"view_index":50,"src":"capture_1536/images/view_050_tierE_closeup_quad_SE_el+34_az190.png","file_path":"images/view_050_tierE_closeup_quad_SE_el+34_az190.png","tier":"E","tier_label":"Tier E Close-Up","group":"tierE_closeup","zone":"quad_SE","elev":34.0,"az":322.09,"eye":[8489.85246,-7726.2643,7857.34982],"target":[2268.13953,-2881.32577,2538.42606],"radius":9511.78695,"fovy":45.0,"fg_pct":77.23,"margins_lrtb":[0.0,0.0,0.0,0.0501]},{"view_index":51,"src":"capture_1536/images/view_051_tierE_closeup_quad_SE_el+50_az280.png","file_path":"images/view_051_tierE_closeup_quad_SE_el+50_az280.png","tier":"E","tier_label":"Tier E Close-Up","group":"tierE_closeup","zone":"quad_SE","elev":50.0,"az":52.09,"eye":[6024.62363,1942.62927,9824.8776],"target":[2268.13953,-2881.32577,2538.42606],"radius":9511.78695,"fovy":45.0,"fg_pct":76.6,"margins_lrtb":[0.0508,0.0,0.0632,0.0]},{"view_index":52,"src":"capture_1536/images/view_052_tierE_closeup_center_el+38_az000.png","file_path":"images/view_052_tierE_closeup_center_el+38_az000.png","tier":"E","tier_label":"Tier E Close-Up","group":"tierE_closeup","zone":"center","elev":38.0,"az":132.09,"eye":[-5206.15891,5130.81625,8394.46685],"target":[-181.8662,-431.32004,2538.42606],"radius":9511.78695,"fovy":45.0,"fg_pct":83.02,"margins_lrtb":[0.0,0.0,0.0,0.0]},{"view_index":53,"src":"capture_1536/images/view_053_tierE_closeup_center_el+56_az090.png","file_path":"images/view_053_tierE_closeup_center_el+56_az090.png","tier":"E","tier_label":"Tier E Close-Up","group":"tierE_closeup","zone":"center","elev":56.0,"az":222.09,"eye":[-4128.90261,-3996.68868,10424.05483],"target":[-181.8662,-431.32004,2538.42606],"radius":9511.78695,"fovy":45.0,"fg_pct":95.6,"margins_lrtb":[0.0,0.0,0.0,0.0]},{"view_index":54,"src":"capture_1536/images/view_054_tierE_closeup_center_el+38_az180.png","file_path":"images/view_054_tierE_closeup_center_el+38_az180.png","tier":"E","tier_label":"Tier E Close-Up","group":"tierE_closeup","zone":"center","elev":38.0,"az":312.09,"eye":[4842.42651,-5993.45633,8394.46685],"target":[-181.8662,-431.32004,2538.42606],"radius":9511.78695,"fovy":45.0,"fg_pct":83.88,"margins_lrtb":[0.0,0.0,0.0,0.0]},{"view_index":55,"src":"capture_1536/images/view_055_tierE_closeup_center_el+22_az246.png","file_path":"images/view_055_tierE_closeup_center_el+22_az246.png","tier":"E","tier_label":"Tier E Close-Up","group":"tierE_closeup","zone":"center","elev":21.5,"az":18.09,"eye":[8230.53856,2316.91074,6024.50765],"target":[-181.8662,-431.32004,2538.42606],"radius":9511.78695,"fovy":45.0,"fg_pct":73.27,"margins_lrtb":[0.0,0.0,0.0,0.0]}]}</script>
+  <script>
+    (() => {
+      const data = JSON.parse(document.getElementById("inspector-data").textContent);
+      const frames = data.frames || [];
+      const tiers = data.tiers || [];
+      const tierColors = Object.fromEntries(tiers.map(t => [t.code, t.color]));
+      const frameByIndex = new Map(frames.map(f => [f.view_index, f]));
+
+      const state = {
+        activeTier: "ALL",
+        bgMode: "checker",
+        rigVisible: true,
+        selectedViewIndex: null,
+        modalPosInFiltered: 0,
+        zoom: 1,
+        panX: 0,
+        panY: 0
+      };
+
+      const tierTabsEl = document.getElementById("tier-tabs");
+      const galleryGridEl = document.getElementById("gallery-grid");
+      const galleryCountEl = document.getElementById("gallery-count-label");
+      const rigPanelEl = document.getElementById("rig-panel");
+      const rigToggleBtn = document.getElementById("rig-toggle-btn");
+      const rigLegendEl = document.getElementById("rig-legend");
+
+      const modalEl = document.getElementById("inspector-modal");
+      const modalTitleEl = document.getElementById("modal-title");
+      const modalTierBadgeEl = document.getElementById("modal-tier-badge");
+      const modalViewportEl = document.getElementById("modal-viewport");
+      const modalImgEl = document.getElementById("modal-img");
+      const modalSidebarEl = document.getElementById("modal-sidebar");
+      const viewportHudEl = document.getElementById("viewport-hud");
+      const zoom1xBtn = document.getElementById("zoom-1x-btn");
+      const zoom2xBtn = document.getElementById("zoom-2x-btn");
+
+      function getFilteredFrames() {
+        if (state.activeTier === "ALL") return frames;
+        return frames.filter(f => f.tier === state.activeTier);
+      }
+
+      function bgClass(mode) {
+        if (mode === "dark") return "bg-dark";
+        if (mode === "light") return "bg-light";
+        return "bg-checker";
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#39;");
+      }
+
+      function fmtVec(vec) {
+        if (!Array.isArray(vec) || vec.length < 3) return "N/A";
+        return `[${vec.map(v => Number(v).toFixed(4)).join(", ")}]`;
+      }
+
+      function renderTierTabs() {
+        const buttons = [
+          { code: "ALL", label: `All (${frames.length})`, color: "#e2e8f0" },
+          ...tiers.map(t => ({
+            code: t.code,
+            label: `${t.label} (${t.count})`,
+            color: t.color
+          }))
+        ];
+
+        tierTabsEl.innerHTML = buttons.map(b => `
+          <button type="button" class="tab-btn" data-tier="${b.code}" aria-pressed="${state.activeTier === b.code}">
+            <span class="tier-dot" style="background:${b.color}"></span>
+            <span>${escapeHtml(b.label)}</span>
+          </button>
+        `).join("");
+
+        tierTabsEl.querySelectorAll(".tab-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.activeTier = btn.dataset.tier || "ALL";
+            renderTierTabs();
+            renderGallery();
+            rigOrbit.draw();
+          });
+        });
+      }
+
+      function syncBgButtons() {
+        document.querySelectorAll("#bg-toggle-main .seg-btn, #bg-toggle-modal .seg-btn").forEach(btn => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.bg === state.bgMode));
+        });
+        document.querySelectorAll(".thumb-stage").forEach(el => {
+          el.classList.remove("bg-checker", "bg-dark", "bg-light");
+          el.classList.add(bgClass(state.bgMode));
+        });
+        modalViewportEl.classList.remove("bg-checker", "bg-dark", "bg-light");
+        modalViewportEl.classList.add(bgClass(state.bgMode));
+      }
+
+      document.querySelectorAll("#bg-toggle-main .seg-btn, #bg-toggle-modal .seg-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.bgMode = btn.dataset.bg || "checker";
+          syncBgButtons();
+        });
+      });
+
+      rigToggleBtn.addEventListener("click", () => {
+        state.rigVisible = !state.rigVisible;
+        rigPanelEl.hidden = !state.rigVisible;
+        rigToggleBtn.setAttribute("aria-expanded", String(state.rigVisible));
+        rigToggleBtn.textContent = state.rigVisible ? "Hide 3D Camera Rig" : "Show 3D Camera Rig";
+        if (state.rigVisible) {
+          rigOrbit.resize();
+          rigOrbit.draw();
+        }
+      });
+
+      function renderGallery() {
+        const list = getFilteredFrames();
+        galleryCountEl.textContent = `Showing ${list.length} of ${frames.length} views`;
+        const bgCls = bgClass(state.bgMode);
+
+        galleryGridEl.innerHTML = list.map(f => {
+          const color = tierColors[f.tier] || "#38bdf8";
+          const idxStr = String(f.view_index).padStart(2, "0");
+          const fgStr = f.fg_pct !== null && f.fg_pct !== undefined ? `${f.fg_pct.toFixed(1)}%` : "N/A";
+          const selectedCls = state.selectedViewIndex === f.view_index ? " is-selected" : "";
+          return `
+            <article class="view-card${selectedCls}" data-view="${f.view_index}">
+              <button type="button" class="card-trigger" data-view="${f.view_index}">
+                <div class="thumb-stage ${bgCls}">
+                  <img src="${escapeHtml(f.src)}" loading="lazy" decoding="async" alt="View #${idxStr} (${escapeHtml(f.tier_label)})">
+                  <div class="card-top-badge">
+                    <span class="idx-badge">#${idxStr}</span>
+                    <span class="tier-badge" style="color:${color}">Tier ${f.tier}</span>
+                  </div>
+                </div>
+                <div class="card-meta">
+                  <div class="meta-line">
+                    <span>el ${f.elev.toFixed(1)}° · az ${f.az.toFixed(1)}°</span>
+                    <span>fg ${fgStr}</span>
+                  </div>
+                  <div class="meta-line">
+                    <span class="meta-muted" title="${escapeHtml(f.zone)}">zone: ${escapeHtml(f.zone)}</span>
+                    <span class="meta-muted">r=${f.radius.toFixed(2)}</span>
+                  </div>
+                </div>
+              </button>
+            </article>
+          `;
+        }).join("");
+
+        galleryGridEl.querySelectorAll(".card-trigger").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const vIdx = Number(btn.dataset.view);
+            openModalByViewIndex(vIdx);
+          });
+        });
+      }
+
+      function updateZoomTransform() {
+        modalImgEl.style.transform = `translate(${state.panX}px, ${state.panY}px) scale(${state.zoom})`;
+        const isZoomed = state.zoom > 1.01;
+        modalViewportEl.classList.toggle("is-zoomed", isZoomed);
+        zoom1xBtn.setAttribute("aria-pressed", String(!isZoomed));
+        zoom2xBtn.setAttribute("aria-pressed", String(isZoomed));
+        viewportHudEl.textContent = `${state.zoom.toFixed(2)}x · ${isZoomed ? "Drag to pan · Double-click to reset" : "Click 2x or double-click image to zoom"}`;
+      }
+
+      function setZoom(newZoom) {
+        state.zoom = Math.min(4, Math.max(1, newZoom));
+        if (state.zoom <= 1.01) {
+          state.zoom = 1;
+          state.panX = 0;
+          state.panY = 0;
+        }
+        updateZoomTransform();
+      }
+
+      function populateModal(frame) {
+        state.selectedViewIndex = frame.view_index;
+        const idxStr = String(frame.view_index).padStart(2, "0");
+        const color = tierColors[frame.tier] || "#38bdf8";
+
+        modalTitleEl.textContent = `#${idxStr} — ${frame.tier_label} (${frame.zone})`;
+        modalTierBadgeEl.textContent = `Tier ${frame.tier}`;
+        modalTierBadgeEl.style.color = color;
+        modalImgEl.src = frame.src;
+        modalImgEl.alt = `Full resolution view #${idxStr}`;
+        setZoom(1);
+
+        const fgText = frame.fg_pct !== null && frame.fg_pct !== undefined ? `${frame.fg_pct.toFixed(2)}%` : "N/A";
+        const fovyText = frame.fovy !== null && frame.fovy !== undefined ? `${frame.fovy.toFixed(2)}°` : "N/A";
+        const m = frame.margins_lrtb;
+        const marginsHtml = Array.isArray(m) && m.length >= 4
+          ? `<div class="margins-grid">
+               <div class="margin-cell"><span>L</span><span>${Number(m[0]).toFixed(3)}</span></div>
+               <div class="margin-cell"><span>R</span><span>${Number(m[1]).toFixed(3)}</span></div>
+               <div class="margin-cell"><span>T</span><span>${Number(m[2]).toFixed(3)}</span></div>
+               <div class="margin-cell"><span>B</span><span>${Number(m[3]).toFixed(3)}</span></div>
+             </div>`
+          : `<div class="kv-row"><span class="kv-key">margins_lrtb</span><span class="kv-val">N/A</span></div>`;
+
+        modalSidebarEl.innerHTML = `
+          <div class="kv-section">
+            <h2>Identity & Framing</h2>
+            <div class="kv-row"><span class="kv-key">view_index</span><span class="kv-val">#${idxStr}</span></div>
+            <div class="kv-row"><span class="kv-key">group</span><span class="kv-val">${escapeHtml(frame.group)}</span></div>
+            <div class="kv-row"><span class="kv-key">zone</span><span class="kv-val">${escapeHtml(frame.zone)}</span></div>
+            <div class="kv-row"><span class="kv-key">fg%</span><span class="kv-val">${fgText}</span></div>
+            <div class="kv-row"><span class="kv-key">file</span><span class="kv-val">${escapeHtml(frame.src)}</span></div>
+          </div>
+          <div class="kv-section">
+            <h2>Camera Pose</h2>
+            <div class="kv-row"><span class="kv-key">elevation</span><span class="kv-val">${frame.elev.toFixed(2)}°</span></div>
+            <div class="kv-row"><span class="kv-key">azimuth</span><span class="kv-val">${frame.az.toFixed(2)}°</span></div>
+            <div class="kv-row"><span class="kv-key">radius</span><span class="kv-val">${frame.radius.toFixed(4)}</span></div>
+            <div class="kv-row"><span class="kv-key">fovy</span><span class="kv-val">${fovyText}</span></div>
+            <div class="kv-row"><span class="kv-key">eye</span><span class="kv-val">${fmtVec(frame.eye)}</span></div>
+            <div class="kv-row"><span class="kv-key">target</span><span class="kv-val">${fmtVec(frame.target)}</span></div>
+          </div>
+          <div class="kv-section">
+            <h2>Silhouette Margins (L / R / T / B)</h2>
+            ${marginsHtml}
+          </div>
+        `;
+
+        document.querySelectorAll(".view-card.is-selected").forEach(el => el.classList.remove("is-selected"));
+        const card = galleryGridEl.querySelector(`.view-card[data-view="${frame.view_index}"]`);
+        if (card) card.classList.add("is-selected");
+        rigOrbit.draw();
+      }
+
+      function openModalByViewIndex(viewIndex) {
+        const frame = frameByIndex.get(viewIndex);
+        if (!frame) return;
+        const list = getFilteredFrames();
+        const pos = list.findIndex(f => f.view_index === viewIndex);
+        state.modalPosInFiltered = pos >= 0 ? pos : 0;
+        populateModal(frame);
+        if (!modalEl.open) {
+          modalEl.showModal();
+        }
+      }
+
+      function stepModal(delta) {
+        const list = getFilteredFrames();
+        const navList = list.some(f => f.view_index === state.selectedViewIndex) ? list : frames;
+        if (!navList.length) return;
+        const curIdx = navList.findIndex(f => f.view_index === state.selectedViewIndex);
+        const nextIdx = (Math.max(0, curIdx) + delta + navList.length) % navList.length;
+        populateModal(navList[nextIdx]);
+      }
+
+      document.getElementById("modal-prev-btn").addEventListener("click", () => stepModal(-1));
+      document.getElementById("modal-next-btn").addEventListener("click", () => stepModal(1));
+      document.getElementById("modal-close-btn").addEventListener("click", () => modalEl.close());
+      zoom1xBtn.addEventListener("click", () => setZoom(1));
+      zoom2xBtn.addEventListener("click", () => setZoom(2));
+
+      modalEl.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          stepModal(-1);
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          stepModal(1);
+        }
+      });
+
+      // Fallback light-dismiss for browsers without <dialog closedby="any">
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        let pressedOutside = false;
+        const isOutside = (e) => {
+          const r = modalEl.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        modalEl.addEventListener("pointerdown", (e) => { pressedOutside = isOutside(e); });
+        modalEl.addEventListener("pointerup", (e) => { if (pressedOutside && isOutside(e)) modalEl.close(); });
+      }
+
+      // Modal zoom & drag-to-pan
+      let panDragging = false;
+      let panStartX = 0;
+      let panStartY = 0;
+      let panOrigX = 0;
+      let panOrigY = 0;
+
+      modalViewportEl.addEventListener("dblclick", () => {
+        setZoom(state.zoom > 1.01 ? 1 : 2);
+      });
+
+      modalViewportEl.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
+        setZoom(state.zoom * factor);
+      }, { passive: false });
+
+      modalViewportEl.addEventListener("pointerdown", (e) => {
+        if (state.zoom <= 1.01) return;
+        panDragging = true;
+        panStartX = e.clientX;
+        panStartY = e.clientY;
+        panOrigX = state.panX;
+        panOrigY = state.panY;
+        modalViewportEl.classList.add("is-dragging");
+        modalViewportEl.setPointerCapture(e.pointerId);
+      });
+
+      modalViewportEl.addEventListener("pointermove", (e) => {
+        if (!panDragging) return;
+        state.panX = panOrigX + (e.clientX - panStartX);
+        state.panY = panOrigY + (e.clientY - panStartY);
+        updateZoomTransform();
+      });
+
+      modalViewportEl.addEventListener("pointerup", (e) => {
+        if (!panDragging) return;
+        panDragging = false;
+        modalViewportEl.classList.remove("is-dragging");
+        if (modalViewportEl.hasPointerCapture(e.pointerId)) {
+          modalViewportEl.releasePointerCapture(e.pointerId);
+        }
+      });
+
+      // Pure 2D Canvas 3D Projection Rig Orbit Viewer
+      const rigOrbit = (() => {
+        const canvas = document.getElementById("rig-canvas");
+        const wrap = document.getElementById("rig-canvas-wrap");
+        const readout = document.getElementById("rig-readout");
+        const tooltip = document.getElementById("rig-tooltip");
+        const ctx = canvas.getContext("2d");
+
+        const deck = data.deck_target || [0, 0, 0];
+        const islandR = Math.max(0.1, Number(data.island_radius) || 1.0);
+        const maxCamDist = Math.max(
+          islandR * 2.4,
+          ...frames.map(f => Math.hypot(f.eye[0] - deck[0], f.eye[1] - deck[1], f.eye[2] - deck[2])),
+          1.0
+        );
+        const sceneScale = maxCamDist * 1.15;
+
+        let yawDeg = 35;
+        let pitchDeg = 28;
+        let zoom = 1.0;
+        let width = 800;
+        let height = 380;
+        let hoveredView = null;
+        let projectedDots = [];
+
+        rigLegendEl.innerHTML = tiers.map(t => `
+          <span class="legend-item">
+            <span class="tier-dot" style="background:${t.color}"></span>
+            <span>${escapeHtml(t.label)}</span>
+          </span>
+        `).join("");
+
+        function resize() {
+          const rect = wrap.getBoundingClientRect();
+          if (rect.width <= 0 || rect.height <= 0) return;
+          const dpr = window.devicePixelRatio || 1;
+          width = rect.width;
+          height = rect.height;
+          canvas.width = Math.round(width * dpr);
+          canvas.height = Math.round(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function projectPoint(pt) {
+          const yaw = (yawDeg * Math.PI) / 180;
+          const pitch = (pitchDeg * Math.PI) / 180;
+          const rx0 = pt[0] - deck[0];
+          const ry0 = pt[1] - deck[1];
+          const rz0 = pt[2] - deck[2];
+
+          const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
+          const x1 = rx0 * cosY - ry0 * sinY;
+          const y1 = rx0 * sinY + ry0 * cosY;
+          const z1 = rz0;
+
+          const cosP = Math.cos(pitch), sinP = Math.sin(pitch);
+          const camX = x1;
+          const camY = y1 * sinP + z1 * cosP;
+          const camZ = y1 * cosP - z1 * sinP;
+
+          const camDist = (sceneScale * 2.85) / zoom;
+          const depth = Math.max(sceneScale * 0.08, camDist + camZ);
+          const f = Math.min(width, height) * 1.05;
+          return {
+            x: width * 0.5 + (camX / depth) * f,
+            y: height * 0.53 - (camY / depth) * f,
+            depth
+          };
+        }
+
+        function draw() {
+          if (!state.rigVisible || !ctx) return;
+          ctx.clearRect(0, 0, width, height);
+          readout.textContent = `Yaw: ${Math.round(yawDeg)}° · Pitch: ${Math.round(pitchDeg)}° · Zoom: ${zoom.toFixed(2)}x`;
+
+          // Subtle ground reference ring
+          ctx.save();
+          ctx.beginPath();
+          const outerSteps = 64;
+          for (let i = 0; i <= outerSteps; i++) {
+            const a = (i / outerSteps) * Math.PI * 2;
+            const p = projectPoint([deck[0] + islandR * 1.45 * Math.cos(a), deck[1] + islandR * 1.45 * Math.sin(a), deck[2]]);
+            if (i === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          }
+          ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          // Circular island disc
+          ctx.beginPath();
+          for (let i = 0; i <= outerSteps; i++) {
+            const a = (i / outerSteps) * Math.PI * 2;
+            const p = projectPoint([deck[0] + islandR * Math.cos(a), deck[1] + islandR * Math.sin(a), deck[2]]);
+            if (i === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          }
+          ctx.closePath();
+          ctx.fillStyle = "rgba(56, 189, 248, 0.12)";
+          ctx.fill();
+          ctx.strokeStyle = "rgba(56, 189, 248, 0.55)";
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+
+          // Axis crosshairs & 4 quadrant markers
+          const quadrants = [
+            { label: "E (+X)", dx: 1, dy: 0 },
+            { label: "N (+Y)", dx: 0, dy: 1 },
+            { label: "W (-X)", dx: -1, dy: 0 },
+            { label: "S (-Y)", dx: 0, dy: -1 }
+          ];
+          const centerP = projectPoint(deck);
+          ctx.font = "600 11px ui-monospace, monospace";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+
+          for (const q of quadrants) {
+            const rimPt = [deck[0] + q.dx * islandR, deck[1] + q.dy * islandR, deck[2]];
+            const lblPt = [deck[0] + q.dx * islandR * 1.18, deck[1] + q.dy * islandR * 1.18, deck[2]];
+            const pRim = projectPoint(rimPt);
+            const pLbl = projectPoint(lblPt);
+
+            ctx.beginPath();
+            ctx.moveTo(centerP.x, centerP.y);
+            ctx.lineTo(pRim.x, pRim.y);
+            ctx.strokeStyle = "rgba(148, 163, 184, 0.25)";
+            ctx.lineWidth = 1;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(pRim.x, pRim.y, 4, 0, Math.PI * 2);
+            ctx.fillStyle = "#38bdf8";
+            ctx.fill();
+
+            ctx.fillStyle = "#cbd5e1";
+            ctx.fillText(q.label, pLbl.x, pLbl.y);
+          }
+
+          // Project cameras + look-at rays, sorted back-to-front
+          const items = frames.map(f => {
+            const pEye = projectPoint(f.eye);
+            const pTgt = projectPoint(f.target);
+            const active = state.activeTier === "ALL" || state.activeTier === f.tier;
+            return { frame: f, pEye, pTgt, active };
+          });
+          items.sort((a, b) => b.pEye.depth - a.pEye.depth);
+          projectedDots = items;
+
+          for (const item of items) {
+            const { frame, pEye, pTgt, active } = item;
+            const color = tierColors[frame.tier] || "#38bdf8";
+            const isHovered = hoveredView === frame.view_index;
+            const isSelected = state.selectedViewIndex === frame.view_index;
+
+            // Look-at vector
+            ctx.beginPath();
+            ctx.moveTo(pEye.x, pEye.y);
+            ctx.lineTo(pTgt.x, pTgt.y);
+            if (isHovered || isSelected) {
+              ctx.strokeStyle = color;
+              ctx.globalAlpha = 0.95;
+              ctx.lineWidth = 2;
+            } else {
+              ctx.strokeStyle = color;
+              ctx.globalAlpha = active ? 0.28 : 0.06;
+              ctx.lineWidth = 1;
+            }
+            ctx.stroke();
+
+            // Camera dot
+            const r = isHovered || isSelected ? 7.2 : (active ? 4.8 : 3.2);
+            ctx.beginPath();
+            ctx.arc(pEye.x, pEye.y, r, 0, Math.PI * 2);
+            ctx.fillStyle = color;
+            ctx.globalAlpha = active || isHovered || isSelected ? 0.95 : 0.2;
+            ctx.fill();
+
+            if (isHovered || isSelected) {
+              ctx.beginPath();
+              ctx.arc(pEye.x, pEye.y, r + 4, 0, Math.PI * 2);
+              ctx.strokeStyle = "#ffffff";
+              ctx.globalAlpha = 0.9;
+              ctx.lineWidth = 1.6;
+              ctx.stroke();
+            }
+          }
+          ctx.restore();
+        }
+
+        function findNearestDot(mx, my) {
+          let best = null;
+          let bestD2 = 13 * 13;
+          for (let i = projectedDots.length - 1; i >= 0; i--) {
+            const item = projectedDots[i];
+            const dx = item.pEye.x - mx;
+            const dy = item.pEye.y - my;
+            const d2 = dx * dx + dy * dy;
+            if (d2 <= bestD2) {
+              bestD2 = d2;
+              best = item.frame;
+            }
+          }
+          return best;
+        }
+
+        let dragging = false;
+        let dragMoved = false;
+        let lastX = 0;
+        let lastY = 0;
+
+        canvas.addEventListener("pointerdown", (e) => {
+          dragging = true;
+          dragMoved = false;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          canvas.setPointerCapture(e.pointerId);
+        });
+
+        canvas.addEventListener("pointermove", (e) => {
+          const rect = canvas.getBoundingClientRect();
+          const mx = e.clientX - rect.left;
+          const my = e.clientY - rect.top;
+
+          if (dragging) {
+            const dx = e.clientX - lastX;
+            const dy = e.clientY - lastY;
+            if (Math.hypot(dx, dy) > 2) dragMoved = true;
+            lastX = e.clientX;
+            lastY = e.clientY;
+            yawDeg = (yawDeg - dx * 0.45) % 360;
+            pitchDeg = Math.max(-88, Math.min(88, pitchDeg + dy * 0.45));
+            tooltip.hidden = true;
+            draw();
+            return;
+          }
+
+          const hit = findNearestDot(mx, my);
+          const nextHover = hit ? hit.view_index : null;
+          if (nextHover !== hoveredView) {
+            hoveredView = nextHover;
+            draw();
+          }
+          if (hit) {
+            canvas.style.cursor = "pointer";
+            const idxStr = String(hit.view_index).padStart(2, "0");
+            tooltip.innerHTML = `
+              <div><strong>#${idxStr}</strong> · ${escapeHtml(hit.group)}</div>
+              <div>zone: ${escapeHtml(hit.zone)} · el ${hit.elev.toFixed(1)}° · az ${hit.az.toFixed(1)}°</div>
+            `;
+            tooltip.style.left = `${Math.min(width - 210, Math.max(8, mx + 14))}px`;
+            tooltip.style.top = `${Math.max(8, my - 46)}px`;
+            tooltip.hidden = false;
+          } else {
+            canvas.style.cursor = "grab";
+            tooltip.hidden = true;
+          }
+        });
+
+        canvas.addEventListener("pointerup", (e) => {
+          if (!dragging) return;
+          dragging = false;
+          if (canvas.hasPointerCapture(e.pointerId)) {
+            canvas.releasePointerCapture(e.pointerId);
+          }
+          if (!dragMoved) {
+            const rect = canvas.getBoundingClientRect();
+            const hit = findNearestDot(e.clientX - rect.left, e.clientY - rect.top);
+            if (hit) {
+              // Defer opening until after the pointerup->click sequence finishes so <dialog closedby="any"> does not light-dismiss it.
+              setTimeout(() => openModalByViewIndex(hit.view_index), 0);
+            }
+          }
+        });
+
+        canvas.addEventListener("pointerleave", () => {
+          if (!dragging && hoveredView !== null) {
+            hoveredView = null;
+            tooltip.hidden = true;
+            draw();
+          }
+        });
+
+        canvas.addEventListener("wheel", (e) => {
+          e.preventDefault();
+          const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+          zoom = Math.max(0.45, Math.min(4.0, zoom * factor));
+          draw();
+        }, { passive: false });
+
+        document.getElementById("rig-reset-btn").addEventListener("click", () => {
+          yawDeg = 35;
+          pitchDeg = 28;
+          zoom = 1.0;
+          draw();
+        });
+
+        document.getElementById("rig-top-btn").addEventListener("click", () => {
+          yawDeg = 0;
+          pitchDeg = 88;
+          zoom = 1.0;
+          draw();
+        });
+
+        if ("ResizeObserver" in window) {
+          new ResizeObserver(() => {
+            resize();
+            draw();
+          }).observe(wrap);
+        } else {
+          window.addEventListener("resize", () => {
+            resize();
+            draw();
+          });
+        }
+
+        resize();
+        return { resize, draw };
+      })();
+
+      renderTierTabs();
+      syncBgButtons();
+      renderGallery();
+      rigOrbit.draw();
+    })();
+  </script>
+</body>
+</html>

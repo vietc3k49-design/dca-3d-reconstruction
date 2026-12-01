@@ -1,0 +1,27 @@
+{
+  "model": "FastSAM-s.pt",
+  "prompt_free": true,
+  "class_agnostic": true,
+  "num_views": 56,
+  "runtime_sec": 395.162,
+  "ms_per_view": 7056.46,
+  "peak_vram_mb": 3545.97,
+  "total_fused_instances": 27620,
+  "avg_instances_per_view": 493.214,
+  "total_global_or_both": 9053,
+  "total_tile_only": 18567,
+  "zoom_tile_gain_pct": 205.09,
+  "small_total": 27068,
+  "small_tile_only": 18441,
+  "small_zoom_tile_gain_pct": 213.76,
+  "medium_total": 488,
+  "large_total": 64,
+  "unique_classes_count": 1,
+  "class_histogram": [
+    {
+      "class_name": "object",
+      "count": 27620,
+      "small_count": 27068
+    }
+  ]
+}

@@ -1,0 +1,1591 @@
+{
+  "model": "yoloe-11s-seg-pf.pt",
+  "prompt_free": true,
+  "num_views": 56,
+  "runtime_sec": 85.766,
+  "ms_per_view": 1531.54,
+  "peak_vram_mb": 1768.76,
+  "total_fused_instances": 2027,
+  "avg_instances_per_view": 36.196,
+  "total_global_or_both": 815,
+  "total_tile_only": 1212,
+  "zoom_tile_gain_pct": 148.71,
+  "small_total": 1394,
+  "small_tile_only": 865,
+  "small_zoom_tile_gain_pct": 163.52,
+  "medium_total": 471,
+  "large_total": 162,
+  "unique_classes_count": 314,
+  "class_histogram": [
+    {
+      "class_name": "chair",
+      "count": 133,
+      "small_count": 132
+    },
+    {
+      "class_name": "cube",
+      "count": 88,
+      "small_count": 88
+    },
+    {
+      "class_name": "moon",
+      "count": 73,
+      "small_count": 73
+    },
+    {
+      "class_name": "umbrella",
+      "count": 71,
+      "small_count": 62
+    },
+    {
+      "class_name": "dollhouse",
+      "count": 60,
+      "small_count": 18
+    },
+    {
+      "class_name": "information desk",
+      "count": 57,
+      "small_count": 43
+    },
+    {
+      "class_name": "lamp shade",
+      "count": 55,
+      "small_count": 52
+    },
+    {
+      "class_name": "organization",
+      "count": 52,
+      "small_count": 5
+    },
+    {
+      "class_name": "pulpit",
+      "count": 44,
+      "small_count": 37
+    },
+    {
+      "class_name": "building block",
+      "count": 39,
+      "small_count": 27
+    },
+    {
+      "class_name": "mahjong",
+      "count": 37,
+      "small_count": 17
+    },
+    {
+      "class_name": "sky",
+      "count": 36,
+      "small_count": 21
+    },
+    {
+      "class_name": "balloon arch",
+      "count": 33,
+      "small_count": 14
+    },
+    {
+      "class_name": "lamp",
+      "count": 31,
+      "small_count": 29
+    },
+    {
+      "class_name": "balloon",
+      "count": 30,
+      "small_count": 30
+    },
+    {
+      "class_name": "hail",
+      "count": 30,
+      "small_count": 30
+    },
+    {
+      "class_name": "abacus",
+      "count": 28,
+      "small_count": 3
+    },
+    {
+      "class_name": "pigeon",
+      "count": 28,
+      "small_count": 25
+    },
+    {
+      "class_name": "passbook",
+      "count": 27,
+      "small_count": 27
+    },
+    {
+      "class_name": "beach ball",
+      "count": 26,
+      "small_count": 26
+    },
+    {
+      "class_name": "studio shot",
+      "count": 26,
+      "small_count": 8
+    },
+    {
+      "class_name": "summer evening",
+      "count": 25,
+      "small_count": 8
+    },
+    {
+      "class_name": "bomb",
+      "count": 23,
+      "small_count": 23
+    },
+    {
+      "class_name": "ticket booth",
+      "count": 23,
+      "small_count": 10
+    },
+    {
+      "class_name": "sunshade",
+      "count": 21,
+      "small_count": 19
+    },
+    {
+      "class_name": "assembly line",
+      "count": 19,
+      "small_count": 2
+    },
+    {
+      "class_name": "ghost",
+      "count": 19,
+      "small_count": 18
+    },
+    {
+      "class_name": "tea party",
+      "count": 17,
+      "small_count": 0
+    },
+    {
+      "class_name": "playing mahjong",
+      "count": 16,
+      "small_count": 12
+    },
+    {
+      "class_name": "battleship",
+      "count": 15,
+      "small_count": 0
+    },
+    {
+      "class_name": "glass floor",
+      "count": 15,
+      "small_count": 2
+    },
+    {
+      "class_name": "skylight",
+      "count": 15,
+      "small_count": 14
+    },
+    {
+      "class_name": "gingerbread house",
+      "count": 14,
+      "small_count": 2
+    },
+    {
+      "class_name": "pearl",
+      "count": 14,
+      "small_count": 14
+    },
+    {
+      "class_name": "crayon",
+      "count": 13,
+      "small_count": 13
+    },
+    {
+      "class_name": "neon",
+      "count": 13,
+      "small_count": 13
+    },
+    {
+      "class_name": "changing table",
+      "count": 11,
+      "small_count": 10
+    },
+    {
+      "class_name": "disco ball",
+      "count": 11,
+      "small_count": 11
+    },
+    {
+      "class_name": "formation",
+      "count": 11,
+      "small_count": 0
+    },
+    {
+      "class_name": "screen",
+      "count": 11,
+      "small_count": 6
+    },
+    {
+      "class_name": "toy car",
+      "count": 11,
+      "small_count": 11
+    },
+    {
+      "class_name": "tree frog",
+      "count": 11,
+      "small_count": 11
+    },
+    {
+      "class_name": "playhouse",
+      "count": 10,
+      "small_count": 8
+    },
+    {
+      "class_name": "still life",
+      "count": 10,
+      "small_count": 0
+    },
+    {
+      "class_name": "christmas light",
+      "count": 9,
+      "small_count": 5
+    },
+    {
+      "class_name": "envelope",
+      "count": 9,
+      "small_count": 9
+    },
+    {
+      "class_name": "poker chip",
+      "count": 9,
+      "small_count": 9
+    },
+    {
+      "class_name": "shipping container",
+      "count": 9,
+      "small_count": 6
+    },
+    {
+      "class_name": "snowball",
+      "count": 9,
+      "small_count": 9
+    },
+    {
+      "class_name": "tv drama",
+      "count": 9,
+      "small_count": 8
+    },
+    {
+      "class_name": "billboard",
+      "count": 8,
+      "small_count": 0
+    },
+    {
+      "class_name": "bird",
+      "count": 8,
+      "small_count": 8
+    },
+    {
+      "class_name": "car logo",
+      "count": 8,
+      "small_count": 8
+    },
+    {
+      "class_name": "stuffed toy",
+      "count": 8,
+      "small_count": 8
+    },
+    {
+      "class_name": "toy",
+      "count": 8,
+      "small_count": 8
+    },
+    {
+      "class_name": "trio",
+      "count": 8,
+      "small_count": 1
+    },
+    {
+      "class_name": "vine",
+      "count": 8,
+      "small_count": 4
+    },
+    {
+      "class_name": "basketball backboard",
+      "count": 7,
+      "small_count": 7
+    },
+    {
+      "class_name": "diving board",
+      "count": 7,
+      "small_count": 6
+    },
+    {
+      "class_name": "dot",
+      "count": 7,
+      "small_count": 7
+    },
+    {
+      "class_name": "fly",
+      "count": 7,
+      "small_count": 5
+    },
+    {
+      "class_name": "hot air balloon",
+      "count": 7,
+      "small_count": 5
+    },
+    {
+      "class_name": "line up",
+      "count": 7,
+      "small_count": 1
+    },
+    {
+      "class_name": "showcase",
+      "count": 7,
+      "small_count": 0
+    },
+    {
+      "class_name": "gurdwara",
+      "count": 6,
+      "small_count": 0
+    },
+    {
+      "class_name": "jelly bean",
+      "count": 6,
+      "small_count": 6
+    },
+    {
+      "class_name": "paper lantern",
+      "count": 6,
+      "small_count": 5
+    },
+    {
+      "class_name": "pennant",
+      "count": 6,
+      "small_count": 6
+    },
+    {
+      "class_name": "assembly",
+      "count": 5,
+      "small_count": 1
+    },
+    {
+      "class_name": "beach chair",
+      "count": 5,
+      "small_count": 5
+    },
+    {
+      "class_name": "cabin car",
+      "count": 5,
+      "small_count": 5
+    },
+    {
+      "class_name": "drawing pin",
+      "count": 5,
+      "small_count": 5
+    },
+    {
+      "class_name": "mural",
+      "count": 5,
+      "small_count": 0
+    },
+    {
+      "class_name": "music stool",
+      "count": 5,
+      "small_count": 5
+    },
+    {
+      "class_name": "national flag",
+      "count": 5,
+      "small_count": 5
+    },
+    {
+      "class_name": "storage box",
+      "count": 5,
+      "small_count": 4
+    },
+    {
+      "class_name": "sundial",
+      "count": 5,
+      "small_count": 2
+    },
+    {
+      "class_name": "symmetry",
+      "count": 5,
+      "small_count": 0
+    },
+    {
+      "class_name": "acrylic paint",
+      "count": 4,
+      "small_count": 0
+    },
+    {
+      "class_name": "air conditioning",
+      "count": 4,
+      "small_count": 4
+    },
+    {
+      "class_name": "amusement park",
+      "count": 4,
+      "small_count": 0
+    },
+    {
+      "class_name": "basketball stadium",
+      "count": 4,
+      "small_count": 0
+    },
+    {
+      "class_name": "box",
+      "count": 4,
+      "small_count": 2
+    },
+    {
+      "class_name": "breadbox",
+      "count": 4,
+      "small_count": 2
+    },
+    {
+      "class_name": "church bench",
+      "count": 4,
+      "small_count": 2
+    },
+    {
+      "class_name": "coaster",
+      "count": 4,
+      "small_count": 1
+    },
+    {
+      "class_name": "construction site",
+      "count": 4,
+      "small_count": 0
+    },
+    {
+      "class_name": "desktop",
+      "count": 4,
+      "small_count": 0
+    },
+    {
+      "class_name": "document",
+      "count": 4,
+      "small_count": 4
+    },
+    {
+      "class_name": "fish",
+      "count": 4,
+      "small_count": 4
+    },
+    {
+      "class_name": "gift box",
+      "count": 4,
+      "small_count": 3
+    },
+    {
+      "class_name": "grid",
+      "count": 4,
+      "small_count": 3
+    },
+    {
+      "class_name": "icon",
+      "count": 4,
+      "small_count": 4
+    },
+    {
+      "class_name": "indoor",
+      "count": 4,
+      "small_count": 0
+    },
+    {
+      "class_name": "light show",
+      "count": 4,
+      "small_count": 1
+    },
+    {
+      "class_name": "mechanical fan",
+      "count": 4,
+      "small_count": 4
+    },
+    {
+      "class_name": "placard",
+      "count": 4,
+      "small_count": 2
+    },
+    {
+      "class_name": "podium",
+      "count": 4,
+      "small_count": 1
+    },
+    {
+      "class_name": "scale model",
+      "count": 4,
+      "small_count": 0
+    },
+    {
+      "class_name": "sheet music",
+      "count": 4,
+      "small_count": 2
+    },
+    {
+      "class_name": "snowman",
+      "count": 4,
+      "small_count": 4
+    },
+    {
+      "class_name": "sphere",
+      "count": 4,
+      "small_count": 4
+    },
+    {
+      "class_name": "tablet computer",
+      "count": 4,
+      "small_count": 0
+    },
+    {
+      "class_name": "traffic cone",
+      "count": 4,
+      "small_count": 4
+    },
+    {
+      "class_name": "tv genre",
+      "count": 4,
+      "small_count": 1
+    },
+    {
+      "class_name": "warning sign",
+      "count": 4,
+      "small_count": 2
+    },
+    {
+      "class_name": "water tank",
+      "count": 4,
+      "small_count": 3
+    },
+    {
+      "class_name": "aquarium fish",
+      "count": 3,
+      "small_count": 3
+    },
+    {
+      "class_name": "board game",
+      "count": 3,
+      "small_count": 1
+    },
+    {
+      "class_name": "bookmark",
+      "count": 3,
+      "small_count": 1
+    },
+    {
+      "class_name": "carousel",
+      "count": 3,
+      "small_count": 0
+    },
+    {
+      "class_name": "cartoon illustration",
+      "count": 3,
+      "small_count": 3
+    },
+    {
+      "class_name": "character sculpture",
+      "count": 3,
+      "small_count": 3
+    },
+    {
+      "class_name": "christmas market",
+      "count": 3,
+      "small_count": 0
+    },
+    {
+      "class_name": "electric chair",
+      "count": 3,
+      "small_count": 3
+    },
+    {
+      "class_name": "exhibition",
+      "count": 3,
+      "small_count": 0
+    },
+    {
+      "class_name": "fabric store",
+      "count": 3,
+      "small_count": 0
+    },
+    {
+      "class_name": "fin",
+      "count": 3,
+      "small_count": 3
+    },
+    {
+      "class_name": "float",
+      "count": 3,
+      "small_count": 0
+    },
+    {
+      "class_name": "handkerchief",
+      "count": 3,
+      "small_count": 3
+    },
+    {
+      "class_name": "loom",
+      "count": 3,
+      "small_count": 0
+    },
+    {
+      "class_name": "mail slot",
+      "count": 3,
+      "small_count": 3
+    },
+    {
+      "class_name": "matchbox",
+      "count": 3,
+      "small_count": 3
+    },
+    {
+      "class_name": "obelisk",
+      "count": 3,
+      "small_count": 3
+    },
+    {
+      "class_name": "parachute",
+      "count": 3,
+      "small_count": 2
+    },
+    {
+      "class_name": "person",
+      "count": 3,
+      "small_count": 3
+    },
+    {
+      "class_name": "plaque",
+      "count": 3,
+      "small_count": 3
+    },
+    {
+      "class_name": "resin",
+      "count": 3,
+      "small_count": 0
+    },
+    {
+      "class_name": "road sign",
+      "count": 3,
+      "small_count": 0
+    },
+    {
+      "class_name": "science fiction film",
+      "count": 3,
+      "small_count": 0
+    },
+    {
+      "class_name": "scoreboard",
+      "count": 3,
+      "small_count": 1
+    },
+    {
+      "class_name": "siding",
+      "count": 3,
+      "small_count": 2
+    },
+    {
+      "class_name": "solar battery",
+      "count": 3,
+      "small_count": 3
+    },
+    {
+      "class_name": "speaker",
+      "count": 3,
+      "small_count": 3
+    },
+    {
+      "class_name": "stack",
+      "count": 3,
+      "small_count": 1
+    },
+    {
+      "class_name": "toyshop",
+      "count": 3,
+      "small_count": 0
+    },
+    {
+      "class_name": "turbine",
+      "count": 3,
+      "small_count": 3
+    },
+    {
+      "class_name": "vector icon",
+      "count": 3,
+      "small_count": 3
+    },
+    {
+      "class_name": "weather",
+      "count": 3,
+      "small_count": 2
+    },
+    {
+      "class_name": "ball",
+      "count": 2,
+      "small_count": 2
+    },
+    {
+      "class_name": "beanbag",
+      "count": 2,
+      "small_count": 2
+    },
+    {
+      "class_name": "bench",
+      "count": 2,
+      "small_count": 2
+    },
+    {
+      "class_name": "billard",
+      "count": 2,
+      "small_count": 2
+    },
+    {
+      "class_name": "boiled egg",
+      "count": 2,
+      "small_count": 2
+    },
+    {
+      "class_name": "bottle cap",
+      "count": 2,
+      "small_count": 2
+    },
+    {
+      "class_name": "bowling ball",
+      "count": 2,
+      "small_count": 2
+    },
+    {
+      "class_name": "bulletin board",
+      "count": 2,
+      "small_count": 1
+    },
+    {
+      "class_name": "cake",
+      "count": 2,
+      "small_count": 0
+    },
+    {
+      "class_name": "canvas",
+      "count": 2,
+      "small_count": 0
+    },
+    {
+      "class_name": "car",
+      "count": 2,
+      "small_count": 2
+    },
+    {
+      "class_name": "coloring book",
+      "count": 2,
+      "small_count": 2
+    },
+    {
+      "class_name": "company",
+      "count": 2,
+      "small_count": 2
+    },
+    {
+      "class_name": "constellation",
+      "count": 2,
+      "small_count": 2
+    },
+    {
+      "class_name": "crt screen",
+      "count": 2,
+      "small_count": 1
+    },
+    {
+      "class_name": "darkness",
+      "count": 2,
+      "small_count": 0
+    },
+    {
+      "class_name": "dart",
+      "count": 2,
+      "small_count": 2
+    },
+    {
+      "class_name": "embellishment",
+      "count": 2,
+      "small_count": 0
+    },
+    {
+      "class_name": "facial tissue holder",
+      "count": 2,
+      "small_count": 2
+    },
+    {
+      "class_name": "fairground",
+      "count": 2,
+      "small_count": 0
+    },
+    {
+      "class_name": "fighter jet",
+      "count": 2,
+      "small_count": 1
+    },
+    {
+      "class_name": "flag",
+      "count": 2,
+      "small_count": 2
+    },
+    {
+      "class_name": "flare",
+      "count": 2,
+      "small_count": 2
+    },
+    {
+      "class_name": "flatfish",
+      "count": 2,
+      "small_count": 2
+    },
+    {
+      "class_name": "foosball",
+      "count": 2,
+      "small_count": 2
+    },
+    {
+      "class_name": "football game",
+      "count": 2,
+      "small_count": 0
+    },
+    {
+      "class_name": "glass box",
+      "count": 2,
+      "small_count": 1
+    },
+    {
+      "class_name": "glass wall",
+      "count": 2,
+      "small_count": 0
+    },
+    {
+      "class_name": "glider",
+      "count": 2,
+      "small_count": 1
+    },
+    {
+      "class_name": "golf cart",
+      "count": 2,
+      "small_count": 2
+    },
+    {
+      "class_name": "harpsichord",
+      "count": 2,
+      "small_count": 2
+    },
+    {
+      "class_name": "kite",
+      "count": 2,
+      "small_count": 1
+    },
+    {
+      "class_name": "lime",
+      "count": 2,
+      "small_count": 2
+    },
+    {
+      "class_name": "mantle",
+      "count": 2,
+      "small_count": 1
+    },
+    {
+      "class_name": "map",
+      "count": 2,
+      "small_count": 1
+    },
+    {
+      "class_name": "martial arts gym",
+      "count": 2,
+      "small_count": 0
+    },
+    {
+      "class_name": "mezzanine",
+      "count": 2,
+      "small_count": 0
+    },
+    {
+      "class_name": "musical keyboard",
+      "count": 2,
+      "small_count": 0
+    },
+    {
+      "class_name": "paperback book",
+      "count": 2,
+      "small_count": 2
+    },
+    {
+      "class_name": "pendulum",
+      "count": 2,
+      "small_count": 2
+    },
+    {
+      "class_name": "phonebook",
+      "count": 2,
+      "small_count": 2
+    },
+    {
+      "class_name": "play billiard",
+      "count": 2,
+      "small_count": 2
+    },
+    {
+      "class_name": "playroom",
+      "count": 2,
+      "small_count": 0
+    },
+    {
+      "class_name": "poker table",
+      "count": 2,
+      "small_count": 0
+    },
+    {
+      "class_name": "projection screen",
+      "count": 2,
+      "small_count": 2
+    },
+    {
+      "class_name": "screw",
+      "count": 2,
+      "small_count": 2
+    },
+    {
+      "class_name": "seminar",
+      "count": 2,
+      "small_count": 0
+    },
+    {
+      "class_name": "slot machine",
+      "count": 2,
+      "small_count": 1
+    },
+    {
+      "class_name": "street light",
+      "count": 2,
+      "small_count": 2
+    },
+    {
+      "class_name": "superhero",
+      "count": 2,
+      "small_count": 2
+    },
+    {
+      "class_name": "tapestry",
+      "count": 2,
+      "small_count": 0
+    },
+    {
+      "class_name": "traffic sign",
+      "count": 2,
+      "small_count": 0
+    },
+    {
+      "class_name": "triangle",
+      "count": 2,
+      "small_count": 2
+    },
+    {
+      "class_name": "video game",
+      "count": 2,
+      "small_count": 1
+    },
+    {
+      "class_name": "water drop",
+      "count": 2,
+      "small_count": 2
+    },
+    {
+      "class_name": "airplane window",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "altar",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "angel",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "animation film",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "aquarium",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "aqueduct",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "army base",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "arrow",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "auditorium",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "backdrop",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "backlight",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "ball pit",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "balustrade",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "bar code",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "beach hut",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "blackberry",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "block",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "bomber",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "boulder",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "bumblebee",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "bundle",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "bust",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "cactus",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "cancer",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "candle holder",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "cartoon character",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "casino",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "caterpillar",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "centerpiece",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "chessboard",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "chinese garden",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "chinese tower",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "circle",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "clip",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "clown fish",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "community",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "cone",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "control",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "control tower",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "couch",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "cricket ball",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "day bed",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "dragonfly",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "electricity",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "electronic",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "event",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "fashion illustration",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "fault",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "festival",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "fixture",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "floor plan",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "flower bed",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "flyer",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "food stand",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "frosty",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "glass building",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "glow",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "hamburg",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "hardback book",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "hassock",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "history",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "ice sculpture",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "infrastructure",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "ipad",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "juggle",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "level",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "loveseat",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "mandala",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "meeting room",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "mosaic",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "movie poster",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "municipality",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "neon light",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "newsstand",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "notepad",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "number icon",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "paperweight",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "pavilion",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "piggy bank",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "pillow",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "pin",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "publication",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "pyramid",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "queue",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "rainbow",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "roof garden",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "rubik's cube",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "seashell",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "shape",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "shower cap",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "side cabinet",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "sign",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "signature",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "silo",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "snowflake",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "spider",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "sports ball",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "step stool",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "stop light",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "storm cloud",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "sunflower",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "swirl",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "sword",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "table",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "teal",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "terrace",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "territory",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "theater",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "throne",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "tournament",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "turquoise",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "vegetable garden",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "wall lamp",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "water lily",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "webcam",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "wedding cake",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "window",
+      "count": 1,
+      "small_count": 1
+    },
+    {
+      "class_name": "workbench",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "wrapping paper",
+      "count": 1,
+      "small_count": 0
+    },
+    {
+      "class_name": "wreath",
+      "count": 1,
+      "small_count": 0
+    }
+  ]
+}

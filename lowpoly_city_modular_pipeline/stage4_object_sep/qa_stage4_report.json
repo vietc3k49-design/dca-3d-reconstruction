@@ -1,0 +1,226 @@
+{
+  "passed": true,
+  "html_path": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage4_object_sep\\lowpoly_city_stage4_objects_viewer.html",
+  "port": 8795,
+  "browser_channel": "msedge",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "port_open_after_shutdown": false,
+  "fps": 108.81,
+  "fps_info": {
+    "fps": 108.81,
+    "frames": 71,
+    "window_ms": 652.5,
+    "viewer_reported_fps": 106.8,
+    "hud_stat_fps": "107 FPS"
+  },
+  "gl_error": 0,
+  "gl_error_init": 0,
+  "gl_error_after": 0,
+  "hud_width_px": 282.0,
+  "top_bar_wrapped": false,
+  "hud_no_placeholder_ok": true,
+  "hud_placeholder_bugs": [],
+  "hud_fields": {
+    "statFps": "107 FPS",
+    "hudTitle": "Stage 4: 3D-First Objects",
+    "metric-k": "SH / covScale",
+    "metric-v ": "123,159 (50.9%)",
+    "metric-v hi": "181 | 23 objs",
+    "metric-v cyan": "1.10° | 5",
+    "metric-v gold": "SH2 | 949332×",
+    "explodeVal": "0.00",
+    "node_12": "Objects",
+    "objVisSummary": "205 / 205",
+    "obj-id": "#204",
+    "obj-badge support": "Support",
+    "obj-count": "66",
+    "obj-badge grounded": "Grounded",
+    "obj-badge elevated": "Elevated",
+    "splatScaleVal": "1.00×",
+    "liveSplats": "242,015 / 242,015 splats",
+    "liveGl": "GL OK"
+  },
+  "hud_layout_debug": {
+    "hud_panels": [
+      {
+        "id": "hudPanel",
+        "width": 282,
+        "height": 728
+      }
+    ],
+    "top_bars": [
+      {
+        "id": "top-bar",
+        "height": 36,
+        "childCount": 7,
+        "rowTops": [
+          16,
+          16,
+          16,
+          16,
+          19,
+          16,
+          21
+        ],
+        "wrapped": false
+      }
+    ]
+  },
+  "viewer_state_init": {
+    "ready": true,
+    "splatCount": 242015,
+    "objectCount": 205,
+    "visibleObjectCount": 205,
+    "preset": "isometric",
+    "colorMode": "sh2",
+    "explode": 0,
+    "hideBase": false,
+    "elevationFilter": "all",
+    "isolatedId": null,
+    "fps": 60,
+    "glError": 0,
+    "bgTheme": "dark"
+  },
+  "viewer_state_hide_base_before": {
+    "ready": true,
+    "splatCount": 242015,
+    "objectCount": 205,
+    "visibleObjectCount": 205,
+    "preset": "topdown",
+    "colorMode": "id",
+    "explode": 0,
+    "hideBase": false,
+    "elevationFilter": "all",
+    "isolatedId": null,
+    "fps": 109.8,
+    "glError": 0,
+    "bgTheme": "dark"
+  },
+  "viewer_state_hide_base_after": {
+    "ready": true,
+    "splatCount": 242015,
+    "objectCount": 205,
+    "visibleObjectCount": 204,
+    "preset": "topdown",
+    "colorMode": "id",
+    "explode": 0,
+    "hideBase": true,
+    "elevationFilter": "all",
+    "isolatedId": null,
+    "fps": 114.3,
+    "glError": 0,
+    "bgTheme": "dark"
+  },
+  "viewer_state_isolated": {
+    "ready": true,
+    "splatCount": 242015,
+    "objectCount": 205,
+    "visibleObjectCount": 1,
+    "preset": "isometric",
+    "colorMode": "sh2",
+    "explode": 0,
+    "hideBase": false,
+    "elevationFilter": "all",
+    "isolatedId": 1,
+    "fps": 101.8,
+    "glError": 0,
+    "bgTheme": "dark"
+  },
+  "pixel_diffs": {
+    "explode_vs_unexploded_mean_abs": 19.7968,
+    "hide_base_topdown_mean_abs": 42.6447,
+    "isolated_vs_full_iso_mean_abs": 15.5708
+  },
+  "screenshots": {
+    "dir": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage4_object_sep\\qa_screenshots",
+    "files": {
+      "01_iso_sh2.png": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage4_object_sep\\qa_screenshots\\01_iso_sh2.png",
+      "02_iso_obj_ids.png": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage4_object_sep\\qa_screenshots\\02_iso_obj_ids.png",
+      "03_iso_exploded_ids.png": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage4_object_sep\\qa_screenshots\\03_iso_exploded_ids.png",
+      "04_topdown_hide_base.png": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage4_object_sep\\qa_screenshots\\04_topdown_hide_base.png",
+      "05_closeup_hybrid.png": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage4_object_sep\\qa_screenshots\\05_closeup_hybrid.png",
+      "06_isolated_top_obj.png": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage4_object_sep\\qa_screenshots\\06_isolated_top_obj.png"
+    },
+    "stats": {
+      "01_iso_sh2.png": {
+        "full_mean_rgb": 37.45,
+        "full_std_rgb": 42.233,
+        "canvas_mean_rgb": 38.169,
+        "canvas_std_rgb": 43.264,
+        "canvas_w": 1280,
+        "canvas_h": 800
+      },
+      "02_iso_obj_ids.png": {
+        "full_mean_rgb": 63.401,
+        "full_std_rgb": 60.033,
+        "canvas_mean_rgb": 71.157,
+        "canvas_std_rgb": 62.765,
+        "canvas_w": 1280,
+        "canvas_h": 800
+      },
+      "03_iso_exploded_ids.png": {
+        "full_mean_rgb": 67.91,
+        "full_std_rgb": 60.644,
+        "canvas_mean_rgb": 76.782,
+        "canvas_std_rgb": 62.719,
+        "canvas_w": 1280,
+        "canvas_h": 800
+      },
+      "04_topdown_hide_base.png": {
+        "full_mean_rgb": 31.353,
+        "full_std_rgb": 41.629,
+        "canvas_mean_rgb": 30.394,
+        "canvas_std_rgb": 42.562,
+        "canvas_w": 1280,
+        "canvas_h": 800
+      },
+      "05_closeup_hybrid.png": {
+        "full_mean_rgb": 56.926,
+        "full_std_rgb": 50.501,
+        "canvas_mean_rgb": 62.525,
+        "canvas_std_rgb": 52.168,
+        "canvas_w": 1280,
+        "canvas_h": 800
+      },
+      "06_isolated_top_obj.png": {
+        "full_mean_rgb": 23.546,
+        "full_std_rgb": 25.805,
+        "canvas_mean_rgb": 20.283,
+        "canvas_std_rgb": 19.827,
+        "canvas_w": 1280,
+        "canvas_h": 800
+      }
+    }
+  },
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "assertions": {
+    "zero_console_errors": true,
+    "zero_page_errors": true,
+    "zero_failed_requests": true,
+    "viewer_ready": true,
+    "gl_error_zero": true,
+    "fps_gt_zero": true,
+    "hud_width_le_295": true,
+    "top_bar_not_wrapped": true,
+    "hud_no_placeholders": true,
+    "all_6_screenshots_non_blank": true,
+    "explode_diff_gt_1": true,
+    "hide_base_diff_gt_1": true,
+    "hide_base_visible_count_ok": true,
+    "isolate_diff_gt_1": true,
+    "audit_sheet_created": true,
+    "port_released_after_shutdown": true
+  },
+  "audit_sheet_png": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage4_object_sep\\qa_stage4_webgl_audit_sheet.png",
+  "audit_sheet_size": [
+    1740,
+    852
+  ],
+  "elapsed_s": 9.981,
+  "generated_at_utc": "2026-11-30T16:49:32.562515+00:00"
+}

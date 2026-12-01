@@ -1,0 +1,604 @@
+{
+  "viewer_url": "http://127.0.0.1:8792/lowpoly_city_init_pc_viewer.html",
+  "browser": "Microsoft Edge (headless, ANGLE SwiftShader WebGL 2.0)",
+  "viewport": {
+    "width": 1400,
+    "height": 900
+  },
+  "passed": true,
+  "errors": {
+    "console_errors": [],
+    "console_warnings": [
+      "[.WebGL-0x5acc00658e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x5acc00658e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x5acc00658e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x5acc00658e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    ],
+    "page_errors": [],
+    "request_failures": [],
+    "http_errors": []
+  },
+  "server_shutdown": {
+    "port": 8792,
+    "port_open_after_shutdown": false,
+    "socket_connect_closed_ok": true
+  },
+  "gpu_vram_check": {
+    "before": "0 MiB, 0 %",
+    "after": "0 MiB, 0 %"
+  },
+  "steps": [
+    {
+      "step": "default_adaptive_rgb_iso_cams_on",
+      "gl_error": 0,
+      "err_banner_hidden": true,
+      "stats": {
+        "activeMode": "adaptive_rgb",
+        "pointCount": 109736,
+        "fps": 7.5,
+        "canvasSize": {
+          "width": 1400,
+          "height": 900
+        },
+        "cameraPresets": [
+          "iso",
+          "top",
+          "closeup",
+          "street"
+        ],
+        "pointSize": 3.2,
+        "showCameras": true,
+        "background": "dark",
+        "cameraCount": 50,
+        "embeddedStats": {
+          "stage2_reg": "50/56",
+          "rot_err_deg": 0.048,
+          "n_adaptive": 109736,
+          "n_uniform": 109495,
+          "n_sparse": 4580,
+          "tier_counts": {
+            "base": 15112,
+            "mid": 12657,
+            "fastsam_high": 77387,
+            "dca_anchor": 4580
+          },
+          "fastsam_gain_x": 1.25,
+          "alpha_leak_pct": 0.3,
+          "fg_coverage_pct": 91,
+          "n_cameras": 50,
+          "n_full_cameras": 30,
+          "n_closeup_cameras": 20
+        }
+      },
+      "canvas_coverage": {
+        "width": 1400,
+        "height": 900,
+        "canvas_pixels_excluding_hud": 1100040,
+        "non_bg_pixels": 194840,
+        "non_bg_fraction": 0.17712083196974657,
+        "non_bg_pct": 17.712083196974657
+      },
+      "screenshot": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage3a_init_pc\\qa_pc_viewer_rgb.png"
+    },
+    {
+      "step": "priority_tiers_iso",
+      "gl_error": 0,
+      "err_banner_hidden": true,
+      "stats": {
+        "activeMode": "priority_tiers",
+        "pointCount": 109736,
+        "fps": 8.9,
+        "canvasSize": {
+          "width": 1400,
+          "height": 900
+        },
+        "cameraPresets": [
+          "iso",
+          "top",
+          "closeup",
+          "street"
+        ],
+        "pointSize": 3.2,
+        "showCameras": true,
+        "background": "dark",
+        "cameraCount": 50,
+        "embeddedStats": {
+          "stage2_reg": "50/56",
+          "rot_err_deg": 0.048,
+          "n_adaptive": 109736,
+          "n_uniform": 109495,
+          "n_sparse": 4580,
+          "tier_counts": {
+            "base": 15112,
+            "mid": 12657,
+            "fastsam_high": 77387,
+            "dca_anchor": 4580
+          },
+          "fastsam_gain_x": 1.25,
+          "alpha_leak_pct": 0.3,
+          "fg_coverage_pct": 91,
+          "n_cameras": 50,
+          "n_full_cameras": 30,
+          "n_closeup_cameras": 20
+        }
+      },
+      "canvas_coverage": {
+        "width": 1400,
+        "height": 900,
+        "canvas_pixels_excluding_hud": 1100040,
+        "non_bg_pixels": 214146,
+        "non_bg_fraction": 0.1946711028689866,
+        "non_bg_pct": 19.46711028689866
+      },
+      "screenshot": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage3a_init_pc\\qa_pc_viewer_priority.png"
+    },
+    {
+      "step": "adaptive_rgb_closeup",
+      "gl_error": 0,
+      "err_banner_hidden": true,
+      "stats": {
+        "activeMode": "adaptive_rgb",
+        "pointCount": 109736,
+        "fps": 8.3,
+        "canvasSize": {
+          "width": 1400,
+          "height": 900
+        },
+        "cameraPresets": [
+          "iso",
+          "top",
+          "closeup",
+          "street"
+        ],
+        "pointSize": 3.2,
+        "showCameras": true,
+        "background": "dark",
+        "cameraCount": 50,
+        "embeddedStats": {
+          "stage2_reg": "50/56",
+          "rot_err_deg": 0.048,
+          "n_adaptive": 109736,
+          "n_uniform": 109495,
+          "n_sparse": 4580,
+          "tier_counts": {
+            "base": 15112,
+            "mid": 12657,
+            "fastsam_high": 77387,
+            "dca_anchor": 4580
+          },
+          "fastsam_gain_x": 1.25,
+          "alpha_leak_pct": 0.3,
+          "fg_coverage_pct": 91,
+          "n_cameras": 50,
+          "n_full_cameras": 30,
+          "n_closeup_cameras": 20
+        }
+      },
+      "canvas_coverage": {
+        "width": 1400,
+        "height": 900,
+        "canvas_pixels_excluding_hud": 1100040,
+        "non_bg_pixels": 380992,
+        "non_bg_fraction": 0.34634376931747934,
+        "non_bg_pct": 34.63437693174794
+      },
+      "screenshot": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage3a_init_pc\\qa_pc_viewer_closeup.png"
+    },
+    {
+      "step": "adaptive_rgb_street",
+      "gl_error": 0,
+      "err_banner_hidden": true,
+      "stats": {
+        "activeMode": "adaptive_rgb",
+        "pointCount": 109736,
+        "fps": 8.1,
+        "canvasSize": {
+          "width": 1400,
+          "height": 900
+        },
+        "cameraPresets": [
+          "iso",
+          "top",
+          "closeup",
+          "street"
+        ],
+        "pointSize": 3.2,
+        "showCameras": true,
+        "background": "dark",
+        "cameraCount": 50,
+        "embeddedStats": {
+          "stage2_reg": "50/56",
+          "rot_err_deg": 0.048,
+          "n_adaptive": 109736,
+          "n_uniform": 109495,
+          "n_sparse": 4580,
+          "tier_counts": {
+            "base": 15112,
+            "mid": 12657,
+            "fastsam_high": 77387,
+            "dca_anchor": 4580
+          },
+          "fastsam_gain_x": 1.25,
+          "alpha_leak_pct": 0.3,
+          "fg_coverage_pct": 91,
+          "n_cameras": 50,
+          "n_full_cameras": 30,
+          "n_closeup_cameras": 20
+        }
+      },
+      "canvas_coverage": {
+        "width": 1400,
+        "height": 900,
+        "canvas_pixels_excluding_hud": 1100040,
+        "non_bg_pixels": 290932,
+        "non_bg_fraction": 0.2644740191265772,
+        "non_bg_pct": 26.44740191265772
+      },
+      "screenshot": null
+    },
+    {
+      "step": "adaptive_rgb_top",
+      "gl_error": 0,
+      "err_banner_hidden": true,
+      "stats": {
+        "activeMode": "adaptive_rgb",
+        "pointCount": 109736,
+        "fps": 8.1,
+        "canvasSize": {
+          "width": 1400,
+          "height": 900
+        },
+        "cameraPresets": [
+          "iso",
+          "top",
+          "closeup",
+          "street"
+        ],
+        "pointSize": 3.2,
+        "showCameras": true,
+        "background": "dark",
+        "cameraCount": 50,
+        "embeddedStats": {
+          "stage2_reg": "50/56",
+          "rot_err_deg": 0.048,
+          "n_adaptive": 109736,
+          "n_uniform": 109495,
+          "n_sparse": 4580,
+          "tier_counts": {
+            "base": 15112,
+            "mid": 12657,
+            "fastsam_high": 77387,
+            "dca_anchor": 4580
+          },
+          "fastsam_gain_x": 1.25,
+          "alpha_leak_pct": 0.3,
+          "fg_coverage_pct": 91,
+          "n_cameras": 50,
+          "n_full_cameras": 30,
+          "n_closeup_cameras": 20
+        }
+      },
+      "canvas_coverage": {
+        "width": 1400,
+        "height": 900,
+        "canvas_pixels_excluding_hud": 1100040,
+        "non_bg_pixels": 213448,
+        "non_bg_fraction": 0.19403658048798225,
+        "non_bg_pct": 19.403658048798224
+      },
+      "screenshot": null
+    },
+    {
+      "step": "uniform_rgb_iso",
+      "gl_error": 0,
+      "err_banner_hidden": true,
+      "stats": {
+        "activeMode": "uniform_rgb",
+        "pointCount": 109495,
+        "fps": 6.5,
+        "canvasSize": {
+          "width": 1400,
+          "height": 900
+        },
+        "cameraPresets": [
+          "iso",
+          "top",
+          "closeup",
+          "street"
+        ],
+        "pointSize": 3.2,
+        "showCameras": true,
+        "background": "dark",
+        "cameraCount": 50,
+        "embeddedStats": {
+          "stage2_reg": "50/56",
+          "rot_err_deg": 0.048,
+          "n_adaptive": 109736,
+          "n_uniform": 109495,
+          "n_sparse": 4580,
+          "tier_counts": {
+            "base": 15112,
+            "mid": 12657,
+            "fastsam_high": 77387,
+            "dca_anchor": 4580
+          },
+          "fastsam_gain_x": 1.25,
+          "alpha_leak_pct": 0.3,
+          "fg_coverage_pct": 91,
+          "n_cameras": 50,
+          "n_full_cameras": 30,
+          "n_closeup_cameras": 20
+        }
+      },
+      "canvas_coverage": {
+        "width": 1400,
+        "height": 900,
+        "canvas_pixels_excluding_hud": 1100040,
+        "non_bg_pixels": 207615,
+        "non_bg_fraction": 0.18873404603468966,
+        "non_bg_pct": 18.873404603468966
+      },
+      "screenshot": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage3a_init_pc\\qa_pc_viewer_uniform_vs_sparse.png"
+    },
+    {
+      "step": "sparse_dca_iso",
+      "gl_error": 0,
+      "err_banner_hidden": true,
+      "stats": {
+        "activeMode": "sparse_dca",
+        "pointCount": 4580,
+        "fps": 6.4,
+        "canvasSize": {
+          "width": 1400,
+          "height": 900
+        },
+        "cameraPresets": [
+          "iso",
+          "top",
+          "closeup",
+          "street"
+        ],
+        "pointSize": 3.2,
+        "showCameras": true,
+        "background": "dark",
+        "cameraCount": 50,
+        "embeddedStats": {
+          "stage2_reg": "50/56",
+          "rot_err_deg": 0.048,
+          "n_adaptive": 109736,
+          "n_uniform": 109495,
+          "n_sparse": 4580,
+          "tier_counts": {
+            "base": 15112,
+            "mid": 12657,
+            "fastsam_high": 77387,
+            "dca_anchor": 4580
+          },
+          "fastsam_gain_x": 1.25,
+          "alpha_leak_pct": 0.3,
+          "fg_coverage_pct": 91,
+          "n_cameras": 50,
+          "n_full_cameras": 30,
+          "n_closeup_cameras": 20
+        }
+      },
+      "canvas_coverage": {
+        "width": 1400,
+        "height": 900,
+        "canvas_pixels_excluding_hud": 1100040,
+        "non_bg_pixels": 31260,
+        "non_bg_fraction": 0.02841714846732846,
+        "non_bg_pct": 2.841714846732846
+      },
+      "screenshot": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\lowpoly_city_modular_pipeline\\stage3a_init_pc\\qa_pc_viewer_uniform_vs_sparse.png"
+    },
+    {
+      "step": "adaptive_rgb_cams_off",
+      "gl_error": 0,
+      "err_banner_hidden": true,
+      "stats": {
+        "activeMode": "adaptive_rgb",
+        "pointCount": 109736,
+        "fps": 9.6,
+        "canvasSize": {
+          "width": 1400,
+          "height": 900
+        },
+        "cameraPresets": [
+          "iso",
+          "top",
+          "closeup",
+          "street"
+        ],
+        "pointSize": 3.2,
+        "showCameras": false,
+        "background": "dark",
+        "cameraCount": 50,
+        "embeddedStats": {
+          "stage2_reg": "50/56",
+          "rot_err_deg": 0.048,
+          "n_adaptive": 109736,
+          "n_uniform": 109495,
+          "n_sparse": 4580,
+          "tier_counts": {
+            "base": 15112,
+            "mid": 12657,
+            "fastsam_high": 77387,
+            "dca_anchor": 4580
+          },
+          "fastsam_gain_x": 1.25,
+          "alpha_leak_pct": 0.3,
+          "fg_coverage_pct": 91,
+          "n_cameras": 50,
+          "n_full_cameras": 30,
+          "n_closeup_cameras": 20
+        }
+      },
+      "canvas_coverage": {
+        "width": 1400,
+        "height": 900,
+        "canvas_pixels_excluding_hud": 1100040,
+        "non_bg_pixels": 185683,
+        "non_bg_fraction": 0.16879658921493765,
+        "non_bg_pct": 16.879658921493764
+      },
+      "screenshot": null
+    },
+    {
+      "step": "adaptive_rgb_cams_back_on",
+      "gl_error": 0,
+      "err_banner_hidden": true,
+      "stats": {
+        "activeMode": "adaptive_rgb",
+        "pointCount": 109736,
+        "fps": 7.9,
+        "canvasSize": {
+          "width": 1400,
+          "height": 900
+        },
+        "cameraPresets": [
+          "iso",
+          "top",
+          "closeup",
+          "street"
+        ],
+        "pointSize": 3.2,
+        "showCameras": true,
+        "background": "dark",
+        "cameraCount": 50,
+        "embeddedStats": {
+          "stage2_reg": "50/56",
+          "rot_err_deg": 0.048,
+          "n_adaptive": 109736,
+          "n_uniform": 109495,
+          "n_sparse": 4580,
+          "tier_counts": {
+            "base": 15112,
+            "mid": 12657,
+            "fastsam_high": 77387,
+            "dca_anchor": 4580
+          },
+          "fastsam_gain_x": 1.25,
+          "alpha_leak_pct": 0.3,
+          "fg_coverage_pct": 91,
+          "n_cameras": 50,
+          "n_full_cameras": 30,
+          "n_closeup_cameras": 20
+        }
+      },
+      "canvas_coverage": {
+        "width": 1400,
+        "height": 900,
+        "canvas_pixels_excluding_hud": 1100040,
+        "non_bg_pixels": 194840,
+        "non_bg_fraction": 0.17712083196974657,
+        "non_bg_pct": 17.712083196974657
+      },
+      "screenshot": null
+    },
+    {
+      "step": "adaptive_rgb_light_bg",
+      "gl_error": 0,
+      "err_banner_hidden": true,
+      "stats": {
+        "activeMode": "adaptive_rgb",
+        "pointCount": 109736,
+        "fps": 7.8,
+        "canvasSize": {
+          "width": 1400,
+          "height": 900
+        },
+        "cameraPresets": [
+          "iso",
+          "top",
+          "closeup",
+          "street"
+        ],
+        "pointSize": 3.2,
+        "showCameras": true,
+        "background": "light",
+        "cameraCount": 50,
+        "embeddedStats": {
+          "stage2_reg": "50/56",
+          "rot_err_deg": 0.048,
+          "n_adaptive": 109736,
+          "n_uniform": 109495,
+          "n_sparse": 4580,
+          "tier_counts": {
+            "base": 15112,
+            "mid": 12657,
+            "fastsam_high": 77387,
+            "dca_anchor": 4580
+          },
+          "fastsam_gain_x": 1.25,
+          "alpha_leak_pct": 0.3,
+          "fg_coverage_pct": 91,
+          "n_cameras": 50,
+          "n_full_cameras": 30,
+          "n_closeup_cameras": 20
+        }
+      },
+      "canvas_coverage": {
+        "width": 1400,
+        "height": 900,
+        "canvas_pixels_excluding_hud": 1100040,
+        "non_bg_pixels": 239470,
+        "non_bg_fraction": 0.21769208392422093,
+        "non_bg_pct": 21.769208392422094
+      },
+      "screenshot": null
+    },
+    {
+      "step": "adaptive_rgb_pointsize_4_5",
+      "gl_error": 0,
+      "err_banner_hidden": true,
+      "stats": {
+        "activeMode": "adaptive_rgb",
+        "pointCount": 109736,
+        "fps": 8.8,
+        "canvasSize": {
+          "width": 1400,
+          "height": 900
+        },
+        "cameraPresets": [
+          "iso",
+          "top",
+          "closeup",
+          "street"
+        ],
+        "pointSize": 4.5,
+        "showCameras": true,
+        "background": "dark",
+        "cameraCount": 50,
+        "embeddedStats": {
+          "stage2_reg": "50/56",
+          "rot_err_deg": 0.048,
+          "n_adaptive": 109736,
+          "n_uniform": 109495,
+          "n_sparse": 4580,
+          "tier_counts": {
+            "base": 15112,
+            "mid": 12657,
+            "fastsam_high": 77387,
+            "dca_anchor": 4580
+          },
+          "fastsam_gain_x": 1.25,
+          "alpha_leak_pct": 0.3,
+          "fg_coverage_pct": 91,
+          "n_cameras": 50,
+          "n_full_cameras": 30,
+          "n_closeup_cameras": 20
+        }
+      },
+      "canvas_coverage": {
+        "width": 1400,
+        "height": 900,
+        "canvas_pixels_excluding_hud": 1100040,
+        "non_bg_pixels": 242015,
+        "non_bg_fraction": 0.22000563615868513,
+        "non_bg_pct": 22.000563615868515
+      },
+      "screenshot": null
+    }
+  ]
+}

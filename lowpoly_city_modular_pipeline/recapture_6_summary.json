@@ -1,0 +1,88 @@
+{
+  "replaced": [
+    {
+      "view_index": 37,
+      "zone": "quad_NE",
+      "old_file": "view_037_tierE_closeup_quad_NE_el+50_az115.png",
+      "old_elev_deg": 50.0,
+      "old_az_deg": 115.0,
+      "old_cloud_pct": 8.61,
+      "new_file": "view_037_tierE_closeup_quad_NE_el+19_az139.png",
+      "new_elev_deg": 19.0,
+      "new_az_deg": 139.0,
+      "new_radius": 9511.79,
+      "new_cloud_pct": 0.29,
+      "new_fg_pct": 64.333
+    },
+    {
+      "view_index": 42,
+      "zone": "quad_NW",
+      "old_file": "view_042_tierE_closeup_quad_NW_el+34_az225.png",
+      "old_elev_deg": 34.0,
+      "old_az_deg": 225.0,
+      "old_cloud_pct": 7.9,
+      "new_file": "view_042_tierE_closeup_quad_NW_el+19_az211.png",
+      "new_elev_deg": 19.0,
+      "new_az_deg": 211.0,
+      "new_radius": 9511.79,
+      "new_cloud_pct": 0.33,
+      "new_fg_pct": 63.412
+    },
+    {
+      "view_index": 46,
+      "zone": "quad_SW",
+      "old_file": "view_046_tierE_closeup_quad_SW_el+34_az245.png",
+      "old_elev_deg": 34.0,
+      "old_az_deg": 245.0,
+      "old_cloud_pct": 10.37,
+      "new_file": "view_046_tierE_closeup_quad_SW_el+19_az221.png",
+      "new_elev_deg": 19.0,
+      "new_az_deg": 221.0,
+      "new_radius": 9511.79,
+      "new_cloud_pct": 0.6,
+      "new_fg_pct": 60.912
+    },
+    {
+      "view_index": 47,
+      "zone": "quad_SW",
+      "old_file": "view_047_tierE_closeup_quad_SW_el+50_az335.png",
+      "old_elev_deg": 50.0,
+      "old_az_deg": 335.0,
+      "old_cloud_pct": 7.8,
+      "new_file": "view_047_tierE_closeup_quad_SW_el+22_az335.png",
+      "new_elev_deg": 21.5,
+      "new_az_deg": 335.0,
+      "new_radius": 9511.79,
+      "new_cloud_pct": 0.47,
+      "new_fg_pct": 64.245
+    },
+    {
+      "view_index": 48,
+      "zone": "quad_SE",
+      "old_file": "view_048_tierE_closeup_quad_SE_el+34_az010.png",
+      "old_elev_deg": 34.0,
+      "old_az_deg": 10.0,
+      "old_cloud_pct": 15.09,
+      "new_file": "view_048_tierE_closeup_quad_SE_el+19_az346.png",
+      "new_elev_deg": 19.0,
+      "new_az_deg": 346.0,
+      "new_radius": 9511.79,
+      "new_cloud_pct": 0.41,
+      "new_fg_pct": 60.499
+    },
+    {
+      "view_index": 55,
+      "zone": "center",
+      "old_file": "view_055_tierE_closeup_center_el+56_az270.png",
+      "old_elev_deg": 56.0,
+      "old_az_deg": 270.0,
+      "old_cloud_pct": 8.45,
+      "new_file": "view_055_tierE_closeup_center_el+22_az246.png",
+      "new_elev_deg": 21.5,
+      "new_az_deg": 246.0,
+      "new_radius": 9511.79,
+      "new_cloud_pct": 0.39,
+      "new_fg_pct": 73.269
+    }
+  ]
+}

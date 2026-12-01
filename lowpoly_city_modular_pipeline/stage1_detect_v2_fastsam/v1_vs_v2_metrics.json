@@ -1,0 +1,44 @@
+{
+  "v1_yoloe_pf": {
+    "model": "yoloe-11s-seg-pf.pt",
+    "class_agnostic": false,
+    "runtime_sec": 85.766,
+    "peak_vram_mb": 1768.76,
+    "total_fused_instances": 2027,
+    "avg_instances_per_view": 36.196,
+    "total_tile_only": 1212,
+    "zoom_tile_gain_pct": 148.71,
+    "small_total": 1394,
+    "small_tile_only": 865,
+    "small_zoom_tile_gain_pct": 163.52,
+    "whole_scene_blobs_gt45_count": 55,
+    "views_with_blob_gt45": 54,
+    "avg_fg_coverage_pct": 94.78,
+    "mean_center_seam_edge_pct": 20.16,
+    "max_center_seam_edge_pct": 45.57
+  },
+  "v2_fastsam_6crop": {
+    "model": "FastSAM-s.pt",
+    "class_agnostic": true,
+    "runtime_sec": 395.162,
+    "peak_vram_mb": 3545.97,
+    "total_fused_instances": 27620,
+    "avg_instances_per_view": 493.214,
+    "total_tile_only": 18567,
+    "zoom_tile_gain_pct": 205.09,
+    "small_total": 27068,
+    "small_tile_only": 18441,
+    "small_zoom_tile_gain_pct": 213.76,
+    "whole_scene_blobs_gt45_count": 0,
+    "views_with_blob_gt45": 0,
+    "avg_fg_coverage_pct": 59.62,
+    "mean_center_seam_edge_pct": 12.58,
+    "max_center_seam_edge_pct": 28.06
+  },
+  "deltas": {
+    "total_instances_ratio": 13.63,
+    "small_instances_ratio": 19.42,
+    "whole_scene_blobs_removed": 55,
+    "seam_edge_reduction_pct": 7.58
+  }
+}

@@ -1,0 +1,9 @@
+# Lowpoly City Stage 5 Material
+newmtl SatinPBR_4K
+Ka 0.0000 0.0000 0.0000
+Kd 1.0000 1.0000 1.0000
+Ks 0.0400 0.0400 0.0400
+Ns 32.0000
+d 1.0
+illum 2
+map_Kd atlas_4k_srgb.png

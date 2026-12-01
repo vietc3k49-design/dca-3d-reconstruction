@@ -1,0 +1,342 @@
+{
+  "width": 1536,
+  "height": 1536,
+  "offsets": {
+    "view_000_tierA_mid_full_el+28_az000": [
+      88,
+      256,
+      1368,
+      960
+    ],
+    "view_001_tierA_mid_full_el+28_az030": [
+      80,
+      232,
+      1368,
+      976
+    ],
+    "view_002_tierA_mid_full_el+28_az060": [
+      80,
+      232,
+      1368,
+      984
+    ],
+    "view_003_tierA_mid_full_el+28_az090": [
+      88,
+      224,
+      1352,
+      992
+    ],
+    "view_004_tierA_mid_full_el+28_az120": [
+      88,
+      216,
+      1360,
+      992
+    ],
+    "view_005_tierA_mid_full_el+28_az150": [
+      88,
+      224,
+      1360,
+      984
+    ],
+    "view_006_tierA_mid_full_el+28_az180": [
+      88,
+      224,
+      1368,
+      992
+    ],
+    "view_007_tierA_mid_full_el+28_az210": [
+      96,
+      232,
+      1360,
+      976
+    ],
+    "view_008_tierA_mid_full_el+28_az240": [
+      96,
+      240,
+      1352,
+      968
+    ],
+    "view_009_tierA_mid_full_el+28_az270": [
+      96,
+      264,
+      1360,
+      952
+    ],
+    "view_010_tierA_mid_full_el+28_az300": [
+      88,
+      272,
+      1360,
+      944
+    ],
+    "view_011_tierA_mid_full_el+28_az330": [
+      88,
+      288,
+      1352,
+      928
+    ],
+    "view_012_tierB_low_full_el+14_az015": [
+      80,
+      288,
+      1368,
+      744
+    ],
+    "view_013_tierB_low_full_el+14_az060": [
+      88,
+      288,
+      1352,
+      744
+    ],
+    "view_014_tierB_low_full_el+14_az105": [
+      88,
+      288,
+      1360,
+      744
+    ],
+    "view_015_tierB_low_full_el+14_az150": [
+      88,
+      288,
+      1360,
+      736
+    ],
+    "view_016_tierB_low_full_el+14_az195": [
+      88,
+      288,
+      1360,
+      736
+    ],
+    "view_017_tierB_low_full_el+14_az240": [
+      96,
+      288,
+      1360,
+      744
+    ],
+    "view_018_tierB_low_full_el+14_az285": [
+      88,
+      288,
+      1360,
+      744
+    ],
+    "view_019_tierB_low_full_el+14_az330": [
+      88,
+      288,
+      1360,
+      744
+    ],
+    "view_020_tierC_high_full_el+52_az022": [
+      96,
+      184,
+      1352,
+      1216
+    ],
+    "view_021_tierC_high_full_el+52_az068": [
+      88,
+      184,
+      1344,
+      1224
+    ],
+    "view_022_tierC_high_full_el+52_az112": [
+      96,
+      120,
+      1344,
+      1272
+    ],
+    "view_023_tierC_high_full_el+52_az158": [
+      96,
+      112,
+      1344,
+      1280
+    ],
+    "view_024_tierC_high_full_el+52_az202": [
+      104,
+      168,
+      1344,
+      1232
+    ],
+    "view_025_tierC_high_full_el+52_az248": [
+      104,
+      216,
+      1344,
+      1192
+    ],
+    "view_026_tierC_high_full_el+52_az292": [
+      96,
+      272,
+      1344,
+      1128
+    ],
+    "view_027_tierC_high_full_el+52_az338": [
+      96,
+      288,
+      1344,
+      1120
+    ],
+    "view_028_tierC_high_full_el+76_az000": [
+      96,
+      152,
+      1344,
+      1296
+    ],
+    "view_029_tierC_high_full_el+76_az180": [
+      96,
+      128,
+      1344,
+      1320
+    ],
+    "view_030_tierD_rim_full_el-12_az030": [
+      88,
+      176,
+      1360,
+      720
+    ],
+    "view_031_tierD_rim_full_el-12_az090": [
+      88,
+      248,
+      1344,
+      648
+    ],
+    "view_032_tierD_rim_full_el-12_az150": [
+      88,
+      288,
+      1352,
+      608
+    ],
+    "view_033_tierD_rim_full_el-12_az210": [
+      96,
+      184,
+      1352,
+      712
+    ],
+    "view_034_tierD_rim_full_el-12_az270": [
+      96,
+      152,
+      1352,
+      744
+    ],
+    "view_035_tierD_rim_full_el-12_az330": [
+      88,
+      128,
+      1360,
+      768
+    ],
+    "view_036_tierE_closeup_quad_NE_el+34_az025": [
+      0,
+      0,
+      1536,
+      1536
+    ],
+    "view_037_tierE_closeup_quad_NE_el+19_az139": [
+      0,
+      0,
+      1536,
+      1536
+    ],
+    "view_038_tierE_closeup_quad_NE_el+34_az205": [
+      0,
+      0,
+      1472,
+      1536
+    ],
+    "view_039_tierE_closeup_quad_NE_el+50_az295": [
+      0,
+      0,
+      1536,
+      1536
+    ],
+    "view_040_tierE_closeup_quad_NW_el+34_az045": [
+      0,
+      0,
+      1536,
+      1536
+    ],
+    "view_041_tierE_closeup_quad_NW_el+50_az135": [
+      0,
+      16,
+      1536,
+      1520
+    ],
+    "view_042_tierE_closeup_quad_NW_el+19_az211": [
+      0,
+      0,
+      1536,
+      1536
+    ],
+    "view_043_tierE_closeup_quad_NW_el+50_az315": [
+      0,
+      0,
+      1520,
+      1536
+    ],
+    "view_044_tierE_closeup_quad_SW_el+34_az065": [
+      0,
+      0,
+      1536,
+      1536
+    ],
+    "view_045_tierE_closeup_quad_SW_el+50_az155": [
+      72,
+      0,
+      1464,
+      1536
+    ],
+    "view_046_tierE_closeup_quad_SW_el+19_az221": [
+      0,
+      0,
+      1536,
+      1536
+    ],
+    "view_047_tierE_closeup_quad_SW_el+22_az335": [
+      0,
+      0,
+      1536,
+      1536
+    ],
+    "view_048_tierE_closeup_quad_SE_el+19_az346": [
+      0,
+      0,
+      1536,
+      1536
+    ],
+    "view_049_tierE_closeup_quad_SE_el+50_az100": [
+      0,
+      0,
+      1440,
+      1536
+    ],
+    "view_050_tierE_closeup_quad_SE_el+34_az190": [
+      0,
+      0,
+      1536,
+      1480
+    ],
+    "view_051_tierE_closeup_quad_SE_el+50_az280": [
+      56,
+      80,
+      1480,
+      1456
+    ],
+    "view_052_tierE_closeup_center_el+38_az000": [
+      0,
+      0,
+      1536,
+      1536
+    ],
+    "view_053_tierE_closeup_center_el+56_az090": [
+      0,
+      0,
+      1536,
+      1536
+    ],
+    "view_054_tierE_closeup_center_el+38_az180": [
+      0,
+      0,
+      1536,
+      1536
+    ],
+    "view_055_tierE_closeup_center_el+22_az246": [
+      0,
+      0,
+      1536,
+      1536
+    ]
+  }
+}

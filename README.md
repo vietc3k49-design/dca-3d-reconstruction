@@ -3,6 +3,8 @@
 Hệ thống tái tạo mô hình 3D độ nét cao từ ảnh đa góc nhìn / đa cự ly sử dụng **Quy hoạch DC & Thuật toán DCA (Difference-of-Convex Algorithms)** kết hợp xuyên suốt từ khâu định vị khung camera thưa trên CPU tới tối ưu đốm **3D Gaussian Splatting (`3DGS` / `CUDA GPU-QP2` / `DCA Surface-Splats`)** trên GPU.
 
 > **Lưu trữ nhánh nghiên cứu cũ:** Phiên bản thử nghiệm biến dạng lưới vòng 360° trước đây được lưu riêng tại nhánh [`archive/legacy-mesh-dca`](https://github.com/vietc3k49-design/dca-3d-reconstruction/tree/archive/legacy-mesh-dca). Nhánh `main` hiện tại tập trung trọn vẹn vào pipeline chuẩn hóa **Giai đoạn 0 $\rightarrow$ Giai đoạn 1 $\rightarrow$ Giai đoạn 2**.
+>
+> **Pipeline Xây Dựng Bản Đồ 3D Modular (`Stage 0 → Stage 5`):** Tài liệu chi tiết, mã nguồn, kết quả kiểm định, trình xem WebGL 2.0 offline và `205` đối tượng rời (`.splat` / `.glb` / Quad `.obj`) của **Lowpoly City** nằm trong [`lowpoly_city_modular_pipeline/README.md`](lowpoly_city_modular_pipeline/README.md).
 
 ---
 

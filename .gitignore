@@ -17,3 +17,21 @@ _browser_cache/
 **/gs_out/
 **/logs/
 **/*.bin
+
+# Heavy raw caches, model weights, intermediate binary blobs & temp datasets
+*.pt
+*.ply
+*.npz
+**/weights/
+**/masks_2d/
+**/intermediate/*
+!**/intermediate/*.json
+**/qa_screenshots/
+**/dense/
+**/brush_seed_800/
+**/depth_zbuf/
+**/overlays/
+**/priority_maps/
+**/sparse_txt/
+stage1_detect_v2_fastsam/detections_2d.json
+
