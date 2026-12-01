@@ -1,0 +1,435 @@
+{
+  "num_splats": 256511,
+  "num_views_used": 20,
+  "depth_res": 512,
+  "grid_res": 256,
+  "surface_voxels": 93932,
+  "num_supervoxels": 600,
+  "timings": {
+    "depth_render_s": 1.045,
+    "micro_voxel_graph_s": 4.377,
+    "fastsam_2d_s": 7.252,
+    "fastsam_3d_s": 0.335,
+    "yolo11n_2d_s": 1.055,
+    "yolo11n_3d_s": 0.26,
+    "micro_polish_s": 0.825,
+    "total_s": 17.89
+  },
+  "backends": {
+    "fastsam-s": {
+      "backend": "fastsam-s",
+      "num_objects": 7,
+      "object_meta": [
+        {
+          "object_id": 1,
+          "display_name": "Obj_1 (auto_3d)",
+          "auto_tag": "auto_3d",
+          "color_rgb": [
+            56,
+            182,
+            255
+          ],
+          "voxel_count": 66038,
+          "voxel_pct": 70.3,
+          "yolo_mask_cov_pct": 87.0,
+          "centroid": [
+            -0.0105,
+            0.1315,
+            0.7986
+          ],
+          "bbox_min": [
+            -0.5065,
+            -0.427,
+            0.0015
+          ],
+          "bbox_max": [
+            0.5983,
+            0.5888,
+            1.5609
+          ],
+          "splat_count": 180133,
+          "splat_pct": 70.22
+        },
+        {
+          "object_id": 2,
+          "display_name": "Obj_2 (auto_3d)",
+          "auto_tag": "auto_3d",
+          "color_rgb": [
+            255,
+            179,
+            0
+          ],
+          "voxel_count": 9641,
+          "voxel_pct": 10.26,
+          "yolo_mask_cov_pct": 98.6,
+          "centroid": [
+            -0.4956,
+            0.5327,
+            0.9149
+          ],
+          "bbox_min": [
+            -0.9805,
+            0.1464,
+            0.4906
+          ],
+          "bbox_max": [
+            -0.1168,
+            0.8766,
+            1.5883
+          ],
+          "splat_count": 51088,
+          "splat_pct": 19.92
+        },
+        {
+          "object_id": 3,
+          "display_name": "Obj_3 (auto_3d)",
+          "auto_tag": "auto_3d",
+          "color_rgb": [
+            52,
+            211,
+            153
+          ],
+          "voxel_count": 7236,
+          "voxel_pct": 7.7,
+          "yolo_mask_cov_pct": 94.8,
+          "centroid": [
+            -0.04,
+            0.1337,
+            0.2394
+          ],
+          "bbox_min": [
+            -0.6987,
+            -0.3534,
+            0.0031
+          ],
+          "bbox_max": [
+            0.3598,
+            0.6873,
+            0.6711
+          ],
+          "splat_count": 9311,
+          "splat_pct": 3.63
+        },
+        {
+          "object_id": 4,
+          "display_name": "Obj_4 (auto_3d)",
+          "auto_tag": "auto_3d",
+          "color_rgb": [
+            255,
+            59,
+            48
+          ],
+          "voxel_count": 5581,
+          "voxel_pct": 5.94,
+          "yolo_mask_cov_pct": 100.0,
+          "centroid": [
+            -0.1002,
+            0.8211,
+            0.4606
+          ],
+          "bbox_min": [
+            -0.554,
+            0.4842,
+            0.0019
+          ],
+          "bbox_max": [
+            0.0863,
+            1.0167,
+            0.771
+          ],
+          "splat_count": 8013,
+          "splat_pct": 3.12
+        },
+        {
+          "object_id": 5,
+          "display_name": "Obj_5 (auto_3d)",
+          "auto_tag": "auto_3d",
+          "color_rgb": [
+            168,
+            85,
+            247
+          ],
+          "voxel_count": 2210,
+          "voxel_pct": 2.35,
+          "yolo_mask_cov_pct": 98.6,
+          "centroid": [
+            -1.092,
+            0.2178,
+            0.6449
+          ],
+          "bbox_min": [
+            -1.3105,
+            -0.0643,
+            0.3328
+          ],
+          "bbox_max": [
+            -0.6809,
+            0.589,
+            0.7647
+          ],
+          "splat_count": 2936,
+          "splat_pct": 1.14
+        },
+        {
+          "object_id": 6,
+          "display_name": "Obj_6 (auto_3d)",
+          "auto_tag": "auto_3d",
+          "color_rgb": [
+            244,
+            114,
+            182
+          ],
+          "voxel_count": 2189,
+          "voxel_pct": 2.33,
+          "yolo_mask_cov_pct": 95.5,
+          "centroid": [
+            -1.0354,
+            -0.0045,
+            0.3136
+          ],
+          "bbox_min": [
+            -1.2184,
+            -0.0674,
+            -0.0007
+          ],
+          "bbox_max": [
+            -0.6737,
+            0.2759,
+            0.6796
+          ],
+          "splat_count": 3415,
+          "splat_pct": 1.33
+        },
+        {
+          "object_id": 7,
+          "display_name": "Obj_7 (auto_3d)",
+          "auto_tag": "auto_3d",
+          "color_rgb": [
+            45,
+            212,
+            191
+          ],
+          "voxel_count": 1037,
+          "voxel_pct": 1.1,
+          "yolo_mask_cov_pct": 100.0,
+          "centroid": [
+            -1.2689,
+            0.2777,
+            0.1314
+          ],
+          "bbox_min": [
+            -1.304,
+            0.2339,
+            -0.0009
+          ],
+          "bbox_max": [
+            -1.2185,
+            0.3203,
+            0.4335
+          ],
+          "splat_count": 1615,
+          "splat_pct": 0.63
+        }
+      ],
+      "splat_counts_per_part": {
+        "1": 180133,
+        "2": 51088,
+        "3": 9311,
+        "4": 8013,
+        "5": 2936,
+        "6": 3415,
+        "7": 1615
+      },
+      "model_stats": {
+        "backend": "fastsam-s",
+        "model_name": "FastSAM-s.pt",
+        "size_mb": 22.75,
+        "clip_size_mb": 0.0,
+        "total_weights_mb": 22.75,
+        "load_sec": 0.126,
+        "infer_sec": 6.02,
+        "fps": 3.32,
+        "total_raw_dets": 345,
+        "total_kept_masks": 308,
+        "mean_masks_per_view": 15.4,
+        "mean_fg_coverage_pct": 91.26,
+        "peak_vram_mb": 120.64
+      },
+      "grouping_stats": {
+        "num_objects": 7,
+        "merge_tau": 0.34,
+        "asym_weight": 0.55,
+        "min_obj_voxels": 376,
+        "augmented_edges": 116,
+        "timing_sec": {
+          "comask_affinity": 0.204,
+          "agglomerative_merge": 0.007,
+          "total": 0.335
+        }
+      }
+    },
+    "yolo11n-seg": {
+      "backend": "yolo11n-seg",
+      "num_objects": 4,
+      "object_meta": [
+        {
+          "object_id": 1,
+          "display_name": "Obj_1 (person)",
+          "auto_tag": "person",
+          "color_rgb": [
+            56,
+            182,
+            255
+          ],
+          "voxel_count": 71469,
+          "voxel_pct": 76.09,
+          "yolo_mask_cov_pct": 82.9,
+          "centroid": [
+            -0.0112,
+            0.127,
+            0.7584
+          ],
+          "bbox_min": [
+            -0.5065,
+            -0.427,
+            0.0015
+          ],
+          "bbox_max": [
+            0.5983,
+            0.5888,
+            1.5609
+          ],
+          "splat_count": 187305,
+          "splat_pct": 73.02
+        },
+        {
+          "object_id": 2,
+          "display_name": "Obj_2 (potted plant)",
+          "auto_tag": "potted plant",
+          "color_rgb": [
+            255,
+            179,
+            0
+          ],
+          "voxel_count": 10121,
+          "voxel_pct": 10.77,
+          "yolo_mask_cov_pct": 29.7,
+          "centroid": [
+            -0.5086,
+            0.5247,
+            0.9004
+          ],
+          "bbox_min": [
+            -1.117,
+            0.0911,
+            0.4736
+          ],
+          "bbox_max": [
+            -0.1168,
+            0.8766,
+            1.5883
+          ],
+          "splat_count": 51687,
+          "splat_pct": 20.15
+        },
+        {
+          "object_id": 3,
+          "display_name": "Obj_3 (bench)",
+          "auto_tag": "bench",
+          "color_rgb": [
+            52,
+            211,
+            153
+          ],
+          "voxel_count": 7140,
+          "voxel_pct": 7.6,
+          "yolo_mask_cov_pct": 45.9,
+          "centroid": [
+            -0.0885,
+            0.7138,
+            0.3856
+          ],
+          "bbox_min": [
+            -0.554,
+            0.1112,
+            0.0019
+          ],
+          "bbox_max": [
+            0.3521,
+            1.0167,
+            0.771
+          ],
+          "splat_count": 9820,
+          "splat_pct": 3.83
+        },
+        {
+          "object_id": 4,
+          "display_name": "Obj_4 (bench)",
+          "auto_tag": "bench",
+          "color_rgb": [
+            255,
+            59,
+            48
+          ],
+          "voxel_count": 5202,
+          "voxel_pct": 5.54,
+          "yolo_mask_cov_pct": 27.7,
+          "centroid": [
+            -1.103,
+            0.1246,
+            0.3933
+          ],
+          "bbox_min": [
+            -1.3105,
+            -0.0674,
+            -0.0009
+          ],
+          "bbox_max": [
+            -0.2477,
+            0.5875,
+            0.7647
+          ],
+          "splat_count": 7699,
+          "splat_pct": 3.0
+        }
+      ],
+      "splat_counts_per_part": {
+        "1": 187305,
+        "2": 51687,
+        "3": 9820,
+        "4": 7699
+      },
+      "model_stats": {
+        "backend": "yolo11n-seg",
+        "model_name": "yolo11n-seg.pt",
+        "size_mb": 5.9,
+        "clip_size_mb": 0.0,
+        "total_weights_mb": 5.9,
+        "load_sec": 0.083,
+        "infer_sec": 0.843,
+        "fps": 23.72,
+        "total_raw_dets": 33,
+        "total_kept_masks": 30,
+        "mean_masks_per_view": 1.5,
+        "mean_fg_coverage_pct": 61.56,
+        "peak_vram_mb": 61.73
+      },
+      "grouping_stats": {
+        "num_objects": 4,
+        "merge_tau": 0.28,
+        "asym_weight": 0.65,
+        "min_obj_voxels": 1409,
+        "augmented_edges": 86,
+        "timing_sec": {
+          "comask_affinity": 0.103,
+          "agglomerative_merge": 0.008,
+          "total": 0.26
+        }
+      }
+    }
+  },
+  "outputs": {
+    "parts_npz": "c:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage3_parts\\planB_v5_1536_parts.npz",
+    "report_json": "c:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage3_parts\\stage3_parts_report.json"
+  }
+}

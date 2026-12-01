@@ -1,0 +1,100 @@
+{
+  "stage": "Stage M1: Paper 3 Tier 1 Part-Aware Surfel-DCA + Tier 2 NVRTC Median Depth & 2.5D Depth-DCA",
+  "device": "cuda",
+  "inputs": {
+    "planb_ply": "c:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage2b_v5_1536\\planB_v5_1536.ply",
+    "planb_parts_npz": "c:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage3_parts\\planB_v5_1536_parts.npz",
+    "scene_img_dir": "c:\\doan\\colmap_sift\\stage1_ryzen5_output\\stage1_colmap_speedup_bench\\stage1b_dca_and_stage2_s3\\clean_colmap_scene\\images",
+    "sparse_txt_dir": "c:\\doan\\colmap_sift\\stage1_ryzen5_output\\stage1_colmap_speedup_bench\\stage1b_dca_and_stage2_s3\\sparse_txt\\0"
+  },
+  "outputs": {
+    "m1_dir": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage5_paper3_mesh_glb\\m1_surfel_depth",
+    "m1_dca_surfels_npz": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage5_paper3_mesh_glb\\m1_surfel_depth\\m1_dca_surfels.npz",
+    "m1_dca_depths_1024_npz": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage5_paper3_mesh_glb\\m1_surfel_depth\\m1_dca_depths_1024.npz",
+    "m1_report_json": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage5_paper3_mesh_glb\\m1_surfel_depth\\m1_report.json"
+  },
+  "counts": {
+    "raw_splats": 256511,
+    "after_opac_filter": 256450,
+    "kept_splats": 256342,
+    "pruned_total": 169,
+    "pruned_low_opac_or_nonfinite": 61,
+    "pruned_visual_hull_floaters": 108,
+    "knn_raw_directed_edges": 1794272,
+    "knn_dedup_undirected_edges": 1114557,
+    "cross_part_edges_dropped": 3414,
+    "intra_part_edges_kept": 1111143,
+    "smooth_panel_surfels": 8750,
+    "crease_surfels": 217401,
+    "view_count": 36,
+    "depth_res": 1024,
+    "punch_repaired_pixels": 1092798
+  },
+  "cross_part_edges_dropped": 3414,
+  "peak_vram_mb": {
+    "overall_peak_mb": 1968.27,
+    "tier1_surfel_dca_mb": 319.79,
+    "tier2_nvrtc_depth_mb": 1045.27,
+    "tier2_punch_repair_mb": 1968.27,
+    "tier2_depth_dca_mb": 563.19
+  },
+  "timings_s": {
+    "load_poses_rgba_s": 3.674,
+    "visual_hull_prune_s": 0.894,
+    "part_aware_knn_s": 0.673,
+    "tier1_surfel_dca_s": 2.11,
+    "tier2_nvrtc_depth_s": 1.611,
+    "tier2_punch_repair_s": 0.995,
+    "tier2_depth_dca_s": 27.769,
+    "save_outputs_s": 5.068,
+    "total_s": 44.778
+  },
+  "tier1_surfel_dca": {
+    "outer_dca_iters": 8,
+    "dc_identity_err_max": 1.1641532182693481e-10,
+    "energy_init": 705160.5650394405,
+    "energy_final": 453306.78214854083,
+    "energy_drop_pct": 35.72,
+    "monotonic_descent_verified": true,
+    "crease_edges_count": 611755,
+    "crease_edges_pct": 55.06,
+    "smooth_region_normal_jitter_deg_before": 22.311,
+    "smooth_region_normal_jitter_deg_after": 0.818,
+    "crease_region_dihedral_deg_before": 65.557,
+    "crease_region_dihedral_deg_after": 63.978,
+    "mean_pos_shift_mm": 0.16,
+    "energy_trace": [
+      705160.5650394405,
+      501045.1635958865,
+      467380.3363804369,
+      459795.0321708506,
+      456841.6923613207,
+      455286.658221835,
+      454408.78545110737,
+      453776.27980693086,
+      453306.78214854083
+    ]
+  },
+  "tier2_depth_dca": {
+    "s_d_m": 0.004,
+    "lam_over_s2": 10.0,
+    "dca_iters": 6,
+    "pcg_iters": 18,
+    "batch_size": 6,
+    "dc_identity_err_max": 5.684341886080802e-14,
+    "energy_init": 1304.18253229561,
+    "energy_final": 946.8272458733335,
+    "energy_drop_pct": 27.4,
+    "monotonic_descent_verified": true,
+    "crease_fraction_pct": 18.751,
+    "energy_trace": [
+      1304.18253229561,
+      979.9820764646552,
+      972.2437258703301,
+      965.8128366547483,
+      959.4673634259368,
+      953.142402419642,
+      946.8272458733335
+    ]
+  }
+}

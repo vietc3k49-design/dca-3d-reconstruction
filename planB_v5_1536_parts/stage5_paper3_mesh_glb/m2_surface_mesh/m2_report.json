@@ -1,0 +1,40 @@
+{
+  "method": "Single-Volume Fine Visual-Hull GPU TSDF + Surfel Thin-SDF Union + Global MC + QEM",
+  "timings_s": {
+    "tsdf_fusion_s": 11.993,
+    "marching_cubes_s": 6.146,
+    "qem_s": 4.785,
+    "winding_check_s": 0.492,
+    "total_s": 26.991
+  },
+  "peak_vram_mb": 655.48,
+  "voxel_mm": 4.0,
+  "grid_dims": [
+    463,
+    366,
+    398
+  ],
+  "thin_surfel_pts": 74408,
+  "mc_raw_tris": 1953442,
+  "mc_clean_tris": 1932272,
+  "debris_components_removed": 776,
+  "final_qem_tris": 199188,
+  "final_verts": 98563,
+  "inverted_components_fixed": 26,
+  "mean_visible_dot": 0.33166,
+  "z_floor_m": 0.003847,
+  "bbox_min_zup": [
+    -1.309589,
+    -0.424466,
+    0.003847
+  ],
+  "bbox_max_zup": [
+    0.528615,
+    1.017452,
+    1.553477
+  ],
+  "target_tris": 200000,
+  "device": "cuda",
+  "m2_raw_mesh_npz": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage5_paper3_mesh_glb\\m2_surface_mesh\\m2_raw_mesh.npz",
+  "m2_report_json": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage5_paper3_mesh_glb\\m2_surface_mesh\\m2_report.json"
+}

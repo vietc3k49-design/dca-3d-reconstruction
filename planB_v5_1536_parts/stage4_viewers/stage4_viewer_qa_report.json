@@ -1,0 +1,519 @@
+{
+  "schema_version": "planB_stage4_viewer_qa_v1",
+  "generated_at_utc": "2026-11-30T16:15:18.008450+00:00",
+  "stage4_wall_s": 22.958,
+  "total_core_s": 357.372,
+  "total_pipeline_s": 380.33,
+  "outputs": {
+    "planB_splat": "c:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage4_viewers\\planB_v5_1536.splat",
+    "parts_viewer_html": "c:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage4_viewers\\planB_v5_1536_parts_viewer.html",
+    "split_viewer_html": "c:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage4_viewers\\planB_vs_baselines_split_viewer.html",
+    "qa_sheet_png": "c:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage4_viewers\\planB_webgl_qa_sheet.png",
+    "qa_sheet_size": [
+      2160,
+      944
+    ],
+    "qa_report_json": "c:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage4_viewers\\stage4_viewer_qa_report.json"
+  },
+  "viewer_sizes_mb": {
+    "planB_splat": 8.208,
+    "parts_viewer_html": 18.574,
+    "split_viewer_html": 54.184
+  },
+  "node_check": {
+    "passed": true,
+    "parts_scripts": 1,
+    "split_scripts": 1
+  },
+  "shader_compliance": "PASSED",
+  "models_meta": {
+    "planB": {
+      "plyName": "planB_v5_1536.ply",
+      "totalPlySplats": 256511,
+      "rawActiveSplats": 256511,
+      "packedSplats": 256511,
+      "opMed": 0.1331,
+      "medianScaleMm": 3.533,
+      "p90ScaleMm": 11.498,
+      "covScale": 1048576.0,
+      "dcMin": -0.040162,
+      "dcRange": 1.30132,
+      "fracDcGt1": 0.099434,
+      "fracDcLt0": 0.014549,
+      "shDegree": 2,
+      "sh1Scale": 0.41992,
+      "sh2Scale": 0.382946,
+      "shRotColMajor": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "center": [
+        -0.1296,
+        0.916,
+        -0.2461
+      ],
+      "fastsamPartCount": 7,
+      "yoloPartCount": 4
+    },
+    "old36": {
+      "plyName": "s3_dca_splats_4400.ply",
+      "totalPlySplats": 280000,
+      "rawActiveSplats": 266981,
+      "packedSplats": 266981,
+      "opMed": 0.1004,
+      "medianScaleMm": 4.233,
+      "p90ScaleMm": 14.337,
+      "covScale": 837213.7618,
+      "dcMin": -0.059662,
+      "dcRange": 1.538108,
+      "fracDcGt1": 0.199449,
+      "fracDcLt0": 0.041703,
+      "shDegree": 2,
+      "sh1Scale": 0.275672,
+      "sh2Scale": 0.242122,
+      "shRotColMajor": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "center": [
+        -0.2013,
+        0.9708,
+        -0.283
+      ],
+      "fastsamPartCount": 0,
+      "yoloPartCount": 0
+    },
+    "v3_hybrid": {
+      "plyName": "eastern_v3_hybrid.ply",
+      "totalPlySplats": 256709,
+      "rawActiveSplats": 256709,
+      "packedSplats": 256709,
+      "opMed": 0.1365,
+      "medianScaleMm": 3.523,
+      "p90ScaleMm": 11.382,
+      "covScale": 1048576.0,
+      "dcMin": -0.037179,
+      "dcRange": 1.293363,
+      "fracDcGt1": 0.100102,
+      "fracDcLt0": 0.013291,
+      "shDegree": 2,
+      "sh1Scale": 0.432763,
+      "sh2Scale": 0.397075,
+      "shRotColMajor": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "center": [
+        -0.1157,
+        0.907,
+        -0.2474
+      ],
+      "fastsamPartCount": 0,
+      "yoloPartCount": 0
+    }
+  },
+  "parts_meta": {
+    "hasFastSAM": true,
+    "hasYOLO": true,
+    "sceneCenter": [
+      -0.12955,
+      0.91596,
+      -0.24611
+    ],
+    "explodeScale": 0.564,
+    "fastsamCount": 7,
+    "yoloCount": 4,
+    "fastsam": [
+      {
+        "id": 1,
+        "name": "Part 01",
+        "count": 180133,
+        "color": [
+          56,
+          189,
+          248
+        ],
+        "hex": "#38bdf8",
+        "centroid": [
+          0.01163,
+          0.91245,
+          -0.11969
+        ]
+      },
+      {
+        "id": 2,
+        "name": "Part 02",
+        "count": 51088,
+        "color": [
+          251,
+          191,
+          36
+        ],
+        "hex": "#fbbf24",
+        "centroid": [
+          -0.46509,
+          1.0598,
+          -0.54749
+        ]
+      },
+      {
+        "id": 3,
+        "name": "Part 03",
+        "count": 9311,
+        "color": [
+          52,
+          211,
+          153
+        ],
+        "hex": "#34d399",
+        "centroid": [
+          -0.03394,
+          0.20265,
+          -0.21167
+        ]
+      },
+      {
+        "id": 4,
+        "name": "Part 04",
+        "count": 8013,
+        "color": [
+          244,
+          114,
+          182
+        ],
+        "hex": "#f472b6",
+        "centroid": [
+          -0.13173,
+          0.50799,
+          -0.86999
+        ]
+      },
+      {
+        "id": 6,
+        "name": "Part 06",
+        "count": 3415,
+        "color": [
+          251,
+          113,
+          133
+        ],
+        "hex": "#fb7185",
+        "centroid": [
+          -1.06908,
+          0.26372,
+          0.02307
+        ]
+      },
+      {
+        "id": 5,
+        "name": "Part 05",
+        "count": 2936,
+        "color": [
+          167,
+          139,
+          250
+        ],
+        "hex": "#a78bfa",
+        "centroid": [
+          -1.13564,
+          0.66885,
+          -0.26067
+        ]
+      },
+      {
+        "id": 7,
+        "name": "Part 07",
+        "count": 1615,
+        "color": [
+          34,
+          211,
+          238
+        ],
+        "hex": "#22d3ee",
+        "centroid": [
+          -1.26799,
+          0.06893,
+          -0.27828
+        ]
+      }
+    ],
+    "yolo": [
+      {
+        "id": 1,
+        "name": "person",
+        "count": 187305,
+        "color": [
+          56,
+          182,
+          255
+        ],
+        "hex": "#38b6ff",
+        "centroid": [
+          0.01019,
+          0.89157,
+          -0.1194
+        ]
+      },
+      {
+        "id": 2,
+        "name": "sword",
+        "count": 51687,
+        "color": [
+          255,
+          59,
+          48
+        ],
+        "hex": "#ff3b30",
+        "centroid": [
+          -0.4662,
+          1.05511,
+          -0.5464
+        ]
+      },
+      {
+        "id": 3,
+        "name": "table",
+        "count": 9820,
+        "color": [
+          255,
+          179,
+          0
+        ],
+        "hex": "#ffb300",
+        "centroid": [
+          -0.11141,
+          0.40687,
+          -0.74441
+        ]
+      },
+      {
+        "id": 4,
+        "name": "tree",
+        "count": 7699,
+        "color": [
+          52,
+          211,
+          153
+        ],
+        "hex": "#34d399",
+        "centroid": [
+          -1.10161,
+          0.37384,
+          -0.1217
+        ]
+      }
+    ]
+  },
+  "parts_viewer_qa": {
+    "fps_info": {
+      "fps": 87.36,
+      "frames": 57,
+      "window_ms": 652.5
+    },
+    "stats_init": {
+      "glError": 0,
+      "fps": 91.29,
+      "splats": 256511,
+      "leftSplats": 256511,
+      "rightSplats": 256511,
+      "hudHasPlaceholder": false,
+      "partMode": 0,
+      "explode": 0,
+      "soloPart": 0,
+      "leftModel": "old36",
+      "splitRatio": 0.5,
+      "viewMode": "B",
+      "preset": "fullbody",
+      "shDegree": 2,
+      "dcMin": -0.040162,
+      "dcRange": 1.30132,
+      "hudWidthPx": 292,
+      "auditCardWidthPx": 292,
+      "cameraCount": 36,
+      "showCamOverlay": false,
+      "glRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x000015BF) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    "stats_after": {
+      "glError": 0,
+      "fps": 91.29,
+      "splats": 256511,
+      "leftSplats": 256511,
+      "rightSplats": 256511,
+      "hudHasPlaceholder": false,
+      "partMode": 2,
+      "explode": 0,
+      "soloPart": 0,
+      "leftModel": "old36",
+      "splitRatio": 0.5,
+      "viewMode": "B",
+      "preset": "back",
+      "shDegree": 2,
+      "dcMin": -0.040162,
+      "dcRange": 1.30132,
+      "hudWidthPx": 0,
+      "auditCardWidthPx": 0,
+      "cameraCount": 36,
+      "showCamOverlay": false,
+      "glRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x000015BF) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    }
+  },
+  "split_viewer_qa": {
+    "fps_info": {
+      "fps": 77.31,
+      "frames": 51,
+      "window_ms": 659.7
+    },
+    "stats_init": {
+      "glError": 0,
+      "fps": 77.25,
+      "splats": 256511,
+      "leftSplats": 266981,
+      "rightSplats": 256511,
+      "hudHasPlaceholder": false,
+      "partMode": 0,
+      "explode": 0,
+      "soloPart": 0,
+      "leftModel": "old36",
+      "splitRatio": 0.5,
+      "viewMode": "split",
+      "preset": "fullbody",
+      "shDegree": 2,
+      "dcMin": -0.040162,
+      "dcRange": 1.30132,
+      "hudWidthPx": 292,
+      "auditCardWidthPx": 292,
+      "cameraCount": 0,
+      "showCamOverlay": false,
+      "glRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x000015BF) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    "stats_after": {
+      "glError": 0,
+      "fps": 80.82,
+      "splats": 256511,
+      "leftSplats": 256709,
+      "rightSplats": 256511,
+      "hudHasPlaceholder": false,
+      "partMode": 0,
+      "explode": 0,
+      "soloPart": 0,
+      "leftModel": "v3",
+      "splitRatio": 0.25,
+      "viewMode": "split",
+      "preset": "face",
+      "shDegree": 2,
+      "dcMin": -0.040162,
+      "dcRange": 1.30132,
+      "hudWidthPx": 0,
+      "auditCardWidthPx": 0,
+      "cameraCount": 0,
+      "showCamOverlay": false,
+      "glRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x000015BF) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    }
+  },
+  "panel_checks": [
+    {
+      "label": "1. Plan B Front RGB (+ HUD)",
+      "size": [
+        1280,
+        840
+      ],
+      "mean_rgb": 55.96,
+      "std_rgb": 64.33,
+      "non_blank": true,
+      "viewer": "parts",
+      "mode": "rgb"
+    },
+    {
+      "label": "2. Plan B Face Macro Zoom",
+      "size": [
+        1280,
+        840
+      ],
+      "mean_rgb": 42.17,
+      "std_rgb": 52.2,
+      "non_blank": true,
+      "viewer": "parts",
+      "preset": "face"
+    },
+    {
+      "label": "3. Plan B FastSAM 3D Parts",
+      "size": [
+        1280,
+        840
+      ],
+      "mean_rgb": 55.67,
+      "std_rgb": 63.32,
+      "non_blank": true,
+      "viewer": "parts",
+      "partMode": 1,
+      "explode": 0.0
+    },
+    {
+      "label": "4. Plan B Exploded 3D Parts",
+      "size": [
+        1280,
+        840
+      ],
+      "mean_rgb": 61.19,
+      "std_rgb": 63.07,
+      "non_blank": true,
+      "viewer": "parts",
+      "partMode": 1,
+      "explode": 0.6
+    },
+    {
+      "label": "5. 50/50 Split: Old 36 vs Plan B (+ HUD)",
+      "size": [
+        1280,
+        840
+      ],
+      "mean_rgb": 54.37,
+      "std_rgb": 63.44,
+      "non_blank": true,
+      "viewer": "split",
+      "leftModel": "old36"
+    },
+    {
+      "label": "6. 50/50 Split: v3 Hybrid vs Plan B",
+      "size": [
+        1280,
+        840
+      ],
+      "mean_rgb": 49.02,
+      "std_rgb": 61.83,
+      "non_blank": true,
+      "viewer": "split",
+      "leftModel": "v3"
+    }
+  ],
+  "page_errors": [],
+  "console_errors": [],
+  "gl_ok": true,
+  "hud_no_dash_ok": true,
+  "all_non_blank": true,
+  "fps_ok": true,
+  "swiftshader_fallback": false,
+  "passed": true,
+  "qa_passed": true
+}

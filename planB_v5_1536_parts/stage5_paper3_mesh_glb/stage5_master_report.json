@@ -1,0 +1,909 @@
+{
+  "stage": "Stage 5 Paper 3 DCA Mesh & 4K .GLB Pipeline (Plan B)",
+  "qa_passed": true,
+  "timings_s": {
+    "m1_s": 44.778,
+    "m2_s": 26.991,
+    "m3_s": 6.344,
+    "m4_s": 50.888,
+    "m5_s": 30.257,
+    "total_mesh_pipeline_s": 159.258
+  },
+  "peak_vram_mb": {
+    "m1_mb": 1968.27,
+    "m2_mb": 655.48,
+    "m3_mb": 127.78,
+    "m4_mb": 3127.62,
+    "m5_mb": 806.26,
+    "overall_max_mb": 3127.62
+  },
+  "paper3_math_audit": {
+    "tier1_surfel_dc_err": 1.1641532182693481e-10,
+    "tier1_monotonic": true,
+    "tier2_depth_dc_err": 5.684341886080802e-14,
+    "tier2_monotonic": true,
+    "tier3_mesh_dc_err": 2.9103830456733704e-11,
+    "tier3_monotonic": true,
+    "smooth_roughness_before_deg": 22.174,
+    "smooth_roughness_after_deg": 17.465,
+    "smooth_roughness_reduction_pct": 21.24,
+    "sharp_edge_count": 55348,
+    "sharp_dihedral_before_deg": 74.591,
+    "sharp_dihedral_after_deg": 76.033
+  },
+  "geometry_and_glb": {
+    "m2_surface": {
+      "voxel_mm": 4.0,
+      "grid_dims": [
+        463,
+        366,
+        398
+      ],
+      "mc_raw_tris": 1953442,
+      "mc_clean_tris": 1932272,
+      "final_qem_tris": 199188,
+      "final_verts": 98563,
+      "inverted_components_fixed": 26
+    },
+    "glb_exports": {
+      "unified": {
+        "node_names": [
+          "EasternSwordsman_Paper3_Unified"
+        ],
+        "file_mb": 33.661,
+        "validator": {
+          "valid": true,
+          "glb_path": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage5_paper3_mesh_glb\\m4_glb_export\\planB_paper3_unified.glb",
+          "file_bytes": 33660920,
+          "magic": "0x46546C67",
+          "version": 2,
+          "chunks": [
+            {
+              "index": 0,
+              "type": "0x4E4F534A",
+              "byteLength": 1524
+            },
+            {
+              "index": 1,
+              "type": "0x004E4942",
+              "byteLength": 33659368
+            }
+          ],
+          "mesh_count": 1,
+          "primitive_count": 1,
+          "total_vertices": 202503,
+          "total_triangles": 199183,
+          "attributes_present": [
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "has_color_0": false,
+          "max_normal_unit_error": 1.1e-07,
+          "uv_range": [
+            0.000977,
+            0.998952
+          ],
+          "max_position_bounds_error": 0.0,
+          "position_min": [
+            -1.308764100074768,
+            0.0,
+            -1.017397165298462
+          ],
+          "position_max": [
+            0.5274639129638672,
+            1.5495686531066895,
+            0.4256756603717804
+          ],
+          "textures": [
+            {
+              "image_index": 0,
+              "mimeType": "image/png",
+              "width": 4096,
+              "height": 4096,
+              "channels": 3,
+              "png_bytes": 24789074,
+              "fg_pixel_count": 15916157,
+              "fg_pixel_fraction": 0.948677,
+              "fg_luma_mean": 0.40042,
+              "fg_luma_p50": 0.30196,
+              "fg_luma_p90": 0.75686,
+              "fg_value_mean": 0.51018,
+              "fg_sat_mean": 0.38432,
+              "fg_sat_p90": 0.71373
+            }
+          ],
+          "warnings": [],
+          "errors": [],
+          "node_names": [
+            "EasternSwordsman_Paper3_Unified"
+          ],
+          "node_count": 1
+        }
+      },
+      "multipart_yolo4": {
+        "node_names": [
+          "person",
+          "potted_plant",
+          "bench_1",
+          "bench_2"
+        ],
+        "file_mb": 33.663,
+        "validator": {
+          "valid": true,
+          "glb_path": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage5_paper3_mesh_glb\\m4_glb_export\\planB_paper3_multipart_yolo4.glb",
+          "file_bytes": 33663392,
+          "magic": "0x46546C67",
+          "version": 2,
+          "chunks": [
+            {
+              "index": 0,
+              "type": "0x4E4F534A",
+              "byteLength": 3996
+            },
+            {
+              "index": 1,
+              "type": "0x004E4942",
+              "byteLength": 33659368
+            }
+          ],
+          "mesh_count": 4,
+          "primitive_count": 4,
+          "total_vertices": 202503,
+          "total_triangles": 199183,
+          "attributes_present": [
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "has_color_0": false,
+          "max_normal_unit_error": 1.1e-07,
+          "uv_range": [
+            0.000977,
+            0.998952
+          ],
+          "max_position_bounds_error": 0.0,
+          "position_min": [
+            -1.308764100074768,
+            0.0,
+            -1.017397165298462
+          ],
+          "position_max": [
+            0.5274639129638672,
+            1.5495686531066895,
+            0.4256756603717804
+          ],
+          "textures": [
+            {
+              "image_index": 0,
+              "mimeType": "image/png",
+              "width": 4096,
+              "height": 4096,
+              "channels": 3,
+              "png_bytes": 24789074,
+              "fg_pixel_count": 15916157,
+              "fg_pixel_fraction": 0.948677,
+              "fg_luma_mean": 0.40042,
+              "fg_luma_p50": 0.30196,
+              "fg_luma_p90": 0.75686,
+              "fg_value_mean": 0.51018,
+              "fg_sat_mean": 0.38432,
+              "fg_sat_p90": 0.71373
+            }
+          ],
+          "warnings": [],
+          "errors": [],
+          "node_names": [
+            "person",
+            "potted_plant",
+            "bench_1",
+            "bench_2"
+          ],
+          "node_count": 4
+        }
+      },
+      "multipart_fastsam7": {
+        "node_names": [
+          "part_1",
+          "part_2",
+          "part_3",
+          "part_4",
+          "part_5",
+          "part_6",
+          "part_7"
+        ],
+        "file_mb": 33.747,
+        "validator": {
+          "valid": true,
+          "glb_path": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage5_paper3_mesh_glb\\m4_glb_export\\planB_paper3_multipart_fastsam7.glb",
+          "file_bytes": 33747360,
+          "magic": "0x46546C67",
+          "version": 2,
+          "chunks": [
+            {
+              "index": 0,
+              "type": "0x4E4F534A",
+              "byteLength": 6460
+            },
+            {
+              "index": 1,
+              "type": "0x004E4942",
+              "byteLength": 33740872
+            }
+          ],
+          "mesh_count": 7,
+          "primitive_count": 7,
+          "total_vertices": 205050,
+          "total_triangles": 199183,
+          "attributes_present": [
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "has_color_0": false,
+          "max_normal_unit_error": 1.1e-07,
+          "uv_range": [
+            0.000977,
+            0.998952
+          ],
+          "max_position_bounds_error": 0.0,
+          "position_min": [
+            -1.308764100074768,
+            0.0,
+            -1.017397165298462
+          ],
+          "position_max": [
+            0.5274639129638672,
+            1.5495686531066895,
+            0.4256756603717804
+          ],
+          "textures": [
+            {
+              "image_index": 0,
+              "mimeType": "image/png",
+              "width": 4096,
+              "height": 4096,
+              "channels": 3,
+              "png_bytes": 24789074,
+              "fg_pixel_count": 15916157,
+              "fg_pixel_fraction": 0.948677,
+              "fg_luma_mean": 0.40042,
+              "fg_luma_p50": 0.30196,
+              "fg_luma_p90": 0.75686,
+              "fg_value_mean": 0.51018,
+              "fg_sat_mean": 0.38432,
+              "fg_sat_p90": 0.71373
+            }
+          ],
+          "warnings": [],
+          "errors": [],
+          "node_names": [
+            "part_1",
+            "part_2",
+            "part_3",
+            "part_4",
+            "part_5",
+            "part_6",
+            "part_7"
+          ],
+          "node_count": 7
+        }
+      }
+    }
+  },
+  "mesh_eval_1024": {
+    "eval_res": 1024,
+    "bg": 0.12,
+    "elapsed_s": 11.928,
+    "all_views": {
+      "n_views": 36,
+      "mean_psnr_db": 25.405,
+      "mean_bbox_psnr_db": 22.891,
+      "mean_interior_psnr_db": 22.833,
+      "mean_rim_mse_pct": 52.22,
+      "mean_ssim": 0.88311,
+      "mean_alpha_iou": 0.95695,
+      "tenengrad_ratio_vs_gt": 1.1076
+    },
+    "fullbody": {
+      "n_views": 20,
+      "mean_psnr_db": 27.685,
+      "mean_bbox_psnr_db": 23.694,
+      "mean_interior_psnr_db": 23.31,
+      "mean_rim_mse_pct": 52.12,
+      "mean_ssim": 0.92549,
+      "mean_alpha_iou": 0.95582,
+      "tenengrad_ratio_vs_gt": 1.29
+    },
+    "closeup": {
+      "n_views": 16,
+      "mean_psnr_db": 22.555,
+      "mean_bbox_psnr_db": 21.886,
+      "mean_interior_psnr_db": 22.237,
+      "mean_rim_mse_pct": 52.34,
+      "mean_ssim": 0.83013,
+      "mean_alpha_iou": 0.95837,
+      "tenengrad_ratio_vs_gt": 0.825
+    },
+    "per_tier": {
+      "full_mid": {
+        "n_views": 12,
+        "mean_psnr_db": 27.512,
+        "mean_bbox_psnr_db": 23.701,
+        "mean_interior_psnr_db": 23.346,
+        "mean_rim_mse_pct": 53.14,
+        "mean_ssim": 0.92509,
+        "mean_alpha_iou": 0.95555,
+        "tenengrad_ratio_vs_gt": 1.2994
+      },
+      "full_low_hi": {
+        "n_views": 8,
+        "mean_psnr_db": 27.944,
+        "mean_bbox_psnr_db": 23.685,
+        "mean_interior_psnr_db": 23.256,
+        "mean_rim_mse_pct": 50.6,
+        "mean_ssim": 0.9261,
+        "mean_alpha_iou": 0.95622,
+        "tenengrad_ratio_vs_gt": 1.2766
+      },
+      "close_face": {
+        "n_views": 8,
+        "mean_psnr_db": 22.918,
+        "mean_bbox_psnr_db": 21.967,
+        "mean_interior_psnr_db": 22.351,
+        "mean_rim_mse_pct": 59.85,
+        "mean_ssim": 0.86106,
+        "mean_alpha_iou": 0.94826,
+        "tenengrad_ratio_vs_gt": 0.7936
+      },
+      "close_plum_table": {
+        "n_views": 8,
+        "mean_psnr_db": 22.192,
+        "mean_bbox_psnr_db": 21.804,
+        "mean_interior_psnr_db": 22.122,
+        "mean_rim_mse_pct": 44.83,
+        "mean_ssim": 0.7992,
+        "mean_alpha_iou": 0.96849,
+        "tenengrad_ratio_vs_gt": 0.8627
+      }
+    },
+    "per_view": [
+      {
+        "view_name": "view_000_full_mid_el+12_az000.png",
+        "tier": "full_mid",
+        "psnr_db": 25.566,
+        "bbox_psnr_db": 22.3786,
+        "interior_psnr_db": 20.9573,
+        "rim_mse_pct": 48.84,
+        "ssim": 0.90587,
+        "alpha_iou": 0.94982,
+        "gt_ten": 0.1691489815711975,
+        "pred_ten": 0.2169574648141861,
+        "tenengrad_ratio": 1.2826
+      },
+      {
+        "view_name": "view_001_full_mid_el+12_az030.png",
+        "tier": "full_mid",
+        "psnr_db": 27.6868,
+        "bbox_psnr_db": 23.3105,
+        "interior_psnr_db": 22.7984,
+        "rim_mse_pct": 46.71,
+        "ssim": 0.93149,
+        "alpha_iou": 0.96458,
+        "gt_ten": 0.12800253927707672,
+        "pred_ten": 0.1668231189250946,
+        "tenengrad_ratio": 1.3033
+      },
+      {
+        "view_name": "view_002_full_mid_el+12_az060.png",
+        "tier": "full_mid",
+        "psnr_db": 27.5527,
+        "bbox_psnr_db": 23.2117,
+        "interior_psnr_db": 22.7335,
+        "rim_mse_pct": 45.09,
+        "ssim": 0.91568,
+        "alpha_iou": 0.96692,
+        "gt_ten": 0.10461355000734329,
+        "pred_ten": 0.14754237234592438,
+        "tenengrad_ratio": 1.4104
+      },
+      {
+        "view_name": "view_003_full_mid_el+12_az090.png",
+        "tier": "full_mid",
+        "psnr_db": 28.546,
+        "bbox_psnr_db": 24.6024,
+        "interior_psnr_db": 24.995,
+        "rim_mse_pct": 58.42,
+        "ssim": 0.92374,
+        "alpha_iou": 0.96289,
+        "gt_ten": 0.09956171363592148,
+        "pred_ten": 0.1344728171825409,
+        "tenengrad_ratio": 1.3506
+      },
+      {
+        "view_name": "view_004_full_mid_el+12_az120.png",
+        "tier": "full_mid",
+        "psnr_db": 27.9212,
+        "bbox_psnr_db": 23.7443,
+        "interior_psnr_db": 24.9331,
+        "rim_mse_pct": 65.76,
+        "ssim": 0.9295,
+        "alpha_iou": 0.9545,
+        "gt_ten": 0.11588653177022934,
+        "pred_ten": 0.15022557973861694,
+        "tenengrad_ratio": 1.2963
+      },
+      {
+        "view_name": "view_005_full_mid_el+12_az150.png",
+        "tier": "full_mid",
+        "psnr_db": 27.1425,
+        "bbox_psnr_db": 24.0813,
+        "interior_psnr_db": 24.0289,
+        "rim_mse_pct": 61.91,
+        "ssim": 0.91313,
+        "alpha_iou": 0.9464,
+        "gt_ten": 0.1203869879245758,
+        "pred_ten": 0.15961109101772308,
+        "tenengrad_ratio": 1.3258
+      },
+      {
+        "view_name": "view_006_full_mid_el+12_az180.png",
+        "tier": "full_mid",
+        "psnr_db": 26.7573,
+        "bbox_psnr_db": 23.4345,
+        "interior_psnr_db": 22.6599,
+        "rim_mse_pct": 54.86,
+        "ssim": 0.92138,
+        "alpha_iou": 0.94604,
+        "gt_ten": 0.13698875904083252,
+        "pred_ten": 0.17357634007930756,
+        "tenengrad_ratio": 1.2671
+      },
+      {
+        "view_name": "view_007_full_mid_el+12_az210.png",
+        "tier": "full_mid",
+        "psnr_db": 27.023,
+        "bbox_psnr_db": 23.0098,
+        "interior_psnr_db": 21.0052,
+        "rim_mse_pct": 31.88,
+        "ssim": 0.92215,
+        "alpha_iou": 0.96092,
+        "gt_ten": 0.13584484159946442,
+        "pred_ten": 0.18275049328804016,
+        "tenengrad_ratio": 1.3453
+      },
+      {
+        "view_name": "view_008_full_mid_el+12_az240.png",
+        "tier": "full_mid",
+        "psnr_db": 27.9651,
+        "bbox_psnr_db": 23.6554,
+        "interior_psnr_db": 22.364,
+        "rim_mse_pct": 41.04,
+        "ssim": 0.93553,
+        "alpha_iou": 0.95683,
+        "gt_ten": 0.12258504331111908,
+        "pred_ten": 0.16390568017959595,
+        "tenengrad_ratio": 1.3371
+      },
+      {
+        "view_name": "view_009_full_mid_el+12_az270.png",
+        "tier": "full_mid",
+        "psnr_db": 28.8338,
+        "bbox_psnr_db": 24.6286,
+        "interior_psnr_db": 24.3953,
+        "rim_mse_pct": 53.8,
+        "ssim": 0.93775,
+        "alpha_iou": 0.95775,
+        "gt_ten": 0.1157168447971344,
+        "pred_ten": 0.1417693942785263,
+        "tenengrad_ratio": 1.2251
+      },
+      {
+        "view_name": "view_010_full_mid_el+12_az300.png",
+        "tier": "full_mid",
+        "psnr_db": 28.1795,
+        "bbox_psnr_db": 24.5123,
+        "interior_psnr_db": 25.8188,
+        "rim_mse_pct": 70.72,
+        "ssim": 0.94283,
+        "alpha_iou": 0.94841,
+        "gt_ten": 0.1352965086698532,
+        "pred_ten": 0.163036048412323,
+        "tenengrad_ratio": 1.205
+      },
+      {
+        "view_name": "view_011_full_mid_el+12_az330.png",
+        "tier": "full_mid",
+        "psnr_db": 26.969,
+        "bbox_psnr_db": 23.8434,
+        "interior_psnr_db": 23.468,
+        "rim_mse_pct": 58.63,
+        "ssim": 0.92208,
+        "alpha_iou": 0.95154,
+        "gt_ten": 0.14433640241622925,
+        "pred_ten": 0.18534015119075775,
+        "tenengrad_ratio": 1.2841
+      },
+      {
+        "view_name": "view_012_full_low_el-06_az015.png",
+        "tier": "full_low_hi",
+        "psnr_db": 27.6247,
+        "bbox_psnr_db": 23.2733,
+        "interior_psnr_db": 21.7788,
+        "rim_mse_pct": 40.28,
+        "ssim": 0.92736,
+        "alpha_iou": 0.95879,
+        "gt_ten": 0.16208024322986603,
+        "pred_ten": 0.2091936320066452,
+        "tenengrad_ratio": 1.2907
+      },
+      {
+        "view_name": "view_013_full_low_el-06_az075.png",
+        "tier": "full_low_hi",
+        "psnr_db": 29.11,
+        "bbox_psnr_db": 24.7307,
+        "interior_psnr_db": 24.1641,
+        "rim_mse_pct": 46.98,
+        "ssim": 0.92354,
+        "alpha_iou": 0.96285,
+        "gt_ten": 0.10053039342164993,
+        "pred_ten": 0.13620860874652863,
+        "tenengrad_ratio": 1.3549
+      },
+      {
+        "view_name": "view_014_full_low_el-06_az135.png",
+        "tier": "full_low_hi",
+        "psnr_db": 26.9527,
+        "bbox_psnr_db": 23.2409,
+        "interior_psnr_db": 23.2431,
+        "rim_mse_pct": 60.25,
+        "ssim": 0.91175,
+        "alpha_iou": 0.94867,
+        "gt_ten": 0.1360345482826233,
+        "pred_ten": 0.18395358324050903,
+        "tenengrad_ratio": 1.3523
+      },
+      {
+        "view_name": "view_015_full_low_el-06_az195.png",
+        "tier": "full_low_hi",
+        "psnr_db": 27.4648,
+        "bbox_psnr_db": 23.4164,
+        "interior_psnr_db": 23.2944,
+        "rim_mse_pct": 58.05,
+        "ssim": 0.93252,
+        "alpha_iou": 0.94861,
+        "gt_ten": 0.1405605524778366,
+        "pred_ten": 0.17608550190925598,
+        "tenengrad_ratio": 1.2527
+      },
+      {
+        "view_name": "view_016_full_low_el-06_az255.png",
+        "tier": "full_low_hi",
+        "psnr_db": 28.2942,
+        "bbox_psnr_db": 23.4119,
+        "interior_psnr_db": 22.7292,
+        "rim_mse_pct": 48.04,
+        "ssim": 0.93848,
+        "alpha_iou": 0.95471,
+        "gt_ten": 0.16308867931365967,
+        "pred_ten": 0.20846667885780334,
+        "tenengrad_ratio": 1.2782
+      },
+      {
+        "view_name": "view_017_full_low_el-06_az315.png",
+        "tier": "full_low_hi",
+        "psnr_db": 27.3881,
+        "bbox_psnr_db": 23.1772,
+        "interior_psnr_db": 22.8471,
+        "rim_mse_pct": 53.94,
+        "ssim": 0.92579,
+        "alpha_iou": 0.94409,
+        "gt_ten": 0.1581418663263321,
+        "pred_ten": 0.19027897715568542,
+        "tenengrad_ratio": 1.2032
+      },
+      {
+        "view_name": "view_018_full_hi_el+36_az285.png",
+        "tier": "full_low_hi",
+        "psnr_db": 28.2249,
+        "bbox_psnr_db": 24.3197,
+        "interior_psnr_db": 23.9385,
+        "rim_mse_pct": 50.46,
+        "ssim": 0.92862,
+        "alpha_iou": 0.96232,
+        "gt_ten": 0.11290866881608963,
+        "pred_ten": 0.13873076438903809,
+        "tenengrad_ratio": 1.2287
+      },
+      {
+        "view_name": "view_019_full_hi_el+36_az105.png",
+        "tier": "full_low_hi",
+        "psnr_db": 28.4912,
+        "bbox_psnr_db": 23.9066,
+        "interior_psnr_db": 24.0549,
+        "rim_mse_pct": 46.81,
+        "ssim": 0.9207,
+        "alpha_iou": 0.96976,
+        "gt_ten": 0.1082005649805069,
+        "pred_ten": 0.13778263330459595,
+        "tenengrad_ratio": 1.2734
+      },
+      {
+        "view_name": "view_020_close_face_el+10_az225.png",
+        "tier": "close_face",
+        "psnr_db": 22.6661,
+        "bbox_psnr_db": 21.8058,
+        "interior_psnr_db": 19.8996,
+        "rim_mse_pct": 38.98,
+        "ssim": 0.85923,
+        "alpha_iou": 0.95256,
+        "gt_ten": 0.11123470962047577,
+        "pred_ten": 0.09599708020687103,
+        "tenengrad_ratio": 0.863
+      },
+      {
+        "view_name": "view_021_close_face_el+16_az255.png",
+        "tier": "close_face",
+        "psnr_db": 22.6442,
+        "bbox_psnr_db": 21.5653,
+        "interior_psnr_db": 22.0671,
+        "rim_mse_pct": 62.22,
+        "ssim": 0.85851,
+        "alpha_iou": 0.94024,
+        "gt_ten": 0.11255082488059998,
+        "pred_ten": 0.08057045936584473,
+        "tenengrad_ratio": 0.7159
+      },
+      {
+        "view_name": "view_022_close_face_el+06_az275.png",
+        "tier": "close_face",
+        "psnr_db": 23.3406,
+        "bbox_psnr_db": 22.2215,
+        "interior_psnr_db": 22.6534,
+        "rim_mse_pct": 64.02,
+        "ssim": 0.87866,
+        "alpha_iou": 0.944,
+        "gt_ten": 0.11032996326684952,
+        "pred_ten": 0.09346525371074677,
+        "tenengrad_ratio": 0.8471
+      },
+      {
+        "view_name": "view_023_close_face_el+18_az295.png",
+        "tier": "close_face",
+        "psnr_db": 23.1893,
+        "bbox_psnr_db": 21.8794,
+        "interior_psnr_db": 23.2156,
+        "rim_mse_pct": 66.75,
+        "ssim": 0.8696,
+        "alpha_iou": 0.95216,
+        "gt_ten": 0.11702623218297958,
+        "pred_ten": 0.09491772949695587,
+        "tenengrad_ratio": 0.8111
+      },
+      {
+        "view_name": "view_024_close_face_el+06_az315.png",
+        "tier": "close_face",
+        "psnr_db": 22.5553,
+        "bbox_psnr_db": 21.7669,
+        "interior_psnr_db": 22.4795,
+        "rim_mse_pct": 65.32,
+        "ssim": 0.85309,
+        "alpha_iou": 0.94613,
+        "gt_ten": 0.12295979261398315,
+        "pred_ten": 0.09882249683141708,
+        "tenengrad_ratio": 0.8037
+      },
+      {
+        "view_name": "view_025_close_face_el+14_az345.png",
+        "tier": "close_face",
+        "psnr_db": 21.9462,
+        "bbox_psnr_db": 21.4049,
+        "interior_psnr_db": 21.8326,
+        "rim_mse_pct": 59.76,
+        "ssim": 0.82825,
+        "alpha_iou": 0.94602,
+        "gt_ten": 0.13019685447216034,
+        "pred_ten": 0.09446525573730469,
+        "tenengrad_ratio": 0.7256
+      },
+      {
+        "view_name": "view_026_close_face_el+14_az065.png",
+        "tier": "close_face",
+        "psnr_db": 23.7568,
+        "bbox_psnr_db": 22.8013,
+        "interior_psnr_db": 22.2196,
+        "rim_mse_pct": 46.25,
+        "ssim": 0.85897,
+        "alpha_iou": 0.95691,
+        "gt_ten": 0.09830841422080994,
+        "pred_ten": 0.07531990110874176,
+        "tenengrad_ratio": 0.7662
+      },
+      {
+        "view_name": "view_027_close_face_el+14_az145.png",
+        "tier": "close_face",
+        "psnr_db": 23.2491,
+        "bbox_psnr_db": 22.2948,
+        "interior_psnr_db": 24.4421,
+        "rim_mse_pct": 75.49,
+        "ssim": 0.88216,
+        "alpha_iou": 0.94804,
+        "gt_ten": 0.11711687594652176,
+        "pred_ten": 0.0963057279586792,
+        "tenengrad_ratio": 0.8223
+      },
+      {
+        "view_name": "view_028_close_plum_el+12_az245.png",
+        "tier": "close_plum_table",
+        "psnr_db": 23.5943,
+        "bbox_psnr_db": 22.225,
+        "interior_psnr_db": 22.3792,
+        "rim_mse_pct": 43.59,
+        "ssim": 0.84974,
+        "alpha_iou": 0.97143,
+        "gt_ten": 0.08502167463302612,
+        "pred_ten": 0.07665588706731796,
+        "tenengrad_ratio": 0.9016
+      },
+      {
+        "view_name": "view_029_close_plum_el+18_az290.png",
+        "tier": "close_plum_table",
+        "psnr_db": 22.7191,
+        "bbox_psnr_db": 22.4343,
+        "interior_psnr_db": 24.1092,
+        "rim_mse_pct": 63.58,
+        "ssim": 0.83427,
+        "alpha_iou": 0.96173,
+        "gt_ten": 0.11102832108736038,
+        "pred_ten": 0.0905224084854126,
+        "tenengrad_ratio": 0.8153
+      },
+      {
+        "view_name": "view_030_close_plum_el+15_az190.png",
+        "tier": "close_plum_table",
+        "psnr_db": 21.7992,
+        "bbox_psnr_db": 21.7308,
+        "interior_psnr_db": 20.3829,
+        "rim_mse_pct": 40.44,
+        "ssim": 0.81128,
+        "alpha_iou": 0.96425,
+        "gt_ten": 0.08828164637088776,
+        "pred_ten": 0.07943938672542572,
+        "tenengrad_ratio": 0.8998
+      },
+      {
+        "view_name": "view_031_close_plum_el+20_az130.png",
+        "tier": "close_plum_table",
+        "psnr_db": 21.9499,
+        "bbox_psnr_db": 21.499,
+        "interior_psnr_db": 23.356,
+        "rim_mse_pct": 68.14,
+        "ssim": 0.83898,
+        "alpha_iou": 0.95286,
+        "gt_ten": 0.113540880382061,
+        "pred_ten": 0.08010832965373993,
+        "tenengrad_ratio": 0.7055
+      },
+      {
+        "view_name": "view_032_close_table_el+44_az275.png",
+        "tier": "close_plum_table",
+        "psnr_db": 22.1847,
+        "bbox_psnr_db": 21.8863,
+        "interior_psnr_db": 22.4556,
+        "rim_mse_pct": 42.02,
+        "ssim": 0.80931,
+        "alpha_iou": 0.97635,
+        "gt_ten": 0.08476348966360092,
+        "pred_ten": 0.07444193214178085,
+        "tenengrad_ratio": 0.8782
+      },
+      {
+        "view_name": "view_033_close_table_el+44_az350.png",
+        "tier": "close_plum_table",
+        "psnr_db": 20.4641,
+        "bbox_psnr_db": 20.4641,
+        "interior_psnr_db": 20.8793,
+        "rim_mse_pct": 45.01,
+        "ssim": 0.71211,
+        "alpha_iou": 0.96333,
+        "gt_ten": 0.1146286278963089,
+        "pred_ten": 0.11600542813539505,
+        "tenengrad_ratio": 1.012
+      },
+      {
+        "view_name": "view_034_close_table_el+44_az100.png",
+        "tier": "close_plum_table",
+        "psnr_db": 22.6685,
+        "bbox_psnr_db": 22.0721,
+        "interior_psnr_db": 22.0586,
+        "rim_mse_pct": 27.35,
+        "ssim": 0.7527,
+        "alpha_iou": 0.97916,
+        "gt_ten": 0.08826472610235214,
+        "pred_ten": 0.07546978443861008,
+        "tenengrad_ratio": 0.855
+      },
+      {
+        "view_name": "view_035_close_table_el+44_az195.png",
+        "tier": "close_plum_table",
+        "psnr_db": 22.1548,
+        "bbox_psnr_db": 22.1207,
+        "interior_psnr_db": 21.3548,
+        "rim_mse_pct": 28.54,
+        "ssim": 0.78521,
+        "alpha_iou": 0.9788,
+        "gt_ten": 0.07924999296665192,
+        "pred_ten": 0.06715601682662964,
+        "tenengrad_ratio": 0.8474
+      }
+    ]
+  },
+  "planB_3dgs_eval_1024": {
+    "n_splats": 256511,
+    "eval_res": 1024,
+    "n_views": 36,
+    "mean_psnr_db": 36.569,
+    "mean_bbox_psnr_db": 34.05,
+    "mean_ssim": 0.98118,
+    "mean_alpha_iou": 0.98957,
+    "tenengrad_ratio_vs_gt": 0.8687,
+    "fullbody_20_psnr_db": 36.978,
+    "closeup_16_psnr_db": 36.058,
+    "back_views_psnr_db": 36.789,
+    "back_views_tenengrad_ratio": 0.8491,
+    "per_tier": {
+      "full_mid": {
+        "n_views": 12,
+        "mean_psnr_db": 36.966,
+        "mean_bbox_psnr_db": 33.15,
+        "mean_ssim": 0.98824,
+        "mean_alpha_iou": 0.98583,
+        "tenengrad_ratio_vs_gt": 0.9137
+      },
+      "full_low_hi": {
+        "n_views": 8,
+        "mean_psnr_db": 36.995,
+        "mean_bbox_psnr_db": 32.729,
+        "mean_ssim": 0.98853,
+        "mean_alpha_iou": 0.98413,
+        "tenengrad_ratio_vs_gt": 0.8699
+      },
+      "close_face": {
+        "n_views": 8,
+        "mean_psnr_db": 36.785,
+        "mean_bbox_psnr_db": 35.831,
+        "mean_ssim": 0.97736,
+        "mean_alpha_iou": 0.994,
+        "tenengrad_ratio_vs_gt": 0.8315
+      },
+      "close_plum_table": {
+        "n_views": 8,
+        "mean_psnr_db": 35.331,
+        "mean_bbox_psnr_db": 34.942,
+        "mean_ssim": 0.96707,
+        "mean_alpha_iou": 0.99619,
+        "tenengrad_ratio_vs_gt": 0.8241
+      }
+    }
+  },
+  "viewer_and_qa": {
+    "viewer_html": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage5_paper3_mesh_glb\\stage5_viewers\\planB_paper3_mesh_viewer.html",
+    "viewer_mb": 53.8,
+    "node_check_passed": true,
+    "qa_passed": true,
+    "fps_live": 131.03,
+    "gl_errors": [],
+    "console_errors": [],
+    "page_errors": []
+  },
+  "artifacts": {
+    "unified_glb": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage5_paper3_mesh_glb\\m4_glb_export\\planB_paper3_unified.glb",
+    "yolo4_glb": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage5_paper3_mesh_glb\\m4_glb_export\\planB_paper3_multipart_yolo4.glb",
+    "fastsam7_glb": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage5_paper3_mesh_glb\\m4_glb_export\\planB_paper3_multipart_fastsam7.glb",
+    "atlas_4k_png": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage5_paper3_mesh_glb\\m4_glb_export\\atlas_4k_srgb.png",
+    "viewer_html": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage5_paper3_mesh_glb\\stage5_viewers\\planB_paper3_mesh_viewer.html",
+    "webgl_qa_sheet_png": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage5_paper3_mesh_glb\\stage5_webgl_qa_sheet.png",
+    "matcap_crease_poster_png": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage5_paper3_mesh_glb\\stage5_paper3_matcap_crease_poster.png",
+    "mesh_vs_3dgs_poster_png": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage5_paper3_mesh_glb\\stage5_mesh_vs_3dgs_pbr_poster.png"
+  }
+}

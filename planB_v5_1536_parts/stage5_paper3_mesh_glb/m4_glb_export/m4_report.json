@@ -1,0 +1,355 @@
+{
+  "stage": "Stage M4: Part-Aware xatlas 4K UV + GPU Z-Buffer Top-4 Bake + DiffTex4K + Sloyd GLB Export",
+  "device": "cuda",
+  "input_m3_npz": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage5_paper3_mesh_glb\\m3_paper3_dca_mesh\\m3_mesh_before_after.npz",
+  "peak_vram_mb": 3127.62,
+  "timings_s": {
+    "xatlas_uv_s": 13.574,
+    "zbuf_and_gbuf_s": 2.386,
+    "top4_bake_s": 3.389,
+    "diff_opt_s": 16.373,
+    "inpaint_and_dilate_s": 2.432,
+    "glb_and_pack_export_s": 8.869,
+    "total_m4_s": 50.888
+  },
+  "atlas_stats": {
+    "xatlas_width": 7005,
+    "xatlas_height": 6998,
+    "target_tex_size": 4096,
+    "xatlas_charts": 22048,
+    "xatlas_utilization": 0.748,
+    "pack_padding_raw_px": 8,
+    "effective_padding_px": 4.67,
+    "uv_range": [
+      0.000977,
+      0.998952
+    ],
+    "total_uv_vertices": 202503,
+    "total_triangles": 199183,
+    "per_yolo_part_density": {
+      "1": {
+        "uv_weight": 1.25,
+        "uv_vertices": 106556,
+        "area_3d_m2": 5.08923,
+        "area_uv_frac": 0.15158,
+        "uv_per_m2": 0.0298
+      },
+      "2": {
+        "uv_weight": 1.0,
+        "uv_vertices": 38768,
+        "area_3d_m2": 1.77227,
+        "area_uv_frac": 0.04261,
+        "uv_per_m2": 0.024
+      },
+      "3": {
+        "uv_weight": 1.0,
+        "uv_vertices": 29053,
+        "area_3d_m2": 1.48242,
+        "area_uv_frac": 0.03551,
+        "uv_per_m2": 0.024
+      },
+      "4": {
+        "uv_weight": 1.0,
+        "uv_vertices": 28126,
+        "area_3d_m2": 1.37462,
+        "area_uv_frac": 0.03302,
+        "uv_per_m2": 0.024
+      }
+    },
+    "uv_atlas_time_s": 13.574
+  },
+  "bake_stats": {
+    "covered_texels": 4575284,
+    "coverage_pct": 27.27,
+    "unseen_before_inpaint_pct": 23.05,
+    "crevice_kdtree_fallback_pct": 9.35,
+    "top_k": 4,
+    "cos_min": 0.18,
+    "alpha_min": 0.7,
+    "depth_diff_max_m": 0.01
+  },
+  "diff_opt_stats": {
+    "steps": 140,
+    "loss_init": 0.04124,
+    "loss_final": 0.03136
+  },
+  "winding_and_transform": {
+    "R_zup_to_yup": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    ],
+    "y_shift": -0.003368,
+    "y_min_after": 0.0,
+    "flipped_faces_zup": 666,
+    "flipped_faces_uv": 0,
+    "flipped_faces_yup": 0,
+    "min_face_normal_dot": 0.000106
+  },
+  "glb_exports": {
+    "unified": {
+      "node_names": [
+        "EasternSwordsman_Paper3_Unified"
+      ],
+      "file_mb": 33.661,
+      "validator": {
+        "valid": true,
+        "glb_path": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage5_paper3_mesh_glb\\m4_glb_export\\planB_paper3_unified.glb",
+        "file_bytes": 33660920,
+        "magic": "0x46546C67",
+        "version": 2,
+        "chunks": [
+          {
+            "index": 0,
+            "type": "0x4E4F534A",
+            "byteLength": 1524
+          },
+          {
+            "index": 1,
+            "type": "0x004E4942",
+            "byteLength": 33659368
+          }
+        ],
+        "mesh_count": 1,
+        "primitive_count": 1,
+        "total_vertices": 202503,
+        "total_triangles": 199183,
+        "attributes_present": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ],
+        "has_color_0": false,
+        "max_normal_unit_error": 1.1e-07,
+        "uv_range": [
+          0.000977,
+          0.998952
+        ],
+        "max_position_bounds_error": 0.0,
+        "position_min": [
+          -1.308764100074768,
+          0.0,
+          -1.017397165298462
+        ],
+        "position_max": [
+          0.5274639129638672,
+          1.5495686531066895,
+          0.4256756603717804
+        ],
+        "textures": [
+          {
+            "image_index": 0,
+            "mimeType": "image/png",
+            "width": 4096,
+            "height": 4096,
+            "channels": 3,
+            "png_bytes": 24789074,
+            "fg_pixel_count": 15916157,
+            "fg_pixel_fraction": 0.948677,
+            "fg_luma_mean": 0.40042,
+            "fg_luma_p50": 0.30196,
+            "fg_luma_p90": 0.75686,
+            "fg_value_mean": 0.51018,
+            "fg_sat_mean": 0.38432,
+            "fg_sat_p90": 0.71373
+          }
+        ],
+        "warnings": [],
+        "errors": [],
+        "node_names": [
+          "EasternSwordsman_Paper3_Unified"
+        ],
+        "node_count": 1
+      }
+    },
+    "multipart_yolo4": {
+      "node_names": [
+        "person",
+        "potted_plant",
+        "bench_1",
+        "bench_2"
+      ],
+      "file_mb": 33.663,
+      "validator": {
+        "valid": true,
+        "glb_path": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage5_paper3_mesh_glb\\m4_glb_export\\planB_paper3_multipart_yolo4.glb",
+        "file_bytes": 33663392,
+        "magic": "0x46546C67",
+        "version": 2,
+        "chunks": [
+          {
+            "index": 0,
+            "type": "0x4E4F534A",
+            "byteLength": 3996
+          },
+          {
+            "index": 1,
+            "type": "0x004E4942",
+            "byteLength": 33659368
+          }
+        ],
+        "mesh_count": 4,
+        "primitive_count": 4,
+        "total_vertices": 202503,
+        "total_triangles": 199183,
+        "attributes_present": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ],
+        "has_color_0": false,
+        "max_normal_unit_error": 1.1e-07,
+        "uv_range": [
+          0.000977,
+          0.998952
+        ],
+        "max_position_bounds_error": 0.0,
+        "position_min": [
+          -1.308764100074768,
+          0.0,
+          -1.017397165298462
+        ],
+        "position_max": [
+          0.5274639129638672,
+          1.5495686531066895,
+          0.4256756603717804
+        ],
+        "textures": [
+          {
+            "image_index": 0,
+            "mimeType": "image/png",
+            "width": 4096,
+            "height": 4096,
+            "channels": 3,
+            "png_bytes": 24789074,
+            "fg_pixel_count": 15916157,
+            "fg_pixel_fraction": 0.948677,
+            "fg_luma_mean": 0.40042,
+            "fg_luma_p50": 0.30196,
+            "fg_luma_p90": 0.75686,
+            "fg_value_mean": 0.51018,
+            "fg_sat_mean": 0.38432,
+            "fg_sat_p90": 0.71373
+          }
+        ],
+        "warnings": [],
+        "errors": [],
+        "node_names": [
+          "person",
+          "potted_plant",
+          "bench_1",
+          "bench_2"
+        ],
+        "node_count": 4
+      }
+    },
+    "multipart_fastsam7": {
+      "node_names": [
+        "part_1",
+        "part_2",
+        "part_3",
+        "part_4",
+        "part_5",
+        "part_6",
+        "part_7"
+      ],
+      "file_mb": 33.747,
+      "validator": {
+        "valid": true,
+        "glb_path": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage5_paper3_mesh_glb\\m4_glb_export\\planB_paper3_multipart_fastsam7.glb",
+        "file_bytes": 33747360,
+        "magic": "0x46546C67",
+        "version": 2,
+        "chunks": [
+          {
+            "index": 0,
+            "type": "0x4E4F534A",
+            "byteLength": 6460
+          },
+          {
+            "index": 1,
+            "type": "0x004E4942",
+            "byteLength": 33740872
+          }
+        ],
+        "mesh_count": 7,
+        "primitive_count": 7,
+        "total_vertices": 205050,
+        "total_triangles": 199183,
+        "attributes_present": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ],
+        "has_color_0": false,
+        "max_normal_unit_error": 1.1e-07,
+        "uv_range": [
+          0.000977,
+          0.998952
+        ],
+        "max_position_bounds_error": 0.0,
+        "position_min": [
+          -1.308764100074768,
+          0.0,
+          -1.017397165298462
+        ],
+        "position_max": [
+          0.5274639129638672,
+          1.5495686531066895,
+          0.4256756603717804
+        ],
+        "textures": [
+          {
+            "image_index": 0,
+            "mimeType": "image/png",
+            "width": 4096,
+            "height": 4096,
+            "channels": 3,
+            "png_bytes": 24789074,
+            "fg_pixel_count": 15916157,
+            "fg_pixel_fraction": 0.948677,
+            "fg_luma_mean": 0.40042,
+            "fg_luma_p50": 0.30196,
+            "fg_luma_p90": 0.75686,
+            "fg_value_mean": 0.51018,
+            "fg_sat_mean": 0.38432,
+            "fg_sat_p90": 0.71373
+          }
+        ],
+        "warnings": [],
+        "errors": [],
+        "node_names": [
+          "part_1",
+          "part_2",
+          "part_3",
+          "part_4",
+          "part_5",
+          "part_6",
+          "part_7"
+        ],
+        "node_count": 7
+      }
+    }
+  },
+  "outputs": {
+    "m4_dir": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage5_paper3_mesh_glb\\m4_glb_export",
+    "atlas_png": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage5_paper3_mesh_glb\\m4_glb_export\\atlas_4k_srgb.png",
+    "unified_glb": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage5_paper3_mesh_glb\\m4_glb_export\\planB_paper3_unified.glb",
+    "yolo4_glb": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage5_paper3_mesh_glb\\m4_glb_export\\planB_paper3_multipart_yolo4.glb",
+    "fastsam7_glb": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage5_paper3_mesh_glb\\m4_glb_export\\planB_paper3_multipart_fastsam7.glb",
+    "uv_mesh_pack_npz": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage5_paper3_mesh_glb\\m4_glb_export\\m4_uv_mesh_pack.npz",
+    "report_json": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage5_paper3_mesh_glb\\m4_glb_export\\m4_report.json"
+  }
+}

@@ -1,0 +1,462 @@
+{
+  "stage": "M3 Paper 3 Full-3D Normal-Crease DCA Mesh Refiner",
+  "device": "cuda",
+  "inputs": {
+    "m2_raw_mesh_npz": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage5_paper3_mesh_glb\\m2_surface_mesh\\m2_raw_mesh.npz",
+    "m1_dca_surfels_npz": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage5_paper3_mesh_glb\\m1_surfel_depth\\m1_dca_surfels.npz",
+    "sparse_txt_dir": "c:\\doan\\colmap_sift\\stage1_ryzen5_output\\stage1_colmap_speedup_bench\\stage1b_dca_and_stage2_s3\\sparse_txt\\0",
+    "planb_parts_npz": "c:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage3_parts\\planB_v5_1536_parts.npz"
+  },
+  "mesh_counts": {
+    "vertices_V": 98563,
+    "faces_F": 199183,
+    "interior_edges_M": 295792,
+    "collinear_pairs": 85277,
+    "split_vertices_Vs": 175435,
+    "dropped_degenerate_input_faces": 5,
+    "repaired_near_degenerate_tris": 0
+  },
+  "confidence_3dgs": {
+    "r_med_mm": 11.7423,
+    "w_vert_min": 0.32,
+    "w_vert_max": 3.2,
+    "w_face_mean": 1.3251
+  },
+  "dca_params": {
+    "s_e": 0.41,
+    "lam": 4.8,
+    "beta": 3.85,
+    "eta": 0.42,
+    "gamma": 0.3,
+    "huber_delta": 0.22,
+    "outer_dca_iters": 12,
+    "sigma_cos_guided": 0.12,
+    "guided_rings": 3
+  },
+  "dc_identity_error": 2.9103830456733704e-11,
+  "monotonic_descent_verified": true,
+  "energy_history": [
+    911072.391044,
+    225492.745121,
+    213343.952941,
+    210201.446583,
+    209117.578715,
+    208590.176262,
+    208263.764884,
+    208100.652919,
+    208021.205426,
+    207965.961071,
+    207948.207398,
+    207931.844248,
+    207919.707645
+  ],
+  "smooth_roughness_before_deg": 22.174,
+  "smooth_roughness_after_deg": 17.465,
+  "smooth_roughness_reduction_pct": 21.24,
+  "sharp_edge_count": 55348,
+  "sharp_edge_pct": 18.71,
+  "sharp_dihedral_before_deg": 74.591,
+  "sharp_dihedral_after_deg": 76.033,
+  "vertex_mean_displacement_mm": 3.085,
+  "vertex_max_displacement_mm": 31.3063,
+  "taubin_max_displacement_mm": 2.5001,
+  "winding_check": {
+    "num_cameras": 36,
+    "flipped_components": 31,
+    "mean_visible_dot": 0.3982
+  },
+  "part_stats": {
+    "yolo4": {
+      "transfer": {
+        "k_nn": 8,
+        "smooth_passes": 2,
+        "faces_smoothed_reassigned": 65,
+        "label_cut_edges_before_smooth": 1950,
+        "label_cut_edges_after_smooth": 1850,
+        "label_cut_on_crease_edges": 303
+      },
+      "parts": [
+        {
+          "object_id": 1,
+          "display_name": "Obj_1 (person)",
+          "auto_tag": "person",
+          "color_rgb": [
+            56,
+            182,
+            255
+          ],
+          "voxel_count": 71469,
+          "voxel_pct": 76.09,
+          "yolo_mask_cov_pct": 82.9,
+          "centroid": [
+            0.0386,
+            0.1312,
+            0.5443
+          ],
+          "bbox_min": [
+            -0.5023,
+            -0.4257,
+            0.0034
+          ],
+          "bbox_max": [
+            0.5275,
+            0.5896,
+            1.5529
+          ],
+          "splat_count": 187305,
+          "splat_pct": 73.02,
+          "face_count": 114427,
+          "pct": 57.45
+        },
+        {
+          "object_id": 2,
+          "display_name": "Obj_2 (potted plant)",
+          "auto_tag": "potted plant",
+          "color_rgb": [
+            255,
+            179,
+            0
+          ],
+          "voxel_count": 10121,
+          "voxel_pct": 10.77,
+          "yolo_mask_cov_pct": 29.7,
+          "centroid": [
+            -0.6,
+            0.4968,
+            0.7184
+          ],
+          "bbox_min": [
+            -1.0843,
+            0.0811,
+            0.4981
+          ],
+          "bbox_max": [
+            -0.1114,
+            0.8822,
+            1.4758
+          ],
+          "splat_count": 51687,
+          "splat_pct": 20.15,
+          "face_count": 32750,
+          "pct": 16.44
+        },
+        {
+          "object_id": 3,
+          "display_name": "Obj_3 (bench)",
+          "auto_tag": "bench",
+          "color_rgb": [
+            52,
+            211,
+            153
+          ],
+          "voxel_count": 7140,
+          "voxel_pct": 7.6,
+          "yolo_mask_cov_pct": 45.9,
+          "centroid": [
+            -0.1148,
+            0.6571,
+            0.4428
+          ],
+          "bbox_min": [
+            -0.5688,
+            0.1367,
+            0.0035
+          ],
+          "bbox_max": [
+            0.3125,
+            1.0174,
+            0.7721
+          ],
+          "splat_count": 9820,
+          "splat_pct": 3.83,
+          "face_count": 27367,
+          "pct": 13.74
+        },
+        {
+          "object_id": 4,
+          "display_name": "Obj_4 (bench)",
+          "auto_tag": "bench",
+          "color_rgb": [
+            255,
+            59,
+            48
+          ],
+          "voxel_count": 5202,
+          "voxel_pct": 5.54,
+          "yolo_mask_cov_pct": 27.7,
+          "centroid": [
+            -1.0729,
+            0.1837,
+            0.575
+          ],
+          "bbox_min": [
+            -1.3088,
+            -0.0681,
+            0.0035
+          ],
+          "bbox_max": [
+            -0.2487,
+            0.5181,
+            0.7565
+          ],
+          "splat_count": 7699,
+          "splat_pct": 3.0,
+          "face_count": 24639,
+          "pct": 12.37
+        }
+      ]
+    },
+    "fastsam7": {
+      "transfer": {
+        "k_nn": 8,
+        "smooth_passes": 2,
+        "faces_smoothed_reassigned": 119,
+        "label_cut_edges_before_smooth": 3753,
+        "label_cut_edges_after_smooth": 3548,
+        "label_cut_on_crease_edges": 546
+      },
+      "parts": [
+        {
+          "object_id": 1,
+          "display_name": "Obj_1 (auto_3d)",
+          "auto_tag": "auto_3d",
+          "color_rgb": [
+            56,
+            182,
+            255
+          ],
+          "voxel_count": 66038,
+          "voxel_pct": 70.3,
+          "yolo_mask_cov_pct": 87.0,
+          "centroid": [
+            0.0508,
+            0.1487,
+            0.6527
+          ],
+          "bbox_min": [
+            -0.5023,
+            -0.4257,
+            0.0034
+          ],
+          "bbox_max": [
+            0.5275,
+            0.5896,
+            1.5529
+          ],
+          "splat_count": 180133,
+          "splat_pct": 70.22,
+          "face_count": 82332,
+          "pct": 41.33
+        },
+        {
+          "object_id": 2,
+          "display_name": "Obj_2 (auto_3d)",
+          "auto_tag": "auto_3d",
+          "color_rgb": [
+            255,
+            179,
+            0
+          ],
+          "voxel_count": 9641,
+          "voxel_pct": 10.26,
+          "yolo_mask_cov_pct": 98.6,
+          "centroid": [
+            -0.5501,
+            0.5258,
+            0.7317
+          ],
+          "bbox_min": [
+            -0.966,
+            0.1382,
+            0.5011
+          ],
+          "bbox_max": [
+            -0.1114,
+            0.8822,
+            1.4758
+          ],
+          "splat_count": 51088,
+          "splat_pct": 19.92,
+          "face_count": 26818,
+          "pct": 13.46
+        },
+        {
+          "object_id": 3,
+          "display_name": "Obj_3 (auto_3d)",
+          "auto_tag": "auto_3d",
+          "color_rgb": [
+            52,
+            211,
+            153
+          ],
+          "voxel_count": 7236,
+          "voxel_pct": 7.7,
+          "yolo_mask_cov_pct": 94.8,
+          "centroid": [
+            -0.0102,
+            0.1328,
+            0.2436
+          ],
+          "bbox_min": [
+            -0.6819,
+            -0.3515,
+            0.0034
+          ],
+          "bbox_max": [
+            0.3313,
+            0.5911,
+            0.6589
+          ],
+          "splat_count": 9311,
+          "splat_pct": 3.63,
+          "face_count": 40546,
+          "pct": 20.36
+        },
+        {
+          "object_id": 4,
+          "display_name": "Obj_4 (auto_3d)",
+          "auto_tag": "auto_3d",
+          "color_rgb": [
+            255,
+            59,
+            48
+          ],
+          "voxel_count": 5581,
+          "voxel_pct": 5.94,
+          "yolo_mask_cov_pct": 100.0,
+          "centroid": [
+            -0.1513,
+            0.7824,
+            0.5645
+          ],
+          "bbox_min": [
+            -0.5688,
+            0.4701,
+            0.0035
+          ],
+          "bbox_max": [
+            0.0647,
+            1.0174,
+            0.7721
+          ],
+          "splat_count": 8013,
+          "splat_pct": 3.12,
+          "face_count": 20188,
+          "pct": 10.14
+        },
+        {
+          "object_id": 5,
+          "display_name": "Obj_5 (auto_3d)",
+          "auto_tag": "auto_3d",
+          "color_rgb": [
+            168,
+            85,
+            247
+          ],
+          "voxel_count": 2210,
+          "voxel_pct": 2.35,
+          "yolo_mask_cov_pct": 98.6,
+          "centroid": [
+            -1.0471,
+            0.2454,
+            0.6565
+          ],
+          "bbox_min": [
+            -1.3088,
+            -0.0681,
+            0.3618
+          ],
+          "bbox_max": [
+            -0.6877,
+            0.5999,
+            0.767
+          ],
+          "splat_count": 2936,
+          "splat_pct": 1.14,
+          "face_count": 22902,
+          "pct": 11.5
+        },
+        {
+          "object_id": 6,
+          "display_name": "Obj_6 (auto_3d)",
+          "auto_tag": "auto_3d",
+          "color_rgb": [
+            244,
+            114,
+            182
+          ],
+          "voxel_count": 2189,
+          "voxel_pct": 2.33,
+          "yolo_mask_cov_pct": 95.5,
+          "centroid": [
+            -0.9939,
+            0.043,
+            0.4397
+          ],
+          "bbox_min": [
+            -1.1815,
+            -0.0681,
+            0.0036
+          ],
+          "bbox_max": [
+            -0.6603,
+            0.2849,
+            0.6937
+          ],
+          "splat_count": 3415,
+          "splat_pct": 1.33,
+          "face_count": 4832,
+          "pct": 2.43
+        },
+        {
+          "object_id": 7,
+          "display_name": "Obj_7 (auto_3d)",
+          "auto_tag": "auto_3d",
+          "color_rgb": [
+            45,
+            212,
+            191
+          ],
+          "voxel_count": 1037,
+          "voxel_pct": 1.1,
+          "yolo_mask_cov_pct": 100.0,
+          "centroid": [
+            -1.2686,
+            0.2817,
+            0.1979
+          ],
+          "bbox_min": [
+            -1.3043,
+            0.2356,
+            0.0035
+          ],
+          "bbox_max": [
+            -1.219,
+            0.322,
+            0.4521
+          ],
+          "splat_count": 1615,
+          "splat_pct": 0.63,
+          "face_count": 1565,
+          "pct": 0.79
+        }
+      ]
+    }
+  },
+  "peak_vram_mb": 127.78,
+  "timings": {
+    "load_and_topology_s": 0.193,
+    "confidence_and_collinear_s": 0.446,
+    "dca_solver_s": 1.204,
+    "vertex_integration_and_taubin_s": 0.291,
+    "winding_check_s": 0.529,
+    "hard_edge_split_s": 0.276,
+    "part_transfer_s": 1.054,
+    "save_npz_s": 2.061,
+    "total_s": 6.344
+  },
+  "outputs": {
+    "m3_mesh_before_after_npz": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage5_paper3_mesh_glb\\m3_paper3_dca_mesh\\m3_mesh_before_after.npz",
+    "m3_report_json": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_planB_v5_1536_parts\\stage5_paper3_mesh_glb\\m3_paper3_dca_mesh\\m3_report.json"
+  }
+}
