@@ -29,6 +29,12 @@ Hệ thống tái tạo mô hình 3D độ nét cao từ ảnh đa góc nhìn / 
 | :---: | :---: | :---: |
 | ![Plan B Parts](results_showcase/eastern_swordsman_planB_v5/planB_3d_parts_and_convergence_poster.png) | ![Stage 5 Mesh vs 3DGS](results_showcase/eastern_swordsman_planB_v5/stage5_mesh_vs_3dgs_pbr_poster.png) | ![Paper 3 MatCap Crease](results_showcase/eastern_swordsman_planB_v5/stage5_paper3_matcap_crease_poster.png) |
 
+### 4. *Simple Japanese Tree* — Tái Tạo Mesh 0% Deep Learning (v3.1, Exp 2, Exp 3 v1/v2)
+
+| v3.1 Baseline (`MT+DCA`, `29.11 / 25.07 dB`, `0/0`) | Exp 3 v1 (`256³ SDF+DCA+DC`, `Genus 5`, `8.11°`) | Exp 3 v2 (`224³ n_mv+QEM`, `43.2k` F, `6.92 MB`) |
+| :---: | :---: | :---: |
+| ![v3.1 Baseline](results_showcase/simple_japanese_tree_stage3/v3_1_final_poster.png) | ![Exp 3 v1](results_showcase/simple_japanese_tree_stage3/exp3_v1_final_poster.png) | ![Exp 3 v2](results_showcase/simple_japanese_tree_stage3/exp3_v2_final_poster.png) |
+
 ---
 
 ## Kiến Trúc Pipeline (Giai Đoạn 0 $\rightarrow$ Giai Đoạn 5)
@@ -138,6 +144,12 @@ Sau khi `git clone` repo về máy, bạn chỉ cần nhấp đúp mở trực t
    [`results_showcase/lego_bulldozer_60views/lego_gpu_qp2_vs_baseline_viewer.html`](results_showcase/lego_bulldozer_60views/lego_gpu_qp2_vs_baseline_viewer.html)
 5. **Trình xem 3D khung camera & đám mây điểm thưa Giai đoạn 1 (`DamagedHelmet` & `templeRing`):**  
    [`stage1_stochastic_dca_ba/benchmarks/stage1_sparse_3d_viewer.html`](stage1_stochastic_dca_ba/benchmarks/stage1_sparse_3d_viewer.html)
+
+### C. Bộ *Simple Japanese Tree* — Tái Tạo Mesh 0% Deep Learning (`v3.1`, `Exp 2`, `Exp 3 v1/v2`)
+1. **Tổng hợp số liệu & cấu trúc mã nguồn Stage 3 (`0% Deep Learning`):**  
+   [`simple_japanese_tree_stage3/README.md`](simple_japanese_tree_stage3/README.md) · Thư mục showcase: [`results_showcase/simple_japanese_tree_stage3/`](results_showcase/simple_japanese_tree_stage3/)
+2. **Trình xem 3D offline & So sánh A/B (`v3.1`, `Exp 3 v1`, `Exp 3 v2`):**  
+   [`v3_1_viewer.html`](results_showcase/simple_japanese_tree_stage3/v3_1_viewer.html) · [`exp3_v1_ab_viewer.html`](results_showcase/simple_japanese_tree_stage3/exp3_v1_ab_viewer.html) · [`exp3_v2_ab_viewer.html`](results_showcase/simple_japanese_tree_stage3/exp3_v2_ab_viewer.html) · [`exp3_v2_viewer.html`](results_showcase/simple_japanese_tree_stage3/exp3_v2_viewer.html)
 
 ---
 

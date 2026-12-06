@@ -1,450 +1,192 @@
-# BỘ NHỚ DỰ ÁN & TIẾN ĐỘ TỔNG HỢP (`CHECKPOINT_RESUME.md`)
-**Cập nhật lần cuối:** 2026-11-30 15:23 (+07:00)  
-**Workspace:** `c:\doan\colmap_sift`  
-**Thư mục đầu ra riêng (An toàn 100%):** `c:\doan\colmap_sift\stage1_ryzen5_output\` & `c:\doan\colmap_sift\sketchfab_capture\` *(430/430 file gốc trong `CPP_Stochastic_DCA\` nguyên vẹn theo `SHA256.json`)*
+# BỘ NHỚ DỰ ÁN RÚT GỌN (`CHECKPOINT_RESUME.md`)
+**Cập nhật:** 2026-12-06 | **Workspace:** `c:\doan\colmap_sift` | **Mã gốc bảo toàn:** `CPP_Stochastic_DCA\` (430 file gốc nguyên vẹn theo `SHA256.json`)
+
+## Điểm nối phiên sau
+
+- **Nguyên tắc dự án đã chốt:** **0% Deep Learning** — giữ 100% tối ưu hóa phi lồi DC/DCA và hình học tính toán tường minh.
+- **Simple Japanese Tree:** Giữ **v3.1 làm bản chính** (`162,832` F, `All-20 29.11 dB / Holdout 25.07 dB / IoU 0.9674`), đồng thời đã hoàn tất chuỗi thực nghiệm **0% DL** cô lập tại `stage3_come_mt_dca/`: `input_inspector/`, `exp1_bijective_rgb/`, `exp2_rgb_planar_post/`, `exp3_sdf_dca_dc/` (`v1`), và `exp3_sdf_dca_dc_v2/` (`v2`). [Viewer v3.1](simple_japanese_tree_stage12/stage3_come_mt_dca/simple_japanese_tree_stage3_viewer.html) · [A/B Exp 3 v1](simple_japanese_tree_stage12/stage3_come_mt_dca/exp3_sdf_dca_dc/exp3_ab_viewer.html) · [A/B Exp 3 v2](simple_japanese_tree_stage12/stage3_come_mt_dca/exp3_sdf_dca_dc_v2/exp3v2_ab_viewer.html)
+- **Việc tiếp theo:** (1) Chụp lại bộ **36 góc `1024px+` đủ 4 tầng góc** cho Simple Japanese Tree (`07073d2c174343ad86b7c53bc30055e0`) bằng `capture_sketchfab.py` để xóa điểm mù đỉnh/đáy của bộ `12×512px` hiện tại; hoặc (2) Cân bằng trực tiếp `Exp 3 v1` (`256³ / trunc=3.5h`, `Genus=5`, mịn `8.1°`) + pháp tuyến đa góc `n_mv` của `v2` mà không QEM mạnh xuống `43k`; hoặc (3) Đối chuẩn 3D khi có GLB chính thức (`4,844` mặt) qua `s3_v4_00_benchmark.py --gt-glb`.
+- **Lowpoly City:** Điểm nối là lượt GPU Step 3–5 sau bản vá `w_hi=0.42` ở mục 5.
+
+> [!IMPORTANT]
+> **Kho lưu trữ đầy đủ số liệu để viết báo cáo / luận văn:** Toàn bộ số liệu chi tiết, bảng đối chuẩn từng tầng góc, tên file poster/viewer của Hạng mục 1 → 21 đã được sao lưu nguyên vẹn tại [`REPORT_RESULTS_ARCHIVE.md`](file:///c:/doan/colmap_sift/stage1_ryzen5_output/REPORT_RESULTS_ARCHIVE.md) (`450` dòng). Chỉ đọc file đó khi cần trích xuất số liệu báo cáo chi tiết để tiết kiệm token ở các phiên code thông thường.
 
 ---
 
-## 1. Cấu Hình Máy, Công Cụ & Quy Tắc Quan Trọng Cần Nhớ Sau Khi `/compact`
-
-- **Phần cứng:**
-  - **CPU:** AMD Ryzen 5 7640HS (Zen 4 / `znver4`, 6 nhân / 12 luồng, hỗ trợ AVX2 + AVX-512).
-  - **RAM:** 16 GB DDR5-5600 (~3.5 GB trống $\implies$ **luôn chạy tuần tự từng tiến trình nặng**, không chạy song song nhiều tiến trình tốn RAM).
-  - **GPU:** NVIDIA GeForce RTX 3050 6GB Laptop (`sm_86`, 6 GB VRAM, 30W TGP, CUDA Driver 13.3).
-- **Đường dẫn công cụ trên máy:**
-  - **Python chính (có CUDA):** `C:\Users\viet cong\AppData\Local\Programs\Python\Python311\python.exe` *(đã có `numpy`, `scipy`, `cv2`, `matplotlib`, `PIL`, `trimesh 5.2.2`, `skimage`, `torch 2.5.1+cu121`; chưa cài `pycolmap`, `numba`, `nvcc`, `cl.exe`)*.
-  - **C++ Compiler:** `D:\w64devkit\bin\g++.exe` (GCC 16.2.0). *Lưu ý quan trọng:* Mặc định `w64devkit` dùng `msvcrt` bị nghẽn `fyl2x` cho `log1p()`; đã khắc phục bằng cách link import 6 hàm toán học sang `api-ms-win-crt-math-l1-1-0.dll` (nhanh hơn 1.55×–1.66×).
-  - **Bộ giải Giai đoạn 1b đã tối ưu cho Ryzen 5:** `c:\doan\colmap_sift\stage1_ryzen5_output\stochastic_dca_ryzen5.exe`
-  - **COLMAP 4.2.1 CLI:** `C:\doan\tools\colmap\bin\colmap.exe`
-  - **Brush 3DGS CLI:** `C:\doan\tools\brush\brush_app.exe`
-- **Quy tắc làm việc & Kỹ thuật đã rút kinh nghiệm:**
-  1. **Không lạm dụng Subagent cho việc nhỏ:** Các tác vụ gọn (viết script nhanh, đóng gói HTML, kiểm tra file, chạy lệnh ngắn) **tự thực hiện trực tiếp luôn** để phản hồi tức thì, không chờ subagent khởi động.
-  2. **Chuẩn Shader WebGL 2.0 (`#version 300 es`) trên trình duyệt Edge (ANGLE D3D11):**
-     - Luôn khai báo đủ **cả 2 dòng** `precision highp float;` và `precision highp int;` ở **cả Vertex lẫn Fragment Shader**.
-     - Tuyệt đối **không dùng `bitfieldExtract`** (chỉ có ở ES 3.10); dùng texture `RGBA8` (`UNSIGNED_BYTE`) chuẩn.
-     - Khi nén ma trận hiệp phương sai 3D sang `FP16` cho các đốm micro-splat siêu nhỏ (`< 1 mm`), **luôn dùng `cov_scale = min(1048576.0, 32000.0 / max_abs_cov)`** (thay vì `256.0`) để bảo toàn trọn vẹn 11-bit mantissa, kèm đóng gói đủ `SH1 + SH2`.
-     - Giao diện HUD gọn (`width <= 300px`, thanh nút trên cùng `flex-wrap: nowrap`) để không che vật thể 3D.
-  3. **Tăng tốc `COLMAP 4.2.1` bằng CUDA GPU & 2 Cấu hình `Brush 3DGS` (Nhanh vs Trần Độ Nét):**
-     - Bản `colmap.exe` trên máy hỗ trợ **CUDA** (`--FeatureExtraction.use_gpu 1`, `--FeatureMatching.use_gpu 1`) $\implies$ luôn bật GPU để rút ngắn trích xuất SIFT & `exhaustive_matcher` nhanh gấp **10×–25×** so với CPU.
-     - Khi chạy `brush_app.exe <DIR>` từ kết quả `COLMAP + DCA-BA` (`sparse\0\`), **tuyệt đối không để file `transforms*.json` nằm ở gốc `<DIR>`** (cất vào `<DIR>\gt_eval\`), luôn trỏ vào `clean_colmap_scene\` chỉ chứa `images\` + `sparse\0\`.
-     - *Cấu hình Nhanh Gọn (~6 phút):* `Zoom 1.6×` (`1536×1536`), `--sh-degree 1 --max-splats 190000 --total-steps 3600 --match-alpha-weight 0.25` (giảm `-63%` dung lượng `.ply`).
-     - *Cấu hình Đạt Trần Độ Nét Chuẩn Xe Ủi (`Zoom-Max 2.0×`, `+4.77 dB` PSNR):* `Zoom 2.0×` (`1920×1920`), `COLMAP SIFT --SiftExtraction.first_octave 0 --SiftExtraction.max_num_features 12288 --SiftExtraction.peak_threshold 0.0035`, và `Brush --max-resolution 1920 --sh-degree 3 --max-splats 380000 --total-steps 11000 --growth-stop-iter 7500 --refine-every 90 --growth-grad-threshold 0.0000065 --growth-select-fraction 0.28 --lr-mean-end 6e-7 --lr-scale-end 3e-3 --match-alpha-weight 0.25` (VRAM đỉnh chỉ `2.62 / 6.0 GB`).
-     - Khi chạy `brush_app.exe --with-viewer` xem live trên laptop GPU kép (AMD 760M + RTX 3050), **luôn đặt `WGPU_BACKEND=vulkan`** (backend mặc định `dx12` gây crash `0xC0000005` sau ~14s).
-     - Trong `COLMAP mapper` tăng tốc (`opt20`), không cắt `ba_global_max_num_iterations` quá thấp (`15` gây trôi tiêu cự `5.7%`); luôn đặt `ba_local_max_num_iterations=12, ba_global_max_num_iterations=35, ba_global_frames_ratio=1.35` để tiêu cự `fx` hội tụ `< 1.1%` chỉ trong `~6.3s` trước khi đưa sang `stochastic_dca_ryzen5.exe --full-reuse --no-warmup`.
-     - **Mở khóa tốc độ Giai đoạn 1a (`COLMAP 4.2.1`):** Luôn đặt `--Mapper.ba_min_num_residuals_for_cpu_multi_threading 2000` (mặc định `50000` ép Ceres BA chạy **1 luồng** trên cảnh 36 ảnh!); dùng ROI-Crop xám 1 kênh **`.pgm`** (`-37.48%` pixel nền, giảm `3×` dung lượng đĩa) + cộng bù `(+x0, +y0)` trực tiếp trong SQLite `database.db` (`~13–54 ms`) + đọc thẳng `.bin` (`~15–23 ms` thay cho TXT converter). Trên cảnh đa cự ly, **giữ `guided_matching=1`, `num_octaves=4`, `max_num_orientations=2`** (tắt sẽ giảm đôi inlier `~160 -> ~77/cặp` gây rớt góc incremental). Lưu ý `global_mapper` trong bản COLMAP cài trên máy dùng Ceres CPU không có CUDA/cuDSS (`~7.0–7.5s` vs incremental 12 luồng `~2.49s`).
-     - Khi trích xuất `.glb` trên RTX 3050 6GB VRAM, dùng `cuBLAS torch.bmm` với `tile=24, chunk=512` (tránh `einsum` với `tile=48, chunk=1024` làm tràn VRAM sang RAM PCIe), rút thời gian xuất `.glb` từ `67.3s` xuống `28.8s` (`2.34×`).
-  4. **Chụp tự động mô hình 3D từ Sketchfab (`sketchfab_capture\capture_sketchfab.py`):**
-     - Luôn dùng `--auto-fullbody --alpha-matte --headless` để tự động hạ tâm `target_z` & lùi `radius` lấy trọn 100% toàn thân (không bị cụt chân/đế bàn) và tách kênh trong suốt `RGBA` sạch tuyệt đối qua cặp nền Đen/Trắng tắt bóng sàn & tắt vignette.
+## 1. Phần Cứng, Công Cụ & Quy Tắc Kỹ Thuật Cốt Lõi
+- **Phần cứng:** Ryzen 5 7640HS (Zen 4, 6c/12t, AVX-512), 16 GB RAM (~3.5 GB trống $\implies$ **luôn chạy tuần tự từng tiến trình nặng**), RTX 3050 6GB (`sm_86`, CUDA Driver 13.3).
+- **Công cụ chuẩn:**
+  - Python (CUDA): `C:\Users\viet cong\AppData\Local\Programs\Python\Python311\python.exe` (`torch 2.5.1+cu121`, `trimesh 5.2.2`, `cv2`, `scipy`, `skimage`).
+  - C++ Compiler: `D:\w64devkit\bin\g++.exe` (GCC 16.2.0, import 6 hàm toán học sang `api-ms-win-crt-math-l1-1-0.dll`).
+  - C++ Stage 1b DCA-BA Solver: `c:\doan\colmap_sift\stage1_ryzen5_output\stochastic_dca_ryzen5.exe` (`--full-reuse --no-warmup`).
+  - COLMAP 4.2.1 (CUDA): `C:\doan\tools\colmap\bin\colmap.exe` | Brush 3DGS CLI: `C:\doan\tools\brush\brush_app.exe`.
+- **Quy tắc bắt buộc đã kiểm chứng:**
+  1. **COLMAP CUDA & Mapper:** Luôn bật `--FeatureExtraction.use_gpu 1 --FeatureMatching.use_gpu 1 --TwoViewGeometry.max_num_trials 1000`; đặt `ba_local_max_num_iterations=12, ba_global_max_num_iterations=35, ba_global_frames_ratio=1.35`, và **`--Mapper.ba_min_num_residuals_for_cpu_multi_threading 2000`** (mở khóa 12 luồng). Dùng ROI-Crop `.pgm` + dịch bù trong `database.db` + đọc `.bin` trực tiếp. Cảnh đa cự ly giữ `guided_matching=1, num_octaves=4, max_num_orientations=2`.
+  2. **Brush 3DGS:** Luôn trỏ vào `clean_colmap_scene\` chỉ gồm `images\` + `sparse\0\` (không đặt `transforms*.json` ở gốc). Xem live `--with-viewer` trên laptop GPU kép phải đặt `WGPU_BACKEND=vulkan`.
+     - *Nhanh (~6p):* `1536×1536`, `--sh-degree 1 --max-splats 190000 --total-steps 3600 --match-alpha-weight 0.25`.
+     - *Trần nét (`Zoom-Max 2.0×`):* `1920×1920`, `SIFT first_octave=0 --max_num_features 12288 --peak_threshold 0.0035`, `--sh-degree 3 --max-splats 380000 --total-steps 11000 --growth-stop-iter 7500 --refine-every 90 --growth-grad-threshold 0.0000065 --growth-select-fraction 0.28 --lr-mean-end 6e-7 --lr-scale-end 3e-3 --match-alpha-weight 0.25`.
+  3. **WebGL 2.0 (`#version 300 es`, Edge D3D11):** Khai báo cả `precision highp float;` và `precision highp int;` ở cả VS & FS; **không dùng `bitfieldExtract`**; đóng gói hiệp phương sai `FP16` dùng `cov_scale = min(1048576.0, 32000.0 / max_abs_cov)`; HUD gọn (`width <= 300px`, `flex-wrap: nowrap`).
+  4. **GPU 6GB VRAM (.GLB & Sketchfab):** Xuất `.glb` dùng `cuBLAS torch.bmm` (`tile=24, chunk=512`, tránh `einsum tile=48`). Chụp Sketchfab dùng `sketchfab_capture\capture_sketchfab.py --auto-fullbody --alpha-matte --headless`.
 
 ---
 
-## 2. Tổng Hợp Tiến Độ Các Hạng Mục Đã Hoàn Thành (100% ✅)
+## 2. Tóm Tắt Các Hạng Mục Đã Hoàn Thành (`stage1_ryzen5_output\`)
 
-### Hạng mục 1 — Hoàn thành Giai đoạn 1 (Bài báo 1: SfM + C++ DCA-inspired BA trên CPU) ✅
-- Biên dịch `stochastic_dca_ryzen5.exe`, vượt qua `8/8` bài `--self-test` (`grad=2.62e-16`, `Schur=6.73e-16`), khớp `20/20` lượt chạy 5-seed với dữ liệu lưu trữ Ryzen 9 của thầy (`R <= 3.33e-16`, `anchor drift = 0.0`).
-- Tốc độ đơn luồng trên `DamagedHelmet` (36 cam, 3.827 điểm): `cpp_full` đạt **`0.381s`** (0 neo) / **`0.377s`** (8 neo) — nhanh gấp **`11.1×`** SciPy DCA và **`~10.4×`** Ceres Cauchy ước lượng trên cùng máy; giảm sai số tâm camera **`-47.3%`** (`0.878 → 0.462 mm`).
-- Chạy trọn vẹn đầu-cuối GĐ1a + 1b trên **47 ảnh chụp thật `Middlebury templeRing`**: ghép đủ `47/47` ảnh, `7.658` điểm 3D, giảm sai số tâm camera **`-34.3%`** (`1.474 → 0.968 mm`) chỉ trong `1.05s`.
-- Đã xuất đủ chuẩn `sparse\0\` + `.ply` + `.csv` + biểu đồ 300 DPI + `visuals\viewer_3d.html`.
-
-### Hạng mục 2 — Phân tích liên kết Lý thuyết & Cả 3 Bài báo của Thầy ✅
-- Đã đọc và tổng hợp mạch nối khép kín giữa:
-  1. `dinh_ly_tinh_xac_dinh.pdf` (vai trò mốc tham chiếu hình học / ArUco khóa tỷ lệ mét thật & khử suy biến),
-  2. `DCA-Inspired_Bundle_Adjustment...pdf` (Giai đoạn 1b: tối ưu khung camera & điểm 3D thưa trên CPU),
-  3. `DCA_Inspired_Block_Quadratic_Optimization_for_Gaussian_Splatting...pdf` (Giai đoạn 2: tối ưu khối bậc hai `GPU-QP2` các đốm 3DGS trên GPU).
-
-### Hạng mục 3 — Thực nghiệm Pipeline Đầu-Cuối Mù Góc Chụp & Hiển thị 3DGS Trực tiếp (`LEGO Bulldozer`) ✅
-- Thư mục: `stage1_ryzen5_output\lego_360_demo\` & `stage1_ryzen5_output\lego_3dgs_direct\`
-- **Đầu vào mù:** 60 ảnh `800×800` góc cầu ngẫu nhiên (`Δθ = 12.8°..123.1°`), không nạp góc máy hay tiêu cự.
-- **Giai đoạn 1 (`COLMAP` + `stochastic_dca_ryzen5.exe`):** Ghép `60/60` ảnh, sai số tiêu cự `0.87%`; C++ DCA-BA giải trong **`0.844s`**, giảm sai số góc xoay về **`0.1086°`** (Max giảm **`-37.8%`**), sai số tâm camera giảm **`-21.5%`**.
-- **Giai đoạn 2 (`brush_app.exe` 15.000 bước — Hiển thị đốm 3DGS trực tiếp không ép `.glb`):**
-  - Sinh **`72.828` đốm Gaussian hoạt động** (`SH bậc 3`), chấm trên **6 góc kiểm thử độc lập chưa từng học**:
-  - Đạt **`33.49 dB PSNR`** trung bình (đỉnh **`35.99 dB`**), **`0.9690 SSIM`**, sai số màu trung bình chỉ **`1.70 / 255`** mức màu, chạy thực tế **`79 – 141 FPS`** trên trình duyệt Edge!
-- **Các trình xem HTML đã hoàn thiện:**
-  - Xem đốm 3DGS trực tiếp: `stage1_ryzen5_output\lego_3dgs_direct\lego_3dgs_splat_viewer.html`
-  - Xem tiến hóa 3 chặng (`COLMAP+SIFT` ➔ `Bài báo 1` ➔ `Bài báo 2` + `Split-Screen 3D`): `stage1_ryzen5_output\lego_3dgs_direct\lego_3stage_pipeline_viewer.html`
-  - Xem 60 ảnh 2D đầu vào gốc + kéo rèm 50/50: `stage1_ryzen5_output\lego_3dgs_direct\lego_original_input_samples.html`
+| Hạng mục | Nội dung chính | Thư mục kết quả | Mốc định lượng nổi bật |
+|---|---|---|---|
+| **1–2** | Lý thuyết 3 bài báo + C++ DCA-BA (`DamagedHelmet`, `templeRing`) | `templeRing_stage1\`, `damaged_helmet_stage1\`, `visuals\` | `8/8` self-test PASS (`grad=2.62e-16`); `0.377s` (`11.1×` SciPy), `templeRing` `47/47` (`-34.3%` cam err trong `1.05s`) |
+| **3** | End-to-End 60 ảnh mù `LEGO` + Brush 3DGS | `lego_360_demo\`, `lego_3dgs_direct\` | `60/60` cam (`fx 0.87%`), `0.844s` DCA-BA (`0.1086°`); `72.8k` splats, `33.49 dB`, `79–141 FPS` |
+| **4** | Chứng minh Zoom mở rộng lưới `LEGO` (`800→1600px`) | `lego_zoom_algo_test\` | `258.2k` splats (`×3.54`), **PSNR `33.49→34.91 dB` (`+1.42 dB`)**, Tenengrad `+48.3%` |
+| **5** | Sketchfab `Eastern Female Swordsman` (144v, 36v fast, Zoom `1536²`, Zoom-Max `1920²`) | `eastern_swordsman_demo\`, `_fullbody_fast\`, `_zoom_opt\`, `_zoom_max\` | Fast: `36.92 dB`; Zoom-Opt: `39.81 dB` (`359.5s`); **Zoom-Max `2.0×`: `45.88 dB` (`+4.77 dB`, `SSIM 0.9977`)**, `352.4k` splats |
+| **6** | Bộ giải CUDA NVRTC `GPU-QP2` tự cài (Bài 2, `LEGO 1600px`) | `lego_gpu_qp2_paper2\` | KKT `1.10e-12`, CPU-GPU diff `0.0`; `110.5k` splats trong `497.2s` (`3.0×` nhanh hơn Brush 15k), `29.71 dB` |
+| **7** | Stage 3 DCA làm trơn bề mặt giữ cạnh sắc (Bài 3) | `stage3_dca_surface_refiner\` | DC err `5.68e-14`; `435.9k` tris trong `11.47s`, giữ `82.1%` cạnh sắc, `-19.24%` gồ ghề, `119–144 FPS` |
+| **8** | Full-GPU Turbo Sloyd `1280px` (NVRTC Depth + DCA + TSDF + 4K UV) | `eastern_swordsman_turbo_sloyd_1280\` | Toàn trình `241.20s` (`4m 01s`), `Stage 3 = 33.69s`, `validate_glb_for_sloyd = PASSED` (`137–144 FPS`) |
+| **9** | 36 ảnh đa cự ly `1536²` + Pipeline 3 bài báo (`Stage 3A Surfels` + `Stage 3B GLB`) | `eastern_swordsman_multiscale36_dca\` | `36/36`, `0.1597s` DCA-BA (`0.0683°`); 3DGS `35.72 dB`; Surfels: `-95.9%` nhiễu pháp tuyến (`35.36 dB`); GLB `PASSED` (`50.39 MB`) |
+| **10** | Stage 2 chỉ **4 ảnh vuông góc `90°`** (0% AI, Superellipse + 5-layer Reg) | `eastern_swordsman_4view_ortho\` | `51.9k` splats (`LCC 99.994%`), train `33.61 dB` (`+15.76 dB`), novel `18.51 dB` (`+5.17 dB`, `IoU 0.7323`) |
+| **11–12** | Tối ưu Stage 1a COLMAP v1 (`opt` + `.bmp`) & v2 (`.pgm` + cặp tuần tự) | `stage1_colmap_speedup_bench\`, `stage1a_v2_ordered_opt\` | S3: `7.694s` COLMAP (`3.39×`) + `0.255s` DCA-BA (`0.090°`) + Stage 2 `35.556 dB`; **v2 V1 `.pgm`: `7.392s` COLMAP (`3.53×`) / `8.656s` E2E** |
+| **13** | Quỹ đạo camera 4 tầng đối xứng `+38°/+10°/-16°/-38°` (36 ảnh, 0% hardcode) | `eastern_swordsman_uniform36_4tier\` | `36/36` (`12.07s` COLMAP, `0.105s` DCA-BA); Brush live SH3 (`1006s`, `280k` splats): **`38.404 dB`**, `144 FPS` |
+| **14** | Thử nghiệm A/B `GPU-QP2` vs `GPU-QP2 + V5 Hybrid` v1 (cổng KKT) | `eastern_swordsman_gpu_qp2_v5_hybrid\` | V5 giảm rollback `-71%` (`2.36%→0.68%`), `~13k` splats, `31.55–31.80 dB` trong `~576–580s` |
+| **16** | Stage 2 v2 (`GPU-QP2 + V5 Secant Hybrid`, `327k` đốm `SH2` `1536²`) | `eastern_swordsman_gpu_qp2_v5_hybrid_v2\` | Tự dừng `epsilon_converged` `24/60` bước (`0%` rollback): **`452.15s`**, **`37.560 dB`** (`+2.004 dB` & nhanh hơn Old 36) |
+| **17** | **Stage 2 v3** (`GPU-QP2 + V5 + ABPG-g + Bregman KL`, dùng lại Stage 1 36v) | `stage2_v3_bregman_abpg_v5\` | `256.7k` đốm `SH2`: **`318.25s`** (`210.18s` 2a + `108.07s` 2b), **`36.880 dB`** (`+1.324 dB` & `1.583×` nhanh hơn Old 36), `143.75 FPS` |
+| **18** | **Modular 0% Hardcode `Lowpoly City` (Stage 3 Mesh Mốc 1: `v3.4` `17/24` → `R1` `21/24` / `R2.5` `744.02s` `-35.4%`, `22/22` QA)** | `lowpoly_city_modular_pipeline\` | Stage 1 v2 FastSAM (`27.6k` inst); Stage 2 (`50/56`, `fx 0.194%`); Stage 3 `V5+DCA` (`242k` splats, `756.9s`, `IoU 0.9975`); Stage 4 (`205` objs, `100%` conservation); **Mốc 1 hoàn tất 2 snapshot bảo toàn**: (a) `v3_5_moc1_r1\` (`993.05s`, **`21/24` PASS**, `SSIM 0.9413`, `1536 1× 27.32 dB`, `Zoom 25.08 dB`, `Flat Q50 0.01378`, `FG Speckle 0.0484%`, `Overall 29.61`, `CU 28.32`, `Min 25.77`); (b) `v3_5_moc1_r2_5\` (**`744.02s` E2E, nhanh hơn `-35.4%` / `-407.95s` vs `v3.4` `1,151.97s`**; `step1=113.30s`, **`step2=71.23s` nhanh `5.23×`**, `step3=383.79s`, `step4=106.35s`, `step5=69.35s`; `19/24` PASS + **WebGL QA `22/22` PASS `147.4 FPS`**, `GLB 58.75 MB`, `HTML 63.90 MB`, `205/205` nodes, `0/0` topology, `177/177` WT-Cap `100%`, Top-5 H/V `57.06%`, mái phẳng `0.000°`, `uv_charts=13,550` `0.0%` diff, `Splat→Mesh 0.5766%`, **`FG Speckle 0.0211%`** thấp nhất lịch sử, `Tex Flat Q50 0.0139` PASS, **`Zoom 25.08 dB`** cao nhất lịch sử, **`Min-View 25.995 dB`** chỉ thiếu `0.005 dB`; biên `Overall 29.51` / `SSIM 0.9398` / `1536 27.15` do `is_cl_views` nặng `4.42×` làm tụt Overview `-0.39 dB` và gốc hình học vẫn từ Stage 2 cũ `op_med=0.096`) |
+| **19** | **YOLO-Guided 3D-First + Pure-DCA 3DGS (`0% Brush`, 5 giai đoạn)** | `eastern_swordsman_yolo_dca_3dgs\` | `yolo11n-seg` (`0 MB CLIP`, `2` khối `99.97%`); Pha 1 `70.9s` (`30.339 dB`); **Pha 2 Pure-DCA `445.8s` (`185k` SH2): `38.283 dB`**, `cross_part=0`, E2E `606.5s`, Viewer `110–144 FPS` |
+| **20** | **Phương án B (`Hybrid 1536²` + `Fast Brush 2900` + `V5/QP2/ABPG/Bregman` + 3D Parts)** | `eastern_swordsman_planB_v5_1536_parts\` | Core `357.4s` (+Parts `375.3s`, E2E `436.0s`), `256.5k` splats, **`36.569 dB`**, `4` YOLO / `7` FastSAM parts, `91.3 FPS` |
+| **21** | **Stage 5 Phương án B: Mesh + `.GLB` 4K Chuẩn Sloyd Bằng Bài Báo 3 DCA** | `eastern_swordsman_planB_v5_1536_parts\stage5_paper3_mesh_glb\` | `159.26s` (`M1..M5`), `199.2k` tris, `55.3k` crease edges (`-21.24%` smooth noise), **3 `.glb` `validate_glb_for_sloyd=True` (`unified`, `yolo4`, `fastsam7`)**, `131.03 FPS` |
 
 ---
 
-## 3. Điểm Đang Chờ Triển Khai Tiếp Ngay Sau Khi `/compact` (Giai Đoạn Thử Nghiệm Dữ Liệu Mới 2K)
-
-- **Thư mục chuẩn bị sẵn (CHƯA chạy pipeline):** `c:\doan\colmap_sift\stage1_ryzen5_output\input_glb_candidates\`
-- **2 file vật mẫu `.glb` gốc chuẩn `2048 × 2048` PBR đã tải & vượt qua kiểm định 5/5 tiêu chuẩn SIFT:**
-  1. **`MaterialsVariantsShoe.glb` (`7.83 MB`):** Giày thể thao vải dệt & đế cao su nhám (`Roughness = 0.78`), `22.700` mặt, `1.199–3.541` điểm SIFT/góc ở 2K; khi đưa camera tiến sát `6×`, số chi tiết SIFT vùng dây giày tăng **`16.5×`** (`58 → 958`).
-  2. **`DamagedHelmet.glb` (`3.77 MB`):** Chiếc mũ bảo hiểm gốc trong 2 bài báo của thầy, `15.452` mặt, `3.001–6.450` điểm SIFT/góc ở 2K; khi tiến sát `6×`, chi tiết SIFT tăng **`8.8×`** (`131 → 1.148`).
-- **Trình xem duyệt mẫu `.glb` gốc:** `c:\doan\colmap_sift\stage1_ryzen5_output\input_glb_candidates\inspect_original_glb_input.html`
-- **Công cụ render ảnh chụp ảo PyTorch GPU đã viết sẵn:** `input_glb_candidates\_test_render.py` & `run_audit.py` — sẵn sàng dùng ngay để chụp bộ ảnh mới (ví dụ: **so sánh chụp ít ảnh `12–15` tấm / hoặc chụp toàn cảnh kết hợp chụp dí sát Zoom cận cảnh 2K** rồi đưa qua `COLMAP` $\rightarrow$ `stochastic_dca_ryzen5.exe` $\rightarrow$ `3DGS`!).
-
-
----
-
-## 4. Hạng Mục 4 — Chứng Minh Thực Nghiệm Giả Thuyết Của Thầy: Zoom Mở Rộng Lưới Thuật Toán (`800×800` → `1600×1600`) Trên Cùng 60 Ảnh `LEGO` ✅
-- Thư mục: `c:\doan\colmap_sift\stage1_ryzen5_output\lego_zoom_algo_test\` *(lưu ý kỹ thuật quan trọng: khi chạy `brush_app.exe`, luôn trỏ vào thư mục con `clean_colmap_scene\` chỉ chứa `images\` + `sparse\0\` để tránh `brush_app` quét nhầm `stage1a_sparse\`)*.
-- **Kết quả đột phá (cùng 60 ảnh gốc `800×800`):**
-  - Giai đoạn 1 (`COLMAP` + `stochastic_dca_ryzen5.exe`): điểm 3D sạch tăng **`+18.1%`** (`9.564 → 11.299`), hội tụ trong `1.76s`.
-  - Giai đoạn 2 (`brush_app.exe` ở `--max-resolution 1600`, `--growth-grad-threshold 0.000014`): số đốm hoạt động bung từ `72.828` lên **`258.157` đốm (`×3.54`)**, riêng lòng gầu xúc từ `11.404 → 40.102` đốm, bán kính đốm giảm **`-27.4%`**.
-  - Chấm công bằng ngược về 6 ảnh gốc `800×800` độc lập: **PSNR vọt từ `33.49 dB → 34.91 dB (+1.42 dB)`** (góc nhìn thẳng lòng gầu `r_020` tăng **`+2.85 dB`** lên `36.19 dB`; đỉnh `r_040` đạt **`37.74 dB`**), độ nét biên cao tần Tenengrad tăng **`+48.3%`**!
-  - Trình xem Split-Screen 50/50 trực tiếp: `stage1_ryzen5_output\lego_zoom_algo_test\lego_zoom_vs_baseline_viewer.html` & Poster: `lego_zoom_vs_baseline_poster.png`.
-
+## 3. Đầu Vào Sẵn Có, Vấn Đề Mở & Trạng Thái Dọn Dẹp
+- **Vật mẫu 2K PBR sẵn sàng chưa chạy pipeline:** `stage1_ryzen5_output\input_glb_candidates\` (`MaterialsVariantsShoe.glb` `7.47 MB`, `DamagedHelmet.glb` `3.60 MB`, kèm `_test_render.py` & `run_audit.py`).
+- **Điểm mở đã ghi nhận (chi tiết tại `REPORT_RESULTS_ARCHIVE.md` mục 15):**
+  - *4 ảnh vuông góc 0% AI:* giao cắt ảo ở góc chéo `45°` (cần Space Carving RGB), vùng đỉnh `+88°` thiếu quan sát, ước lượng pose 4 góc `90°` thực tế chưa có solver ArUco/silhouette.
+  - *Stage 3 bề mặt:* với cảnh nhiều lớp sương bán trong suốt, nên ràng buộc Depth-Distortion / Screened Poisson từ pháp tuyến `N*` khóa theo cạnh sắc `z_e`.
+  - *Stage 5 `Lowpoly City` v3.4 (`CHƯA ĐẠT THỊ GIÁC` — ảnh thực tế WebGL & `09_street_closeup.png`):*
+    - **Lỗi thị giác còn tồn đọng:** (1) vết rách xám-đen trên các đám mây; (2) viền gờ tường, gờ mái và mái hiên sọc còn rỗ răng cưa bẩn (vài mép xấu hơn v3.3); (3) mảnh vụn/gai hình học xám-đen dựng đứng tại ngã tư & bãi đậu xe do TSDF `512³` cắt vụn cột đèn/cây mảnh; (4) tán cây công viên & thân ô tô nhỏ loang màu.
+    - **Nguyên nhân gốc đã khóa:** `fg_speckle=0.0513%` & ROF-TV chỉ đo/lọc vùng sâu `int4` của chart, hoàn toàn mù với `17,565` UV chart vụn (`~65%` có `1–4` tam giác, không có `int4`!) tập trung tại mây/gờ tường/xe; cộng với `>145°` cạnh gập tự che từ Step 1/2 hút nền đen ở `C1_INIT`, và `diff_opt 1536` vẽ viền giả trên sai số hình học `~3–6 px` (`0.597% D_xz`).
+    - **Baseline & công cụ bảo toàn:** `intermediate\v1_baseline\`, `v2_4_baseline\`, `v3_2_2_baseline\`, `v3_3_baseline\`, `v3_4_final\`, `v3_5_moc1_r1\`, `v3_5_moc1_r2_5\`, cùng `intermediate\v3_4_ab\measure_atlas.py`.
+    - **Điểm khởi đầu phiên sau:** Mốc 1 (tối ưu Stage 3 Mesh) đã hoàn tất (giảm tổng thời gian `1,151.97s → 744.02s` `-35.4%`, Step 2 nhanh `5.23×`, `FG Speckle 0.0211%`, `Tex Flat Q50 0.0139`, `Top-5 H/V 57.1%`, `UV 13,550`, `22/22` WebGL QA `147.4 FPS`; `R1` đạt `21/24` cổng). Ảnh Clay `03_iso_matcap_clay.png` và cận cảnh `09_street_closeup.png` xác nhận vết nứt tường & gờ gầm mây `obj_003` bắt nguồn từ Stage 2 cũ (`op_med = 0.096`) → **chuyển sang Mốc 2 (CoMe Stage 2)** là đòn bẩy chất lượng lớn nhất (hoặc tùy chọn 1 chỉnh nhỏ `is_cl_views` từ `3.4×1.3` về `2.8` ở Step 3 nếu muốn gom `744s` + `22–24/24` ngay trên Stage 2 cũ).
 
 ---
 
-## 5. Hạng Mục 5 — Tự Động Chụp Đa Góc / Đa Phân Giải Từ Link Sketchfab & Tái Tạo Toàn Thân (`Eastern Female Swordsman`) ✅
-- **Công cụ chụp tự động (`Playwright` + `Sketchfab Viewer API`):** `c:\doan\colmap_sift\sketchfab_capture\capture_sketchfab.py` & `export_colmap_priors.py`
-  - Hỗ trợ mở bất kỳ link Sketchfab nào, ẩn sạch 100% giao diện & nhãn chú thích (`1, 2, 3, 4`), xoay quỹ đạo cầu `orbit` hoặc kéo chuột `drag`, xuất đa độ phân giải kèm `--auto-fullbody` (tự động căn trọn 100% từ gấu váy/hài nhân vật & 4 chân bàn lên tới ngọn hoa mai) và `--alpha-matte` (chụp cặp nền Đen/Trắng tách kênh trong suốt `RGBA` sạch tuyệt đối).
-- **Bản 1 (144 ảnh `1280×720` RGB cận thân trên):** `stage1_ryzen5_output\eastern_swordsman_demo\`
-  - Ghép mù `144/144` ảnh (sai số tiêu cự `0.286%`), C++ DCA-BA giải trong `9.05s` (`0.0436°`), `46.660` đốm tiền cảnh chạy `144 FPS`.
-- **Bản 2 Toàn Thân Siêu Tốc (36 ảnh `960×960` RGBA toàn thân):** `stage1_ryzen5_output\eastern_swordsman_fullbody_fast\`
-  - **Giai đoạn 1 (`COLMAP 4.2.1` CUDA + `stochastic_dca_ryzen5.exe`):** Ghép mù `36/36` ảnh trong `21.3s` (sai số tiêu cự `0.60%`); C++ DCA-BA giải trong **`0.279s`** (`-7.29%` hàm chi phí Cauchy, sai số góc quay **`0.1083°`**).
-  - **Giai đoạn 2 (`brush_app.exe` có `--match-alpha-weight 0.25`):** Sinh **`184.099` đốm Gaussian toàn thân hoạt động**, đạt **`36.92 dB PSNR`** (vượt mốc `33.49 dB` của Lego), chạy **`144 FPS`** trên trình duyệt!
-  - **Các trình xem & mô hình đã đóng gói 100% Offline:**
-    - Xem đốm 3DGS toàn thân trực tiếp: `stage1_ryzen5_output\eastern_swordsman_fullbody_fast\eastern_swordsman_fullbody_3dgs_viewer.html`
-    - Xem lưới `.glb` toàn thân (`386.406` mặt): `stage1_ryzen5_output\eastern_swordsman_fullbody_fast\eastern_swordsman_fullbody_glb_viewer.html` (`eastern_swordsman_fullbody.glb`)
-- **Bản 3 Nâng Cấp Toàn Diện (`Zoom 1536×1536` + `COLMAP opt20` + `DCA-BA --full-reuse` + `Brush SH1` + `cuBLAS .glb` + Thanh Kéo So Sánh Trước/Sau):** `stage1_ryzen5_output\eastern_swordsman_fullbody_zoom_opt\`
-  - Chạy trên cùng 36 ảnh đầu vào `960×960` RGBA mở rộng lên `1536×1536` (`+156%` mật độ pixel): SIFT 3D sạch tăng **`+70.42%`** (`2.552 → 4.349` điểm) trong `17.65s`; `stochastic_dca_ryzen5.exe --full-reuse` giải trong **`0.367s`** (`79/106` bước tái sử dụng Cholesky, sai số xoay `0.115°`); `Brush SH1` giảm dung lượng `.ply` **`-63%`** (`47.2 → 17.5 MB`), thu nhỏ bán kính đốm **`-8.83%`** (`6.90 → 6.29 mm`), tăng độ nét biên Tenengrad **`+3.27%`** so với Lanczos, đạt **`39.81 dB` PSNR (`0.9913 SSIM`)**; xuất `.glb` qua `cuBLAS torch.bmm` chỉ mất **`28.83s`** (nhanh gấp **`2.34×`**), tổng thời gian tái tạo **`359.5s`** (nhanh hơn cả bản `960×960` `377.0s` dù chạy trên lưới Zoom gấp `2.56×` điểm ảnh!).
-  - Trình xem 3DGS có **Thanh Kéo Rèm 50/50 Trước/Sau Nâng Cấp** (`104 FPS`): `stage1_ryzen5_output\eastern_swordsman_fullbody_zoom_opt\eastern_swordsman_before_vs_after_viewer.html` + `.splat` đơn: `eastern_swordsman_zoom_opt_3dgs_viewer.html` + `.glb` viewer: `eastern_swordsman_zoom_opt_glb_viewer.html`.
-- **Bản 4 Đạt Trần Độ Nét Chuẩn Xe Ủi (`Zoom-Max 2.0×: 960×960 → 1920×1920` + `SIFT first_octave=0` + `DCA-BA` + `Brush 11.000 bước SH3 380k đốm`):** `stage1_ryzen5_output\eastern_swordsman_fullbody_zoom_max\`
-  - Trên đúng 36 ảnh `960×960` RGBA gốc: Stage 0 Upscale `2.0×` (`10.46s`, `53.19 dB` roundtrip) + Stage 1a COLMAP CUDA `first_octave=0` (`39.31s`, `36/36` góc, `3.902` điểm 3D sạch `+52.9%`) + Stage 1b `stochastic_dca_ryzen5.exe --full-reuse` (**`0.290s`**, sai số xoay **`0.089°`**, sai số chiếu lại tương đương `960px` giảm xuống **`0.796 px` = `-38.3%`**).
-  - Stage 2 `Brush 3DGS` (`1.486,45s` = `24,77 phút`, VRAM đỉnh chỉ `2,62 GB`): nhân đôi số đốm hoạt động (**`+104,1%`**: `172.695 → 352.419`), thu nhỏ bán kính đốm trung vị **`-29,54%`** (`6,90 → 4,86 mm`, `P90` giảm **`-37,83%`**), đẩy **PSNR trên ảnh gốc `960×960` tăng vọt `+4,77 dB` (`41,11 → 45,88 dB`, BBox `37,30 → 42,07 dB`, `SSIM 0,9977`)**, độ nét `Tenengrad` vượt `Linear 2×` **`+39,37%`** / vượt `Lanczos4 2×` **`+11,72%`**, `Laplacian` vượt `Lanczos4` **`+34,01%`**. Xuất `.glb` (`435.856` mặt) trong **`38,71s`**.
-  - Trình xem Split-Screen 50/50 độ chính xác cao (`365.963` đốm, `SH2`, `FP16 covScale=1.048.576`): `stage1_ryzen5_output\eastern_swordsman_fullbody_zoom_max\eastern_swordsman_zoom_max_before_vs_after_viewer.html` + đơn: `eastern_swordsman_zoom_max_3dgs_viewer.html` + `.glb` viewer: `eastern_swordsman_zoom_max_glb_viewer.html`.
+## 4. Quy Ước 3 Stage Chuẩn & Kế Hoạch Tiếp Theo (Mốc 1 DONE → Mốc 2 → Mốc 3)
+- **Quy ước 3 Stage thống nhất:**
+  - **Stage 1 — Tạo 3D thô:** COLMAP CUDA SfM + C++ Stochastic DCA-BA + MVS/Visual Hull (`stage2_sfm\`, `stage3a_init_pc\`, `clean_colmap_scene\`).
+  - **Stage 2 — Tạo đốm & Tinh chỉnh đốm (3DGS):** Brush init + CUDA NVRTC `GPU-QP2 + V5 + ABPG-g + Bregman KL` (`stage3_v5_dca_a1\`, `stage2_v3_bregman_abpg_v5\`, `stage2b_v5_1536\`).
+  - **Stage 3 — Tạo Mesh & Xuất Asset:** Trích xuất bề mặt TSDF + Paper 3 DCA + Modular QEM/Quad/Cap + 4K UV/DiffOpt + GLB/WebGL (`stage5_mesh_export\`, `stage5_paper3_mesh_glb\`).
+- **Mốc 1 (DONE — 2026-12-03):** Đã tăng tốc Stage 3 Mesh `-35.4%` (`1,151.97s → 744.02s`, Step 2 `5.23×` `71.23s`), diệt hạt texture xuống `0.0211%` (`Flat Q50 0.0139`), kiến trúc sắc `57.1%`, `0/0` topology, `22/22` WebGL QA (`147.4 FPS`), lưu đủ 2 snapshot `v3_5_moc1_r1` (`21/24` cổng) và `v3_5_moc1_r2_5` (`744.02s`, sạch hạt nhất).
+- **Mốc 2 (DONE — 2026-12-03, Stage 2 3DGS CoMe + `4.04×` Speedup, `stage3_v5_dca_a1\out_come_m2\`):**
+  - Đã tạo 4 file mới (không sửa bản cũ): `engine\gpu_qp2_v4_come_kernels.cu` (`12/12` NVRTC `compute_86` kernels, `PTX 934.6 KB`), `engine\mod_02_nvrtc_come_engine.py`, `test_come_grad_check.py` (**`7/7` PASS**, `cos_sim >= 0.99996`, `max_rel_err 9.98e-3`), và `mod_a1_06_come_solver_and_ab.py` (`Coarse-to-Fine 512→768→1024px`, phân tầng `18→25→50`, `lam_init=3.0`, `L_asym` phân cực bất đối xứng + tỉa đốm sương).
+  - **Kết quả đo chuẩn 50 góc `@1024px` (`come_m2_audit_compare.json`):** Thời gian Stage 2b giảm **`598.44s → 148.34s`** (**nhanh hơn `4.04×`**, `PhaseA 39.58s` + `PhaseB 46.05s` + `PhaseC 57.56s`, **`0/12` rollback**); **`op_med 0.0962 → 0.9954`** (`242,015 → 126,202` đốm `-47.9%`); **`L_normal-var -51.06%`**, **`L_color-var -35.67%`**, **`L_dist -45.28%`**, `L_dn -17.88%`; quang trắc `PSNR 35.671 dB` (`-0.80 dB` đánh đổi từ `36.473 dB`), `SSIM 0.98035`, `Alpha-IoU 0.9974`, `max_kkt 9.99995e-9`, `peak_vram 4,949 MB`. Lưu ý mở: `gamma_med=0.0029` (`C_hat ~1.006`) do `lr_gamma=2.5e-4` trên 36 bước còn quá nhỏ nên `L_conf` chưa phân hóa sâu vùng khó.
+- **Mốc 3 Fast Clay Mesh Test (`DONE — 2026-12-03`, `stage4_object_sep_come_m3\` & `stage5_mesh_export_come_m3\`):**
+  - Đã chạy kiểm chứng Stage 4 (`135.28s` + `26.33s`) + Stage 3 Step 1 (`127.14s`) + Step 2 (`73.56s`, tổng `362.31s`) + Render Clay A/B & WebGL QA (`14.01s`) trên bộ đốm Mốc 2 `out_come_m2\city_come_m2_refined.npz`: `Top-5 H/V ≤ 10°` tăng **`57.06% → 65.44% (+8.38%)`**, `Quad %` tăng **`59.24% → 60.95%`** (`74,674` quads / `245,048` tris), `Open/NM = 0/0`, `Caps = 121/121 (100% WT)`, `Depth DCA drop +2.26%`, `Mesh 3D DCA drop +0.95%`, `objects 205 → 146`. Đã xuất poster [come_m3_clay_compare.png](file:///c:/doan/colmap_sift/stage1_ryzen5_output/lowpoly_city_modular_pipeline/stage5_mesh_export_come_m3/come_m3_clay_compare.png), trình xem 3D offline [come_m3_clay_ab_viewer.html](file:///c:/doan/colmap_sift/stage1_ryzen5_output/lowpoly_city_modular_pipeline/stage5_mesh_export_come_m3/come_m3_clay_ab_viewer.html) (`6.93 MB`, `143.7 FPS`, `glError=0`) và báo cáo `come_m3_clay_ab_summary.json`.
+  - *Còn lại:* Đã chạy full Step 3–5 CoMe M3 (`18/24` PASS, `22/22` QA) và xây dựng nhánh code mới sạch `stage5_mesh_v2_clean\` + `threejs_hybrid_demo\` (chi tiết mục ngay dưới).
+- **Stage 5 v2 Clean & Three.js + 3DGS Hybrid Demo (`2026-12-04`, `stage5_mesh_v2_clean\` — dùng lại trực tiếp 3DGS + Stage 4 `126,202` đốm / `146` đối tượng):**
+  - **Đã hoàn tất & PASS QA 100% — Standalone Three.js + 3DGS Hybrid Demo (`stage5_mesh_v2_clean\threejs_hybrid_demo\`):** `export_demo_assets.py` + `serve_demo.py` + `index.html` + `app.js` + `qa_hybrid_demo.py` (vendor cục bộ Three.js `v0.170.0`, `assets/splats_yup.bin` `3.85 MB` `cov_scale=892366.47`, `8` preset COLMAP + ảnh PiP GT `384²`, tự phân loại 0% hardcode `1` nền / `41` kiến trúc / `104` hữu cơ, chế độ `Smart Hybrid` chung depth buffer / `Modular Mesh` / `Full 3DGS` / `Explode` / Timeline `24s`). Kết quả Edge QA (`qa_shots/qa_report.json`): **`passed=True | glError=0 | 127 FPS | 0 errors | 0 failed_req | 4/4 shots`**.
+  - **Đã chạy được — Stage 5 v2 Clean Pipeline (`stage5_mesh_v2_clean\`):** Hoàn chỉnh bộ script mới `s5v2_01_surface_extract.py`, `s5v2_02_modular_remesh.py`, `s5v2_02b_splat_anchor_refine.py`, `s5v2_03a_bake_diffopt.py`, `s5v2_03_uv_bake_export.py`, `s5v2_04_build_viewer.py`, `s5v2_05_audit_qa_report.py`, `run_s5v2_pipeline.py`. Đợt chạy đầu (`Step 2b → 3 → 4 → 5`) đạt **`18/24` Audit + `22/22` Edge QA (`145.02 FPS`, `glError=0`, HTML `62.68 MB`)**: cải thiện hình học rõ rệt (`Splat→Mesh = 0.6197%` **PASS** `<= 0.65%` vs v1 FAIL `0.6574%`; `Overall 29.27 dB` `+0.11 dB`, `Overview 30.06 dB` `+0.26 dB`, `FG Speckle 0.0158%`, gầm mây sáng sạch không đen, `0/0` open/NM, `121/121` WT-Cap, `Top-5 H/V 60.81%`, mái phẳng `0.000°`).
+  - **Chưa hoàn tất (điểm nối tiếp phiên sau — đã khoanh vùng nguyên nhân gốc 100%):**
+    1. Sửa [s5v2_03a_bake_diffopt.py](file:///c:/doan/colmap_sift/stage1_ryzen5_output/lowpoly_city_modular_pipeline/stage5_mesh_v2_clean/s5v2_03a_bake_diffopt.py#L355) (dòng 355 đang `del gt_rgb_hi_cpu, gt_alp_hi_cpu` khiến Diff-Opt chỉ giám sát `768px` qua `avg_pool2d 2×2` sinh nhiễu bàn cờ nullspace → tụt `1536px 25.03 dB`, `Zoom 22.04 dB`, `tex_flat_q50 0.0266`, `GLB 65.09 MB`): khôi phục `w_hi=0.42` + `scale_d_hi` trong `D_t` + `dilate_iters=5` (khớp `mod_s5_03` L3608–3616 & L3684–3690), đồng bộ `step1/step2_stats.json` trong `s5v2_02b`, rồi chạy lại `run_s5v2_pipeline.py --steps 3,4,5` (`~12–14p` tuần tự GPU) để kéo lại `1536px / Zoom / tex_flat_q50 / GLB <= 65 MB` và chốt `21–24/24` cổng.
+    2. Cập nhật lại `assets/city_modular_pbr.glb` trong `threejs_hybrid_demo\` bằng `export_demo_assets.py` sau khi có `.glb` mới gọn `< 60 MB`.
+    3. Lưu ý `dispatch run -p` trên Windows PowerShell: không truyền chuỗi nhiều dòng qua `-p` (sẽ bị cắt ở xuống dòng đầu tiên); luôn dùng chuỗi 1 dòng hoặc `dispatch parallel` qua JSON stdin.
+- **Trạng thái dọn rác (2026-12-01):** Đã dọn sạch **Mức 1 (`1.849` file, `2.335,56 MB`)** gồm `target/`, `export_5.ply`, `39` thư mục `__pycache__/`, `3` `_browser_cache/`, `mobileclip_blt.ts`, `yoloe-26s-seg-pf.pt`, Poisson `_work/`, seed thử cũ, `military-male-01.glb` và các đợt chụp thử Sketchfab cũ; giữ nguyên 100% `CPP_Stochastic_DCA\`, kết quả báo cáo và mọi đầu vào đang dùng. Đã cấu hình loại trừ tìm kiếm trong `.vscode\settings.json`.
 
 
 ---
 
-## 6. Hạng Mục 6 — Tự Cài Đặt Từ Đầu Bộ Giải CUDA Gốc `GPU-QP2` (Bài Báo 2 Của Thầy) Qua NVRTC (`compute_86`) ✅
-- Thư mục: `c:\doan\colmap_sift\stage1_ryzen5_output\lego_gpu_qp2_paper2\`
-- **Mã nguồn CUDA C++ & Engine:**
-  - `gpu_qp2_kernels.cu` (`705 KB` PTX biên dịch trực tiếp qua `nvrtc64_120_0.dll` + `nvcuda.dll`, không cần Visual Studio): cài đặt đầy đủ biểu diễn `13` biến/Gaussian, phân hoạch cặp không gian Morton rời nhau (`26` biến/cặp), độ cong Gram có trọng số dương $B_e(\rho) + \lambda D_e$, giải Active-Set Cholesky Box-QP `FP64` mức Warp (`warp_box_qp_fp64_kernel`), lấy mẫu tuần hoàn `b=8`, tái sử dụng độ cong `hold=4`, kiểm định nhóm trễ `check=2` kèm quay lui trên VRAM.
-  - `nvrtc_gpu_qp2.py`: Kiểm định số học theo đúng Mục 9.3 bài báo — sai số đạo hàm theo hướng **`0.57% < 3%`**, sai số KKT cực đại **`1.10e-12 <= 1e-8`**, độ lệch bước nhảy giữa `CPU-QP` và `GPU-QP2` bằng **`0.0` tuyệt đối**.
-  - `02_train_lego_gpu_qp2.py`: Mở rộng lên lưới `1600×1600` (`110.471` đốm hoạt động, VRAM đỉnh chỉ `2,53 GB` nhờ chia micro-batch 2 góc nhìn):
-    - Cán mốc **`25,78 dB`** chỉ sau **`85,1 giây`** (`200` bước cập nhật).
-    - Hoàn tất **`432` bước cập nhật** trong **`8,29 phút` (`497,2s` — nhanh gấp `3,0×` so với `24,52 phút` của `brush_app` 15k)**, tỷ lệ nhóm chấp nhận `212/216 = 98,1%`, đạt **`29,71 dB` PSNR** (không dùng SH bậc cao) và độ sắc nét biên cao tần `1600px` Tenengrad vẫn vượt bản `800px` gốc **`+16,2%`**!
-  - Trình xem 3DGS Split-Screen 50/50: `lego_gpu_qp2_paper2\lego_gpu_qp2_vs_baseline_viewer.html` & Poster: `lego_gpu_qp2_poster.png`.
-
-
----
-
-## 7. Hạng Mục 7 — Stage 3: Làm Trơn Bề Mặt 3D & Giữ Cạnh Sắc Bằng DCA (Bài Báo 3: `DCA_dung_be_mat_3D_va_giu_canh_sac.pdf`) ✅
-- Thư mục: `c:\doan\colmap_sift\stage1_ryzen5_output\stage3_dca_surface_refiner\`
-- **Kiểm chứng toán học chuẩn Mục 9 (`01_verify_paper3_dca_benchmark.py`, `paper3_section9_metrics.json`):**
-  - Sai số đồng nhất thức tách DC $E = G - H$: **`5.68e-14`**; giảm đơn điệu nghiêm ngặt `E(u^{k+1}) <= E(u^k)`.
-  - Trên 3 bề mặt chuẩn có nhiễu + 3% ngoại lai (Mặt bàn phẳng + Vòm cong trơn + Nếp gấp chữ V): giảm **`-48.4%`** RMSE tổng và **`-65.2%`** RMSE vùng nếp gấp so với làm trơn đồng nhất, giữ độ sắc cạnh **`82.1%`** (vs `21.2%`), không gây vát phẳng trên vòm cong (`RMSE = 0.0134`), tỷ lệ cạnh giả **`1.12%`**.
-- **Tinh chỉnh lưới 3D toàn thân `Eastern Female Swordsman` (`02_stage3_dca_3d_mesh_refiner.py`, `435.856` mặt, `653.776` cạnh):**
-  - Hoàn tất trên GPU RTX 3050 trong **`11.47s`** (`3.40s` GPU DCA `(N*, z*)` + `0.81s` cập nhật đỉnh PCG & Taubin khóa cạnh `(1 - z_e*)^2` + `3.51s` tách pháp tuyến cạnh cứng `Hard-Edge Split` & xuất `eastern_swordsman_stage3_dca.glb`).
-  - Năng lượng DCA giảm đơn điệu **`-86.45%`**, giảm độ gồ ghề vùng trơn **`-19.24%`**, tăng góc nhị diện tại `7.336` cạnh sắc **`+46.86%`** (`50.65° → 74.38°`; gờ bàn gỗ tăng `43.65° → 62.28°`).
-- **Trình xem 3D Kéo Rèm So Sánh (`119–144 FPS`, 4 chế độ `MatCap Nhựa Đúc` / `PBR` / `Bản đồ nhãn cạnh z_e` / `Normal RGB`):** `stage3_dca_surface_refiner\eastern_swordsman_stage3_dca_viewer.html`.
-
+## 5. Tiến Độ Stage 5 v2 Clean & Three.js Hybrid Demo (2026-12-04, `stage5_mesh_v2_clean\`)
+- **Đã hoàn tất & kiểm chứng:**
+  1. **Code mới hoàn toàn (`stage5_mesh_v2_clean\`):** Tách sạch khỏi mã cũ, chạy thẳng từ 3DGS + Stage 4 đã có (`stage4_object_sep_come_m3\city_segmented_splats.npz`, `126,202` đốm / `146` vật thể): `s5v2_01_surface_extract.py`, `s5v2_02_modular_remesh.py`, `s5v2_02b_splat_anchor_refine.py`, `s5v2_03a_bake_diffopt.py`, `s5v2_03_uv_bake_export.py`, `s5v2_04_build_viewer.py`, `s5v2_05_audit_qa_report.py`, `run_s5v2_pipeline.py`.
+  2. **Hình học Step 2b (`s5v2_02b_splat_anchor_refine.py`, `1.03s`):** Đã kéo **`Splat→Mesh = 0.6197% D_xz` (PASS `<= 0.65%`)**, giữ nguyên `0/0` Open/NM, `121/121` (`100%`) đóng đáy kín, `Top-5 H/V = 60.81%`, `Flat-Roof = 0.000°`, `Support P50 = 0.0013°`, `Alpha IoU = 0.9898`, `UV Charts = 15,311`, và đã đồng bộ `step1_tsdf_dca_stats.json` + `step2_modular_qem_stats.json`.
+  3. **Chạy thử Step 3–5 lần 1 (`843.5s`):** Đạt **`22/22` WebGL Edge QA (`145.02 FPS`, `glError=0`, HTML `62.68 MB`)**, `18/24` Audit (`Overall 29.27 dB`, `Overview 30.06 dB`, `FG Speckle 0.0158%`, Bright Cloud Underside Fix triệt đen gầm mây).
+  4. **Đã vá xong nguyên nhân gốc 6 cổng FAIL (`s5v2_03a_bake_diffopt.py`):** Khôi phục giám sát trực tiếp `1536×1536` (`w_hi=0.42`, `scale_d_hi` trong `D_t`, `dilate_iters=5`, `bv=2`) để xóa nhiễu bàn cờ `2×2` nullspace (đã kiểm `py_compile` = OK).
+  5. **Standalone Three.js + 3DGS Hybrid Demo (`stage5_mesh_v2_clean\threejs_hybrid_demo\`):** **HOÀN TẤT & PASS QA 100%** (`passed=True`, `glError=0`, **`127 FPS`**, `0` console error, `0` failed request, đủ 4 chế độ `Smart Hybrid / Modular Mesh / Full 3DGS / Exploded 60%`, 8 camera COLMAP + PiP ảnh GT gốc + 24s timeline + vendor offline Three.js `v0.170.0`).
+- **Chưa chạy lại trên nhánh Lowpoly City.** Kiểm tra `--dry-run` đã PASS và đã lưu bản đối chiếu tại `stage5_mesh_v2_clean/intermediate/baseline_before_w_hi_042_20261204-215611/`. Lượt GPU dừng trước khi khởi chạy vì thiếu dư địa RAM hệ thống. Audit hiện hành vẫn là **18/24** và viewer **22/22 Edge QA**, cùng GLB trước bản vá.
+  - Chạy lại GPU Step 3–5 sau bản vá `w_hi=0.42`: `python run_s5v2_pipeline.py --steps 3,4,5 --closeup-weight 2.65 --tv-support-scale 1.35 --tv-fg-scale 1.35 --ssim-weight 0.0055 --l1-weight 0.0 --diff-opt-steps 76`, rồi chạy `threejs_hybrid_demo\export_demo_assets.py` để cập nhật file `.glb` mới gọn hơn sang demo.
+- **Cấu hình `/team` đã cập nhật (`C:\setup\orchestrator\config.json` & `SKILL.md`):** Neon cho `code-low` (`5p`), `code-med` (`15p`), `code-high` (`30p`); Carbon chỉ dùng cho `code-complex` (`1h`); GPU `test-*` (`20–30p`).
 
 ---
 
-## 8. Hạng Mục 8 — Full-GPU Turbo Pipeline (`1280px`, `4m 01s`) & Bộ Xuất `.GLB` Chuẩn Sloyd (`NVRTC Depth` + `DCA 2.5D` + `Visual-Hull TSDF` + `4K sRGB PNG Texture`) ✅
-- Thư mục: `c:\doan\colmap_sift\stage1_ryzen5_output\eastern_swordsman_turbo_sloyd_1280\`
-- **Kiến trúc 5 Subagent `Pro` + Full GPU:**
-  - `01_fast_gpu_stage012_1280.py`: Stage 0 GPU Upscale (`26.83s`), Stage 1a COLMAP CUDA `opt20` (`18.22s`, sai số tiêu cự **`0.108%`**), Stage 1b `stochastic_dca_ryzen5.exe --full-reuse` (**`0.267s`**, sai số xoay **`0.090°`**), Stage 2 `Brush 3DGS` `2.400` bước (`159.30s`).
-  - `mod_nvrtc_fast_depth_rgb.py` + `fast_3dgs_depth.cu`: Kernel C++ CUDA `NVRTC` `16×16` shared-memory kết xuất 36 bản đồ độ sâu trung vị chỉ trong **`2.39s`** (nhanh gấp **`46.5×`** vòng lặp Python `111.09s`).
-  - `02_gpu_stage3_depth_dca_tsdf_uv_glb.py`: Áp đúng DCA 2.5D Bài báo 3 trên batch 36 ảnh độ sâu (`10.65s`, giảm đơn điệu) + hợp nhất `GPU TSDF Cắt bóng Visual Hull` (`10.21s`, triệt tiêu 100% phồng sáp & vũng tràn dưới chân) + nướng `PNG baseColorTexture 4096×4096` chuẩn `sRGB` (`8.38s`, bỏ hoàn toàn `COLOR_0`). Tổng Stage 3 chỉ mất **`33.69s`**, toàn trình **`241.20s` (`4m 01s`)**.
-  - Đạt chuẩn `validate_glb_for_sloyd = PASSED` (`mod_clean_mesh_and_chart_uv.py`), file thành phẩm: `eastern_swordsman_turbo_1280_sloyd.glb` & trình xem kéo rèm đối chứng: `eastern_swordsman_old_vs_new_sloyd_glb_viewer.html` (`137–144 FPS`).
+## 6. Simple Japanese Tree — Pipeline Stage 1–3 và trạng thái hiện tại
 
----
+- **Nguồn và đầu vào.** [Simple Japanese Tree của Leonardo Camilo Ribeiro, CC BY 4.0](https://sketchfab.com/3d-models/simple-japanese-tree-07073d2c174343ad86b7c53bc30055e0). Bộ gốc `../sketchfab_capture/output/simple_japanese_tree_12views/res_512x512/` có **12 PNG RGBA 512×512**, gồm 8 góc ở −5° và 4 góc ở +38°, một mức zoom. Lưu camera chuẩn trong `cameras_meta.json` và `transforms.json`. `capture_sketchfab.py` hỗ trợ `--orbit-ring` và giới hạn thời gian chờ phản hồi texture HD.
+- **Baseline đã chạy đủ Stage 1–2.** Trong `simple_japanese_tree_stage12/`, Stage 1 dùng pose đã biết, tạo Visual Hull `104³`, xuất COLMAP `12/12` camera và **8.000 điểm màu trong 3,814 giây**. Brush chạy **2.200 bước SH1 trong 32,418 giây**, dừng tăng số Gaussian ở bước 1.100, xuất **24.000 Gaussian**. HTML baseline giữ **22.128** Gaussian sau lọc opacity `<0.015` và PASS Edge QA. Xem [HTML baseline](simple_japanese_tree_stage12/simple_japanese_tree_3dgs.html) và [báo cáo Stage 2](simple_japanese_tree_stage12/stage2_summary.json).
+- **Tinh chỉnh cận và khử nhiễu đã chạy.** `simple_japanese_tree_stage12/refine_closeups/closeups/` có **8 PNG RGBA 768×768** ở hai vùng tán và nhánh, camera cùng hệ tọa độ, animation giữ ở `t=0`. Dùng **12 ảnh toàn cây + 6 ảnh cận** để train và giữ **2 ảnh cận** riêng để kiểm tra. Brush xác nhận nạp `stage2_2200.ply` qua `init.ply`, chạy thêm **1.000 bước trong 21,982 giây**. Bộ lọc alpha đa góc thu kích thước **21 Gaussian**, số đốm bị xóa là **0**. PLY cuối có **28.486 Gaussian hữu hạn**, HTML giữ **26.744** Gaussian và PASS Edge QA offline với `gl_error=0`.
+- **Kết quả A/B cùng camera.** Trên hai góc cận giữ riêng, alpha ngoài biên `0,494177% → 0,249635% → 0,249556%` từ bản gốc sang bản thêm ảnh cận và bản thêm lọc. Tổng giảm **49,5%**. IoU cận `97,4882% → 97,9455%`. IoU hai góc toàn cây `99,3403% → 99,1002%`. Cải thiện chủ yếu đến từ ảnh cận, phần lọc bổ sung nhỏ, một số mép vẫn mềm. Xem [HTML tinh chỉnh](simple_japanese_tree_stage12/refine_closeups/simple_japanese_tree_3dgs.html), [ảnh A/B](simple_japanese_tree_stage12/refine_closeups/compare_closeup_holdouts.png) và [số liệu](simple_japanese_tree_stage12/refine_closeups/compare_refinement.json).
+- **Stage 3.0–3.3 v3.1 — Bản chính đã xuất GLB và qua Clay Gate, Edge QA (`simple_japanese_tree_stage12/stage3_come_mt_dca/`, 2026-12-05):**
+  - **Bước 3.0 — CoMe-Lite nén bề mặt (`s3_01_come_lite.py`, `40,11s`, VRAM `1,72 GB`, giữ nguyên):** Nén `28.486 → 19.211` đốm, `op_med` **`0,2409 → 0,9998`**, `train_18 @768px = 43,64 dB`, `holdout_2 @768px = 31,09 dB`.
+  - **Bước 3.1 (v3.1 Solid + Flat Base) — Solid CoMe-Depth (`band=0,0070`, `clear_front_c>=2`) + Alpha-Hull 18 góc + Cắt phẳng đáy `z_base = 0,03324` + Delaunay Cavity-Fill MT vs TSDF `256³` (`s3_02_extract_mt_vs_tsdf.py`, tổng `31,41s`):**
+    - *MT v3.1 đặc kín (`21,45s` + `1,16s` depth, VRAM `148,6 MB`):* **`81.380` đỉnh / `162.832` tam giác**, **`1` thành phần (`lcc=1,0`)**, **`0` open edges / `0` non-manifold (`100% watertight`)**, `euler = -36` (`genus_est = 19,0`, giảm `209×` lỗ kim so với v1 `euler = -7.959`), `0` cầu nối tứ diện, lưu kèm `z_base = 0,03324` (`899` điểm Steiner đáy).
+    - *TSDF `256³` baseline (`4,55s` + `0,70s` depth, VRAM `323,1 MB`):* `140.613` V / `281.308` F, `6→23` open edges, `euler = -44` (`genus_est = 24,0`), `watertight=False`.
+  - **Bước 3.2 (v3.1) — Paper 3 3D Mesh Normal-Crease DCA + Ép phẳng đáy `1.972` đỉnh + Xuất `dca_face_normals` (`s3_03_paper3_dca_clay.py`):**
+    - **PASS CLAY GATE (`clay_gate_passed=True`):** `DC_rel_err = 1,87e-16`, `Monotonic = True`, **`dca_face_normals` (`N_star`, phẳng `2,05°`, mặt đáy `[0, 0, -1]`)**, giữ sắc `11,30%` cạnh nếp gấp (`71,46° → 69,91°`), `937` cạnh viền đáy khóa `crease_z = 1,0`, **`0` open edges / `0` non-manifold**.
+    - **Vượt Old TSDF trên cả 3 tập IoU & Recall:**
+      - *Whole-12:* **`IoU 0,9737`** (vs TSDF `0,9710`), `Out-Alpha 0,0016%` (`5,7×` thấp hơn TSDF), `Gap Recall 0,9946`.
+      - *Train Closeups-6:* **`IoU 0,9803`** (vs TSDF `0,9750`), **`Out-Alpha 0,0082%`** (**`17,9×`** thấp hơn TSDF `0,1457%`), **`Gap Recall 0,9887`** (vs TSDF `0,9824`).
+      - *Holdout Closeups-2:* **`IoU 0,9674`** (`close_07 = 0,9701`, vs TSDF `0,9657`), **`Rec 0,9936`** (vs TSDF `0,9865`).
+  - **Bước 3.3 (v3.1 DCA Hard-Edge Split + Anti-Bleed Bake + Mesh-Surface Diffusion) (`s3_04_texture_glb_viewer_qa.py`, `55,64s` gồm QA, VRAM `1,24 GB`, `qa_passed=True`):**
+    - **Bảo toàn lưới kín & tách cạnh cứng đúng cạnh thật:** Fallback tự động giữ lưới `0/0 watertight` (`162.832` tris, `0` open / `0` NM trước UV, GLB `boundary_edges = 0`); dùng `dca_face_normals` (`35°`) tách đúng `11.545` đỉnh cạnh sắc low-poly (hết hoàn toàn hiệu ứng kính vụn & bóng nhựa móp), **`neg_face_normal_dot_after = 0` (`min_winding_dot = +0,251`)**.
+    - **Bake chống lem màu & lấp vùng khuất sạch rác:** Dùng `rgb_raw` + mặt nạ biên độ sâu + lọc median 5 góc (loại `16.542` mẫu ngoại lệ); lấp `8,86%` texel khuất bằng **`mesh_surface_seen_diffusion`** (`160` vòng trên đồ thị bề mặt, bỏ hẳn `splats_rgb`) → mặt đáy gốc cây phẳng lì màu gỗ nâu đồng nhất, cành mảnh sạch hoàn toàn vệt hồng/trắng.
+    - **Quang trắc mesh có màu (20 góc — kỷ lục mới của Stage 3):**
+      - *Whole-12:* **`30,32 dB`**, `SSIM 0,9733`, **`IoU 0,9737`**.
+      - *Train Closeups-6:* **`28,03 dB`**, `SSIM 0,9615`, **`IoU 0,9803`**.
+      - *Holdout Closeups-2:* **`25,07 dB`** (`+4,55 dB` vs v1 `20,52 dB`), **`SSIM 0,9341`**, **`IoU 0,9674`** (`all_views`: **`29,11 dB` / `SSIM 0,9658` / `IoU 0,9751`**).
+    - **Xuất Asset & QA:** [simple_japanese_tree_stage3_textured.glb](simple_japanese_tree_stage12/stage3_come_mt_dca/simple_japanese_tree_stage3_textured.glb) (**`11,80 MB`**, `valid=True`, `no_color_0=True`, `boundary_edges=0`, Y-up `y_min=0`, PBR `2048×2048`); [simple_japanese_tree_stage3_viewer.html](simple_japanese_tree_stage12/stage3_come_mt_dca/simple_japanese_tree_stage3_viewer.html) (**`25,97 MB`**, WebGL 2.0 `#version 300 es`, 4 chế độ + Wireframe); Playwright Edge QA **PASS (`144,1 FPS`, `gl_error=0`, `0` console/page errors, HUD `276px` `nowrap`)**.
+    - **Kiểm chứng trực quan:** Đáy phẳng, màu gỗ đều và tình trạng lem màu giảm. Ảnh Clay cận cảnh so với mẫu gốc vẫn cho thấy các mặt tán gồ và một số nếp gấp bị bo. Clay Gate chủ yếu đo đường bao, độ bao phủ và topology. Edge QA kiểm tra viewer.
+  - **Công thức Stage 3 chuẩn đã kiểm chứng (tái dùng cho các mô hình sau):** (1) Không dùng mật độ Gaussian cục bộ $O(\mathbf{x})$ trên surfel mỏng rỗng lõi (sinh vỏ phô mai hàng nghìn lỗ kim) → luôn dùng **Solid CoMe-Depth (`band=0,0070`, `clear_front_c>=2`, `obs_fg_c>=4`) + Alpha-Hull + Delaunay Cavity-Fill + cắt phẳng đáy `z_base`**; (2) Dùng trực tiếp `dca_face_normals` (`N_star`, phẳng `~2°`) của Paper 3 DCA để **tách Hard-Edge chỉ tại cạnh sắc thật (`>35°`)** và tính pháp tuyến mặt phẳng (tránh tách `30°` lên lưới gồ gây kính vụn); (3) **Tuyệt đối không lấp `unseen_crevice` bằng `splats_rgb`** → luôn dùng **`mesh_surface_seen_diffusion`** từ `seen_mask` + bake bằng `rgb_raw`, mặt nạ biên nhảy độ sâu và lọc median đa góc; (4) Luôn tự chụp kiểm tra thêm góc **đáy gốc & cận cảnh trái/phải Clay+Textured** trước khi chốt.
 
-## 9. Hạng Mục 9 — Phương Án 2: 36 Ảnh Đa Cự Ly `1536×1536` + Pipeline Thống Nhất Trọn Vẹn 3 Bài Báo (`Eastern Female Swordsman`) ✅
-- Thư mục: `c:\doan\colmap_sift\stage1_ryzen5_output\eastern_swordsman_multiscale36_dca\`
-- **Chiến lược đầu vào (Đúng 36 ảnh `1536×1536` RGBA, 1 camera `PINHOLE` cố định):**
-  - `00_capture_multiscale36.py`: 20 góc toàn thân (`r = 6.28 m`: 12 @ `+12°`, 6 @ `-6°` lấy trọn hài/4 chân bàn, 2 @ `+36°`) + 16 góc cận/cao (`r = 2.60–2.95 m`: 8 mặt/trâm/kiếm, 4 cây hoa mai `1.398 px/m`, 4 góc cao `+44°` khóa mặt bàn & góc 90°).
-- **Giai đoạn 1 (Bài báo 1 — `01_stage1_colmap_dca_and_stage2_brush.py`):**
-  - `COLMAP 4.2.1` CUDA (`first_octave=0`, `8192` SIFT): ghép mù **`36/36`** ảnh trong **`17,17s`**, `3.323` điểm 3D sạch, sai số tiêu cự **`0,209%`** (`3643,49` vs `3635,88 px`).
-  - `stochastic_dca_ryzen5.exe --full-reuse --no-warmup`: **`0,1597s`** (`46/62` tái sử dụng Cholesky), giảm sai số góc xoay **`-32,2%`** (`0,1007° → 0,0683°`), chiếu lại `0,7825 → 0,7313 px`.
-- **Giai đoạn 2 (Bài báo 2 — `Brush 3DGS 1536×1536 SH3`, `4.400` bước):** `466,82s` (`7m 47s`), `280.000` đốm SH3, đạt **`35,72 dB`** trung bình (`36,08 dB` trên 16 góc cận), `Alpha-IoU = 0,9890`.
-- **Giai đoạn 3A (Bài báo 2 + Bài báo 3 Thống Nhất — `02_stage3a_dca_surface_splats.py`, `26,17s`):**
-  - Lọc sạch `7.883` đốm nhiễu ngoài Visual Hull (`272.117` DCA Surface-Splats); tối ưu đồng thời pháp tuyến, đồng phẳng tiếp tuyến & biến cạnh sắc $z_e \in [0,1]$ (`dc_identity_err = 0.0`, giảm đơn điệu `-36,71%`): **giảm độ nhiễu pháp tuyến vùng trơn `-95,9%` (`21,01° → 0,858°`)** trong khi giữ nguyên cạnh sắc **`65,08°`**, duy trì **`35,36 dB`** (`35,68 dB` góc cận, `Tenengrad = 94,96%` GT). Chất lượng thị giác cận mặt/trâm/hoa mai/toàn thân **vượt xa bản 144 ảnh cũ**.
-  - Trình xem Offline WebGL 2.0: `eastern_swordsman_multiscale36_dca_vs_3dgs_viewer.html` (Split 50/50 3DGS thô vs DCA Surface-Splats), `eastern_swordsman_multiscale36_dca_surfels_viewer.html` (đơn), `eastern_swordsman_multiscale36_dca_surfels.splat`.
-- **Giai đoạn 3B (Lưới `.GLB` Single-Volume `5,08 mm` TSDF + Camera-Verified Winding + Punch-Through Repair + Paper 3 3D DCA + Connected 4K UV không `SH0` — `03_stage3b_fine_dca_glb_and_audit.py`, `91,09s`):**
-  - Vá `1.078.127` pixel xuyên độ sâu; Paper 3 Depth-DCA (`lam=16`) giảm đơn điệu `-33,53%`; định hướng pháp tuyến từng khối theo 36 camera thật (sửa triệt để lỗi lật ngược mặt bàn gỗ); Paper 3 3D Mesh DCA giảm đơn điệu `-78,32%` (`0,025%` flipped); hốc khuất giảm `38,06% → 5,35%` (bỏ hoàn toàn `SH0` thô, xóa sạch 100% loang rằn ri xanh/cam); `validate_glb_for_sloyd = PASSED` (`50,39 MB`, `779.146` đỉnh, `1.238.363` mặt, `4096×4096` sRGB PNG, `COLOR_0 = False`).
-  - Thành phẩm & đối chứng: `eastern_swordsman_multiscale36_dca.glb` & `eastern_swordsman_multiscale36_glb_vs_old_viewer.html` (`144 FPS`).
-  - *Ghi nhận trung thực qua tự soi MatCap:* Mặt bàn gỗ đã sạch màu nâu thật (hết 100% rằn ri), đủ cành hoa mai 3D, mũi/ngón tay/kiếm rõ nét; khi zoom sát MatCap mặt hông gỗ tối và viền trong áo choàng vẫn còn ít rỗ li ti `5 mm` (giới hạn đặc thù của độ sâu đa góc trên vật liệu gần đen không vân), trong khi bản **DCA Surface-Splats (Stage 3A)** mịn hoàn toàn ở mọi góc zoom.
+### Đợt cải thiện mesh đã thực hiện qua `/team` (2026-12-05)
 
----
+- **Phạm vi và chẩn đoán.** Dùng lại bộ 3DGS hiện có. Ảnh A/B cho thấy một số nếp gấp đã bị bo ở MT thô. Ở v3.1, độ gồ góc trên mesh giảm **25,79° → 23,02°**, còn pháp tuyến mục tiêu DCA đạt **2,05°**. Bước cập nhật đỉnh chỉ chấp nhận một lượt trong tối đa bốn lượt. [Audit DCA](simple_japanese_tree_stage12/stage3_come_mt_dca/s3_03_clay_audit.json)
+- **Stage 3.2 — Ép đồng phẳng toàn tán.** So hai mức lực `0.55` và `0.80` trên cùng **26 mảng tham chiếu**. RMS giảm lần lượt **12,58%** và **17,16%**. Xuất bản thử lực `0.80` với **1.408 đỉnh** được chỉnh, giữ nguyên đáy và đỉnh cạnh sắc, qua kiểm tra đường bao và khe tán trên hai góc holdout. Độ gồ góc RMS trên các cạnh trơn chịu tác động tăng **15,74° → 18,03°**. Ảnh Clay/Textured cho thấy khác biệt nhỏ, nên bản này dùng để đối chiếu và **v3.1 vẫn là bản chính**. [Audit bản thử](simple_japanese_tree_stage12/stage3_come_mt_dca/mesh_improvement/s3_03_planarity_audit.json) · [Ảnh Clay có mẫu gốc](simple_japanese_tree_stage12/stage3_come_mt_dca/mesh_improvement/clay_comparison.png) · [Ảnh A/B trong viewer](simple_japanese_tree_stage12/stage3_come_mt_dca/mesh_improvement/viewer_comparison.png)
+- **Stage 3.1 — Thử hợp nhất độ sâu.** Cờ opt-in `--solid-depth-consensus` dùng median và trọng số Huber khi có ít nhất ba góc nhìn hợp lệ trong dải bề mặt, tránh vùng nhảy độ sâu. Bản thử giữ mesh kín nhưng **17/18 góc train** vượt ngưỡng sai lệch đường bao hoặc khe tán. Mức giảm lớn nhất của IoU và gap recall lần lượt là **0,00196** và **0,00303**. Giữ cờ ở trạng thái tắt mặc định. [Audit nhánh độ sâu](simple_japanese_tree_stage12/stage3_come_mt_dca/mesh_improvement/depth_consensus/planar/s3_03_planarity_audit.json)
+- **Asset và QA bản thử.** GLB **11,76 MB**, texture 2K, **0 cạnh hở / 0 non-manifold / 0 cạnh sập**. Holdout **25,067 dB / SSIM 0,93372 / IoU 0,96736**. Viewer qua Edge QA ở **143,67 FPS**, `gl_error=0`. Validator nay chỉ gộp vị trí trùng chính xác. Cảnh báo **19 cạnh non-manifold** trong báo cáo GLB cũ do phép làm tròn lưới `10⁻⁵` gộp nhầm các đỉnh gần nhau. Kiểm tra lại cả GLB v3.1 và bản `planar_upgrade` cũ cho kết quả lưới kín. [GLB bản thử](simple_japanese_tree_stage12/stage3_come_mt_dca/mesh_improvement/candidate_export/simple_japanese_tree_stage3_textured.glb) · [Viewer bản thử](simple_japanese_tree_stage12/stage3_come_mt_dca/mesh_improvement/candidate_export/simple_japanese_tree_stage3_viewer.html) · [Edge QA](simple_japanese_tree_stage12/stage3_come_mt_dca/mesh_improvement/candidate_export/s3_04_qa_report.json)
+- **Tái chạy và điểm nối.** Từ thư mục `stage3_come_mt_dca/`, chạy `python -u s3_03_planar_upgrade.py --improve --out-dir mesh_improvement` để chạy A/B hình học. Thêm `--bake` để xuất ứng viên qua kiểm tra định lượng. Giữ **18 góc train để chọn** và **2 góc cận holdout để nghiệm thu**. Nếu tiếp tục cải thiện, đối chiếu MT thô và DCA ở cùng camera để phân biệt nếp gấp đã mất khi trích mesh với phần gợn do cập nhật đỉnh. Đo cả RMS khoảng cách tới mặt phẳng lẫn độ gồ góc trên cạnh trơn, rồi kiểm tra Clay cận cảnh trước khi đổi bản chính.
 
-## 11. Hạng Mục 11 — Tối Ưu Giai Đoạn 1a (`COLMAP + SIFT`) & Nối Tiếp `DCA-BA` + Giai Đoạn 2 (`Brush 3DGS`) ✅
-- **Thư mục tối ưu GĐ1a (tách riêng, 5 module):** `c:\doan\colmap_sift\stage1_ryzen5_output\stage1_colmap_speedup_bench\`
-  - Chẩn đoán & phá nút cổ chai COLMAP 4.2.1 (`S0_baseline`: `26.064s` ➔ `S3_lossless_roi_ultra`: **`7.694s` thuần COLMAP = `3.39×`** / **`9.346s` End-to-End = `2.79×`**) bằng Lossless Foreground ROI-Crop `.bmp` (`-36.97%` pixel nền), dịch ngược SQLite `keypoints` (`54 ms`), lọc 220 cặp trong RAM (`10.1 ms`), mở khóa Ceres BA 12 luồng (`ba_min_num_residuals_for_cpu_multi_threading=2000`, `mapper` giảm `11.725s` ➔ `2.466s` = `4.75×`) và đọc trực tiếp `.bin` (`23 ms`). Giữ đủ **`36/36`** góc, `2.352` điểm 3D, `fx_err = 0.4358%`, `rot_mean_deg = 0.17315°`.
-  - Trình xem 3D & poster kiểm chứng: `stage1_colmap_speedup_bench\stage1a_after_fix_view\stage1_colmap_speedup_viewer.html` & `stage1a_after_fix_3d_showcase.png`.
-- **Nối tiếp `S3_lossless_roi_ultra` ➔ Giai đoạn 1b (`DCA-BA`) ➔ Giai đoạn 2 (`Brush 3DGS` 4.400 bước, `1536²` SH3):** `stage1_colmap_speedup_bench\stage1b_dca_and_stage2_s3\` (`04_run_s3_dca_and_stage2.py` + `05_eval_and_view_s3_stage2.py`):
-  - **Stage 1b (`stochastic_dca_ryzen5.exe --full-reuse --no-warmup`):** **`0.2547s`** (wall `0.330s`, reuse `58/78`), giảm sai số xoay gần 50% (**`0.17315°` ➔ `0.09019°`**), giảm sai số tâm camera **`-51.8%`** (`15.97` ➔ **`7.70 mm`**), chiếu lại `0.7939` ➔ `0.7358 px`, tự backfill màu RGB thật cho 2.352 điểm trong `0.617s`.
-  - **Stage 2 (`brush_app.exe` 4.400 bước, `503.74s`):** **`280.000` đốm Gaussian** (`66.08 MB`, `s3_dca_splats_4400.ply`). Chấm trên 36 góc `@1024px` NVRTC CUDA đạt **`35.556 dB`** (`35.393 dB` toàn thân / **`35.759 dB`** cận cảnh / `Alpha-IoU = 0.98855`, `0` lỗi Playwright Edge).
-  - Trình xem Offline WebGL 2.0: `stage1b_dca_and_stage2_s3\s3_dca_stage2_3dgs_viewer.html`, so sánh 50/50 với baseline: `s3_dca_vs_baseline_stage2_viewer.html`, `s3_dca_stage2_splats.splat`, poster/sheet: `stage2_s3_dca_gt_compare_poster.png`, `stage2_s3_dca_webgl_sheet.png`.
+### Tiến độ nhánh Stage 3 v4 (`stage3_come_mt_dca/stage3_v4_planar/`, 2026-12-05 — bảo toàn 100% v3.1)
+- **Đã xây dựng xong đủ 4 module (Wave 2 `4/4` OK, `py_compile` + smoke-test PASS):**
+  - `s3_v4_00_benchmark.py` (Bước 0 — benchmark hình học/UV/handles/18+2 views + hook `--gt-glb` căn chỉnh `Sim(3)` + Chamfer/F-score/normal error).
+  - `s3_v4_01_mesh_clean.py` (Bước 1 — làm sạch sliver/mặt suy biến/`>90°` giữ kín `0/0` watertight).
+  - `s3_v4_02_global_planar.py` (Bước 2 — DCA trên lưới sạch → VSA + gộp mặt phẳng toàn cục → nắn biên → QEF giao mặt phẳng → QEM rút gọn watertight).
+  - `s3_v4_03_uv_bake_export.py` (Bước 3 — UV theo facet + đóng gói atlas `2048²` → `s3_04` bake chống lem → GLB/Viewer/Edge QA + poster A/B).
+- **Bước 0 đã lưu baseline, còn thiếu đối chuẩn 3D:** [v4_00_baseline_v31.json](simple_japanese_tree_stage12/stage3_come_mt_dca/stage3_v4_planar/v4_00_baseline_v31.json) và [v4_00_baseline_mt_raw.json](simple_japanese_tree_stage12/stage3_come_mt_dca/stage3_v4_planar/v4_00_baseline_mt_raw.json) có hình học và số đo 18+2 góc. Lưới v3.1 có `genus=19`. Heuristic duyệt 23 vòng ứng viên, gồm 7 vòng rất nhỏ và 16 vòng cục bộ nhỏ. Cần GLB gốc để xác nhận vòng nào là quai giả.
+- **Bước 1 DONE (`11,66s`, PASS):** Xuất `v4_01_cleaned_mesh.npz` + `v4_01_cleaned_bench.json`: gộp `9.363` sliver + lật `1.137` cạnh gập (`F: 162.832 → 144.106`, `open=0`, `nm=0`, `comp=1`, `genus=19`); **`q<0,1`: `6,13% → 0,47%` (`13×`)**, `q<0,3`: `21,22% → 14,85%`, `>90°`: `3,76% → 2,76%`, `<1e-10`: `33 → 3`; đường bao & khe tán giữ nguyên 100% (`Train IoU 0,9711 / Gap 0,9874`, `Holdout IoU 0,9638 / Gap 0,9550`).
+- **Bước 2 đã xuất ứng viên, chưa qua nghiệm thu (`65,9s`):** `v4_02_planar_mesh.npz` + `v4_02_planar_summary.json` + `v4_02_planar_bench.json`. Lượt `conservative` là fallback sau khi cả ba lượt trượt train gate. Ứng viên cũng trượt holdout gate.
+  - Stage 2A DCA: `smooth_drop = 20,5%`; Stage 2B: `314` mặt phẳng gộp phủ `81,7%` diện tích trước rút gọn. Lượt `conservative` có `flips=0`, `dih<5° = 66,02%` trên cạnh trong mặt phẳng và RMS giảm `38,69%` **trước QEM**. Sau QEM, chỉ số phẳng này còn `42,81%`, tỷ lệ góc `>90°` là `5,353%` (v3.1 là `3,575%`). Mesh cuối có **`86.924` mặt** (v3.1 `162.832`), `open=0`, `nm=0`, `genus=19`.
+  - Chỉ số cải thiện so với v3.1 gồm **`q<0,3: 19,38% → 10,15%`**, **`q<0,1: 4,83% → 1,24%`**, **`5–30°: 47,65% → 39,0%`** và mảng phẳng `>=0,3%` diện tích tăng **`28 → 64`**.
+  - Silhouette: `Train IoU 0,9745 / Gap 0,9903`, `Holdout IoU 0,9659 / Gap 0,9622 / Out 0,569%`. Lệch từng góc xấu nhất `-0,005052` IoU và `-0,008053` gap trên train, `-0,002371` IoU và `-0,002507` gap trên holdout. Phân đoạn cùng ngưỡng `15°` cần `6.980 → 6.332` mảng để phủ 90% diện tích, còn cao hơn mục tiêu tạm `~1.000`.
+- **Bước 3 đã xuất đủ bản thử (`45,173s`), QA kỹ thuật PASS:** [GLB 2K, 8,292 MB](simple_japanese_tree_stage12/stage3_come_mt_dca/stage3_v4_planar/export/simple_japanese_tree_v4_textured.glb) kín, `open=0 / nm=0`; [Viewer](simple_japanese_tree_stage12/stage3_come_mt_dca/stage3_v4_planar/export/simple_japanese_tree_v4_viewer.html) qua Edge QA `143,81 FPS / glError=0`. Có poster [Clay](simple_japanese_tree_stage12/stage3_come_mt_dca/stage3_v4_planar/export/v4_03_clay_ab_poster.png), [Textured](simple_japanese_tree_stage12/stage3_come_mt_dca/stage3_v4_planar/export/v4_03_textured_ab_poster.png) và [báo cáo bake](simple_japanese_tree_stage12/stage3_come_mt_dca/stage3_v4_planar/export/v4_03_bake_summary.json). Holdout texture `25,067 → 24,870 dB`, SSIM `0,93405 → 0,93128`, IoU `0,96735 → 0,96593`. Vẫn dùng v3.1 làm bản chính.
+- **Dispatch sau đổi tài khoản:** Lượt đầu dùng daemon cũ và báo hết quota. Sau `dispatch daemon stop` và `dispatch daemon start`, Gemini đã chạy triển khai, test và review qua `--lead "Gemini Lead"`. Cuối phiên daemon không có job hoạt động. API Sketchfab xác nhận mẫu đúng UID có 4.844 mặt và một animation. Endpoint tải trả HTTP 401 với yêu cầu ẩn danh.
+- **Bước 3, chi tiết UV:** Lượt xatlas gộp 8.813 chart dùng một lõi CPU hơn 6 phút mà chưa xuất atlas, nên đã dừng tiến trình đó. `s3_v4_03_uv_bake_export.py` dùng bộ đóng gói theo hàng FFDH khi số chart lớn và xatlas để unwrap vùng cong. Lượt mới đóng gói trong `1,120s`, ra `8.813` chart trước tách pháp tuyến (`721` facet, `8.092` non-planar), trung vị `2` tam giác/chart, `90,3%` chart dưới 100 texel, phủ raster `35,78%`, phủ theo diện tích UV `32,52%`, đệm `6px`, raster báo `0px` chồng giữa các chart. Phủ bake `36,92% → 33,54%`, chưa cải thiện chất lượng texture tổng thể.
+- **Đối chuẩn đầu ra Bước 3:** [Bảng v3.1/v4](simple_japanese_tree_stage12/stage3_come_mt_dca/stage3_v4_planar/export/v4_03_comparison.md) · [JSON](simple_japanese_tree_stage12/stage3_come_mt_dca/stage3_v4_planar/export/v4_03_export_bench.json). Trên GLB sau tách pháp tuyến, cùng thước đo cho `15.135 → 12.396` đảo, tỷ lệ dưới 100 texel `92,10% → 93,21%`. Poster Clay cho thấy các mảng lớn rõ hơn, còn mép tán gồ và một số nếp gấp sai vị trí. Đã chạy chẩn đoán trên 18 góc train: sau DCA 2A và nắn seam 2C vẫn qua gate (IoU giảm tệ nhất `0,000833`), sau QEF 2D trượt (`0,004002`, gap `0,007492`), QEM và cleanup tăng mức hụt lên khoảng `0,0049` IoU. Ưu tiên khóa biên và khe tán trong QEF/QEM trước khi chọn Bước 4 hoặc 5.
+- **A/B khóa biên theo dải pixel xong (`27,019s`, `contour_trial/`):** Train/holdout gate cơ bản đều qua, gate strict đều trượt. Khóa `68.413/72.017` đỉnh (~95%), chỉ giảm RMS mặt phẳng `2,9%` và còn `141.578` mặt. Loại biến thể này khỏi lựa chọn xuất texture vì khóa quá rộng.
+- **A/B theo cạnh đường bao xong (`58,796s`, `contour_edges_trial/`):** Khóa `52.927/72.017` đỉnh, RMS giảm `11,1%` trước QEM, còn `129.752` mặt, nhưng trượt train/holdout (IoU giảm tệ nhất `0,00236` và `0,00112`). Không chọn để bake lại.
+- **A/B theo đường bao nhìn thấy xong (`57,031s`, `contour_visible_trial/`):** Cờ `--preserve-train-contours` lọc bằng Z-buffer của mesh đầu vào trên 18 góc train. Giữ `47.187/72.017` đỉnh, RMS giảm `15,5%` trước QEM, còn `123.226` mặt kín. Ứng viên chọn bằng train vẫn trượt cả train lẫn holdout, mức hụt IoU tệ nhất `0,00269` và `0,00129`. Giữ cờ ở chế độ opt-in và không bake lại biến thể này.
 
----
+### Thực nghiệm thuần toán 0% DL — Input Inspector & Exp 1 → Exp 3 v1/v2 (2026-12-06)
 
-## 12. Hạng Mục 12 — Tối Ưu Giai Đoạn 1a v2 Bằng 5 Subagent `Pro` (Ảnh Xám `.pgm` 1 Kênh + Đồ Thị Cặp Tuần Tự / Góc Nhìn) ✅
-- **Thư mục (5 module chuyên biệt):** `c:\doan\colmap_sift\stage1_ryzen5_output\stage1a_v2_ordered_opt\`
-  - `mod_v2_gray_roi_prep.py`: Cắt ROI xuất ảnh xám **1 kênh `.pgm`** (`-37.48%` pixel nền, **`3.00×` nhỏ hơn** RGB `.bmp`: `151.92` ➔ `50.64 MB`, chuẩn bị 36 ảnh `1.21–1.26s`).
-  - `mod_v2_ordered_pair_graph.py` (`pair_graph_v2_eval.json`): `ordered_hybrid_blind` (`148` cặp, `71.43%` recall, `80.48%` inlier mass, `45.7 ms`) và `ordered_angle_imu` ($\Delta\theta \le 55^\circ\text{–}60^\circ$, `145` cặp, **`87.07%` recall**, **`94.85%` inlier mass**, `15.2 ms`).
-  - **Kết quả benchmark tuần tự (`run_stage1a_v2_benchmark.py`, `stage1a_v2_results.json`):**
-    - 🏆 **Vô địch 100% mù góc & vượt Quality Gate (`V1_gray_ordered_inc`, 160 cặp, `.pgm`, incremental 12t):** **`36/36` góc**, **`2.064` điểm 3D**, **`rot_mean = 0.23344°`**, `fx_err = 1.0571%`, thuần COLMAP **`7.392s` (`3.53×`)** / End-to-End **`8.656s` (`3.01×` vs `S0 26.064s`)**.
-    - ✅ **Cấu hình lọc góc IMU + `global_mapper` vượt Quality Gate (`V4_gray_angle_global`, 155 cặp $\le 60^\circ$):** **`36/36` góc**, **`2.327` điểm 3D**, **`fx_err = 0.3892%`**, **`rot_mean = 0.24744°`**, thuần COLMAP `13.346s` (`1.95×`) / E2E `14.610s` (`1.78×`).
-  - Poster 4 biểu đồ + 3D: `stage1a_v2_ordered_opt\stage1a_v2_final_poster.png`.
-  - **Trạng thái chốt phiên 2026-11-28:** `CPP_Stochastic_DCA\` nguyên vẹn tuyệt đối; Git `C:\doan` giữ sạch `origin/main` ở `ae8fb1e`. **Giai đoạn 1 (`COLMAP + SIFT + C++ DCA-BA`) đã rút gọn tổng chỉ còn `~9s`** (`~7.4s` COLMAP + `~1.3s` prep + `~0.26s` DCA-BA). Nếu cần rút tiếp tổng thời gian toàn pipeline ở phiên tới, nút thắt áp đảo (`~98%`, `~467–504s`) nằm ở **Giai đoạn 2 (`Brush 3DGS` 4.400 bước)** hoặc kết hợp trực tiếp `GPU-QP2` (Hạng mục 6) vào `V1_gray_ordered_inc`.
+- **Nguyên tắc chung:** Toàn bộ được cô lập hoàn toàn trong từng thư mục con dưới `simple_japanese_tree_stage12/stage3_come_mt_dca/`, **0% Deep Learning**, **0 rò rỉ Holdout-2** (`close_03`, `close_07` chỉ dùng eval).
+- **`input_inspector/` (Chẩn đoán đầu vào thật):** [simple_japanese_tree_stage3_inputs.html](simple_japanese_tree_stage12/stage3_come_mt_dca/input_inspector/simple_japanese_tree_stage3_inputs.html) (`2.78 MB`, Playwright Edge QA `49/49` PASS) phơi bày đầu vào thật của `s3_02`/`s3_03` (`18,970` splat CoMe, 18 góc train, 0% 2D RGB), lộ rõ điểm mù `el > +38°` và `el < -5°`.
+- **`exp1_bijective_rgb/` (Song ánh `3DGS ↔ Mesh` + RGB):** `Exp 1B` (`127.6s` tổng, `82,985 V / 166,042 F`, `0/0` watertight, `Genus=19`) kéo khít `Mesh→3DGS` `-11.7%` (`0.01703`) & `3DGS→Mesh` `-19.8%` (`0.01581`) và đạt **Holdout `IoU 0.9705 / GapRec 0.9811`** cao nhất, nhưng kéo đỉnh theo từng splat nhiễu làm bề mặt rỗ hơn (`smooth_rms 23.03° → 29.48°`, `All-20 PSNR 28.48 dB`). [A/B Exp 1](simple_japanese_tree_stage12/stage3_come_mt_dca/exp1_bijective_rgb/exp1_ab_viewer.html)
+- **`exp2_rgb_planar_post/` (Hậu xử lý phẳng `2D RGB + 3DGS Anchor + QEF + QEM`):** `37.7s` lõi / `0.63 GB VRAM`, giảm nửa số mặt (`41,337 V / 82,746 F`, `0/0`, GLB `8.64 MB`), `smooth_rms 23.03° → 19.91°`, `q<0.1` giảm `~4×` (`4.83% → 1.23%`), `367` mảng phẳng (`47.04%` mặt). Chạm trần hậu xử lý: QEM làm mất một phần độ phẳng (`Real dih >90°` lên `5.35%`), giữ `Genus=19`, `All-20 PSNR 28.77 dB / Holdout 24.90 dB`. [A/B Exp 2](simple_japanese_tree_stage12/stage3_come_mt_dca/exp2_rgb_planar_post/exp2_ab_viewer.html) · [Báo cáo Exp 2](simple_japanese_tree_stage12/stage3_come_mt_dca/exp2_rgb_planar_post/exp2_comparison.md)
+- **`exp3_sdf_dca_dc/` (Hướng A — `Exp 3 v1`: Solid SDF `256³` + Red-Black GPU 3D Normal DCA + Manifold Dual Contouring):**
+  - Chạy lõi **`32.29s`** (`1.67 GB VRAM`), `dc_identity_error = 9.84e-16` (`dc_monotonic_verified=True`, giảm `86.32%` năng lượng), Edge QA `12/12` PASS.
+  - Trị sạch rỗ vỏ cam (`smooth_rms = 8.11°`, `Real dih <5° = 78.56%`, `q<0.1 = 0.087%`) và giảm **`Genus 19 → 5`** (`117,108 V / 234,232 F`, `0/0` `.npz`), nhưng dùng `∇EDT` làm **bo tròn cạnh đa diện** (`crease 0.68%`), `All-20 PSNR 27.53 dB / Holdout 24.20 dB`, và `s3_04` bỏ 1 mặt suy biến (`glb_open_edges=3`).
+  - [A/B Exp 3 v1](simple_japanese_tree_stage12/stage3_come_mt_dca/exp3_sdf_dca_dc/exp3_ab_viewer.html) · [Viewer 2K Exp 3 v1](simple_japanese_tree_stage12/stage3_come_mt_dca/exp3_sdf_dca_dc/export/simple_japanese_tree_stage3_viewer.html) · [Báo cáo Exp 3 v1](simple_japanese_tree_stage12/stage3_come_mt_dca/exp3_sdf_dca_dc/exp3_comparison.md)
+- **`exp3_sdf_dca_dc_v2/` (Hướng A — `Exp 3 v2`: Pháp tuyến bề mặt đa góc `n_mv` + Cân lực DCA + QEM đồng phẳng `224³`):**
+  - Chạy lõi **`30.26s`** (`1.14 GB VRAM`, + bake `47.27s`), `dc_identity_error = 3.86e-15` (`dc_monotonic_verified=True`), Edge QA `12/12` PASS.
+  - Sửa được bo tròn cạnh & nén nhẹ nhất (`21,590 V / 43,256 F`, GLB **`6.92 MB`**, `0/0` kín tuyệt đối trong cả `.glb` bake `glb_open_edges=0`), PSNR nhích lên so với v1 (`All-20 27.97 dB / Holdout 24.34 dB`, `Train IoU 0.9697`), nhưng `trunc=2.5h @224³` làm `Genus` bật lại `20` và QEM bóp sâu về `43k` làm rỗ nhẹ quay lại (`smooth_rms 25.17°`).
+  - [A/B Exp 3 v2](simple_japanese_tree_stage12/stage3_come_mt_dca/exp3_sdf_dca_dc_v2/exp3v2_ab_viewer.html) · [Viewer 2K Exp 3 v2](simple_japanese_tree_stage12/stage3_come_mt_dca/exp3_sdf_dca_dc_v2/export/simple_japanese_tree_stage3_viewer.html) · [Báo cáo Exp 3 v2](simple_japanese_tree_stage12/stage3_come_mt_dca/exp3_sdf_dca_dc_v2/exp3v2_comparison.md)
 
----
+#### Chạy tiếp khi có GLB gốc
 
-## 10. Hạng Mục 10 — Thử Nghiệm Riêng Stage 2 Cho Đầu Vào Cực Ít: 4 Ảnh Vuông Góc (`0°/90°/180°/270°`, 0% AI / Thuần Thuật Toán) ✅
-- **Thư mục cô lập riêng:** `c:\doan\colmap_sift\stage1_ryzen5_output\eastern_swordsman_4view_ortho\`
-- **Kiến trúc 5 Subagent `Pro` + Chạy GPU tuần tự (`GPU-QP2` Paper 2 + 5 tầng Regularization thuần toán học):**
-  - `00_capture_4views_ortho.py` (**`55.60s`**): Chụp đúng 4 góc ngang vuông góc `[90.0°, 90.0°, 90.0°, 90.0°]` (`1536×1536` RGBA Dual-Bg Matte).
-  - `01_build_4view_init_hull.py` (**`17.83s`**): Visual Hull `192×157×169` (`11.70 mm/vox`) + gọt góc vuông bằng **Adaptive Superellipse $L_p \in [2.0, 4.8]$** theo hồ sơ quang độ biên cổ điển (cắt `-15.85%` góc vuông `544.959 → 458.602` voxels, `1` thành phần 3D, `38.000` điểm vỏ cong).
-  - `mod_4view_regularizers.py`: Bộ 5 tầng Regularization (`--self-test` FD parity `max_rel_err = 2.58e-5 < 2e-3`): (1) rào chắn `rho/SDF` + **khoảng cách tới tâm lát cắt** (`center_xy_grid` + `r_i - r_bar`), (2) lò xo $k$-NN (`k=8`) + Laplacian, (3) ép tỷ lệ đẳng hướng `<= 2.2` + DC binary opacity, (4) khóa `SH0` + **Dual-Background đồng thời (`0.5×Đen + 0.5×Trắng`)**, (5) `enforce_connectivity_and_shell_projection` (4-view alpha carve + Union-Find pull-back + NVRTC 1-layer median depth shell pull-back).
-  - `02_train_4view_stage2_ablation.py`:
-    - **Baseline (không Regularizer, `47.27s`, VRAM `775 MB`):** `44.452` splats vỡ thành **`1.987` thành phần rời rạc (`LCC = 91.42%`)**, `61.72%` vượt ngoài vỏ, `53.05%` tràn nền (`Alpha-IoU = 0.1874`), màn sương đen 4 hướng che kín các góc chéo (`Novel Alpha-IoU = 0.1984`, `13.34 dB`).
-    - **Connected (`164.71s`, VRAM `1.04 GB`, `max_kkt = 1.0e-8`):** `51.903` splats active, **liên thông `LCC = 99.994%` (`51.900/51.903` trong khối chính, `2` comps)**, ngoài alpha chỉ **`0.064%`**, `Radial P95: 2.944 → 1.013`, `kNN P50: 28.05 → 11.69 mm`; trên 4 góc train (`bg=0.12`) nhảy vọt **`17.84 → 33.61 dB` (`+15.76 dB`, `SSIM 0.9791`, `Alpha-IoU 0.9610`)**; trên 6 góc chưa từng học tăng **`13.34 → 18.51 dB` (`+5.17 dB`, `SSIM 0.8250`, `Novel Alpha-IoU 0.7323` = `+0.534`)**.
-  - `03_audit_4view_stage2.py` (**`19.63s`**) & `04_build_4view_webgl_viewer.py` (**`11.32s`**): `node --check = PASSED`, `0` lỗi WebGL, chạy **`117.66 FPS`** (`130 FPS` HUD). Tổng thời gian toàn pipeline (cả chụp 4 ảnh + dựng + ablation + audit + viewer): **`316.36s` (`5m 16s`)**; riêng luồng chạy thật không tính nhánh Baseline đối chứng: **`269.09s` (`4m 29s`)**.
-  - Trình xem Offline WebGL 2.0 Split-Screen: `eastern_swordsman_4view_ortho\eastern_swordsman_4view_stage2_comparison_viewer.html` (đơn: `eastern_swordsman_4view_stage2_connected_viewer.html`, `.splat`: `eastern_swordsman_4view_stage2_connected.splat`).
+Từ `stage3_v4_planar/`, đặt `$gtGlb` thành đường dẫn tuyệt đối tới GLB chính thức ở pose chụp `t=0`. Các lệnh tạo JSON mới cho đối chuẩn 3D.
 
----
+```powershell
+python -u s3_v4_00_benchmark.py --mesh-npz ../s3_02_mt_raw_mesh.npz --gt-glb $gtGlb --label mt_raw_gt --out-json v4_00_mt_raw_gt.json
+python -u s3_v4_00_benchmark.py --mesh-npz ../s3_03_clay_dca_mesh.npz --gt-glb $gtGlb --label v31_gt --out-json v4_00_v31_gt.json
+python -u s3_v4_00_benchmark.py --mesh-npz v4_02_planar_mesh.npz --gt-glb $gtGlb --label v4_gt --out-json v4_00_v4_gt.json
+python -u s3_v4_00_benchmark.py --compare-json v4_00_mt_raw_gt.json v4_00_v31_gt.json v4_00_v4_gt.json
+```
 
-## 13. Hạng Mục 13 — Chuẩn Hóa Quỹ Đạo Camera Tổng Quát 4 Tầng Đối Xứng (`+38° / +10° / -16° / -38°`, 36 Ảnh, 0% Hardcode) ✅
-- **Thư mục cô lập riêng (5 Subagent `Pro` + Chạy tuần tự):** `c:\doan\colmap_sift\stage1_ryzen5_output\eastern_swordsman_uniform36_4tier\`
-- **Bố cục camera tổng quát (`00_capture_uniform36_4tier.py`, `178.4s`):** Tự căn 1 tâm `[-0.3599, 0.2016, 0.6586]` và 1 bán kính `r = 6.190 m` qua `calibrate_fullbody()`, chia đều 4 tầng lệch pha: `tier1_top` (`8 @ +38°`), `tier2_mid` (`12 @ +10°`), `tier3_low` (`10 @ -16°`), `tier4_bot` (`6 @ -38°`).
-- **Giai đoạn 1 (`01_run_stage1_v2_and_dca.py`):** `SIMPLE_PINHOLE` (`fx=fy`) + `.pgm` ROI (`-54.56%`) + `exhaustive` fallback → **`36/36` ảnh**, **`1.178` điểm 3D**, `fx_err = 0.5700%`, thuần COLMAP **`12.073s`** (`12.822s` E2E); `stochastic_dca_ryzen5.exe --full-reuse --no-warmup` (**`0.105s` thuần / `0.140s` wall**, reuse `87/116`) giảm xoay **`0.2386° → 0.1517°`**, tâm cam `26.08 → 17.23 mm`, chiếu lại `0.7956 → 0.7611 px`.
-- **Giai đoạn 2 LIVE (`02_run_stage2_brush_and_eval.py --with-viewer`, `WGPU_BACKEND=vulkan`, `1006.26s`, `280.000` đốm `SH3`):** Chấm `@1024px` đạt **`38.404 dB` PSNR** (`+2.848 dB` so với bản 36 ảnh cũ `35.556 dB`), `BBox = 34.681 dB`, `Alpha-IoU = 0.98828`, `Tenengrad = 98.35% GT`. Từng tầng: `T1 (+38°) 38.086 dB`, `T2 (+10°) 38.292 dB`, `T3 (-16°) 38.201 dB`, **`T4 (-38° đáy) 39.394 dB`** (`Alpha-IoU 0.98990`).
-- **Trình xem WebGL 2.0 + 36 Camera 4 Tầng (`144 FPS`, `0` lỗi Playwright):** `eastern_swordsman_uniform36_3dgs_with_cameras_viewer.html` (`18.65 MB`), sheet kiểm chứng `uniform36_webgl_audit_sheet.png`, poster `stage2_uniform36_gt_compare_poster.png`, báo cáo đối chiếu `uniform36_vs_hardcoded_summary.json`.
+Kiểm tra phép căn chỉnh Sim(3) nhất quán giữa ba mesh. So nếp gấp, cành mảnh và khe tán trên cùng camera. Dùng 18 ảnh train để chọn ứng viên và 2 ảnh holdout để nghiệm thu. Giữ các thư mục A/B cũ để đối chiếu, lưu checkpoint ngay khi mỗi bước có kết quả.
 
----
-
-## 14. Hạng Mục 14 — Nghiên Cứu Lý Thuyết V5 & Thử Nghiệm Giai Đoạn 2 Kết Hợp (`GPU-QP2` Bài 2 + Ngoại Suy `KKT Interior-Gated` Kiểu Bài V5 + Hàm Dừng `<= ε` + LIVE Dashboard) ✅
-- **Bài báo V5 (`V5_DCA_paper_v0.5.pdf`, 27/11/2026):** Là nâng cấp lý thuyết vòng lặp ngoài DCA ($O(k^{-2})$ trên hàm lồi, $f=g-h$ tách bậc hai về phía $h$ nên nguyên bản cần *exact proximal solve*, sẽ chậm `5×–8×` trên 3DGS); kết hợp vào `GPU-QP2` giữ bài toán con QP `26` biến rẻ và ghép ngoại suy có cổng nội miền KKT `taper = clamp(1 - |step_qp|/(0.75*trust_c), 0, 1)` + phanh biến thiên gradient cùng batch + khởi động lại theo dấu tọa độ.
-- **Thư mục thực nghiệm A/B (5 Subagent `Pro` + chạy tuần tự trên GPU, dùng chung khởi tạo GĐ 1 + Visual Hull `19.178` đốm tại `init_stage1_scene.npz`):** `c:\doan\colmap_sift\stage1_ryzen5_output\eastern_swordsman_gpu_qp2_v5_hybrid\`
-- **Kiểm định toán & công cụ (`mod_01`–`mod_03`):** `mod_02 --self-test` PASS (`1.88×` ở `r=0.80`, `1.61×` ở `r=0.95`, phổ ổn định `< 0.967` trên `r∈[0.05, 0.98]`); `mod_03` mở cửa sổ OpenCV HighGUI LIVE đồng thời hiển thị `T2 +10°`, `T4 -38°`, bản đồ sai số `|Render-GT|×5`, đồ thị PSNR/Loss thời gian thực đè lên đường Baseline, và thước đo `Δ_rel` vs `ε`.
-- **Kết quả A/B đầy đủ 4 pha có hàm dừng `<= ε` (`mod_04_run_stage2_ab_hybrid.py --branch both --live`, VRAM đỉnh `1.52 GB`, `max_kkt = 1.0e-8`):**
-  - **`GPU-QP2` Gốc (Bài 2):** **`580.11s` (`9.67 phút`)**, `1.184` bước (`578 acc / 14 rej = 2.36%`), `13.463` đốm (`1.40 MB`), **`31.795 dB` PSNR `@1024px`** (`BBox 28.075 dB`, `Alpha-IoU 0.96549`, `Tenengrad 0.6762`). Từng tầng: `T1 31.211`, `T2 32.012`, `T3 32.257`, `T4 31.371 dB`.
-  - **`GPU-QP2 + V5 Hybrid`:** **`575.80s` (`9.60 phút`, `1.007×`)**, `1.184` bước (`588 acc / 4 rej = 0.68%` — rollback giảm `-71%`), `12.771` đốm (`1.33 MB`), **`31.546 dB` PSNR `@1024px`** (`BBox 27.825 dB`, `Alpha-IoU 0.96055`, `Tenengrad 0.6575`). Từng tầng: `T1 30.997`, `T2 31.753`, `T3 31.972`, `T4 31.150 dB`.
-  - **Quan sát kỹ thuật trung thực:** Trên hàm 3DGS không lồi chạy minibatch `b=8`, cả 2 nhánh chạm trần `max_updates_cap` ở cả 4 pha (`rel_delta` dao động `0.2%–13.8%` theo từng minibatch nên không kích hoạt `epsilon_converged` sớm; cần lọc EMA `loss` nếu muốn dừng sớm ổn định hơn), đồng thời `adaptive_densify_and_prune` chỉ nhân đôi 1 lần/pha (`19k→10k→14k`) nên số đốm cuối dừng ở `~13k` thay vì `115k`. Cả 2 đều đạt `~31.5–31.8 dB` (so với `Brush SH3` `280k` đốm `1006.26s` đạt `38.404 dB`).
-- **Trình xem WebGL 2.0 & Kiểm chứng Playwright (`mod_05_build_viewer_and_audit.py`, `glError=0`, `errors=[]`):**
-  - So sánh 50/50 (`133.29 FPS`): `eastern_swordsman_gpu_qp2_v5_vs_baseline_viewer.html` (`1.04 MB`).
-  - Đơn kèm 36 camera 4 tầng (`144 FPS`): `eastern_swordsman_gpu_qp2_v5_hybrid_viewer.html` (`0.57 MB`).
-  - Ảnh kiểm chứng & biểu đồ: `live_dashboard_final.png`, `convergence_curves_ab.png`, `ab_gt_compare_poster.png`, `hybrid_webgl_audit_sheet.png`, báo cáo `ab_comparison_summary.json` & `webgl_audit.json`.
-
----
-
-## 15. Các Vấn Đề Đang Gặp Phải & Chưa Giải Quyết Được (Ghi Nhớ Sau `/compact`)
-
-### Nhóm A — Giai đoạn 2 với 4 ảnh vuông góc (`0°/90°/180°/270°`, 0% AI, `eastern_swordsman_4view_ortho\`)
-1. **Khối giao cắt ảo ("nhân đôi thân/đầu") ở góc chéo `45°/135°/225°/315°`** (`Novel PSNR = 18.51 dB`, `BBox = 14.93 dB`, `Novel Alpha-IoU = 0.7323`):
-   - Trong cảnh nhiều vật thể bất đối xứng (nhân vật ngồi trước bàn dài + cây hoa mai), phép giao Visual Hull 4 góc ngang tạo ra các khối rắn giả nằm trọn bên trong cả 4 mặt nạ alpha (`out_cnt == 0`) nên cả alpha-carve lẫn gọt siêu elip $L_p$ theo từng lát cắt ngang đều không xóa được; kết quả là khi nhìn từ góc chéo thấy bóng đôi chồng lấn.
-   - *Hướng chưa cài:* **Space Carving / Voxel Coloring (Photo-Consistency)** đối chiếu màu RGB giữa 4 ảnh để khoét bỏ các voxel mâu thuẫn màu mạnh + khôi phục độ lõm cổ điển (Rim-Normal / Shape-from-Shading).
-2. **Loang màu lốm đốm & bề mặt thô ở góc nhìn từ đỉnh (`Top-Down +88°`):**
-   - Cả 4 ảnh đầu vào đều chụp ngang `elev = 0°` (0 pixel quan sát trực tiếp các mặt phẳng hướng lên trên), trong khi bộ tối ưu chưa có trọng số tầm nhìn `cos(theta)` hay điều chuẩn làm trơn màu `kNN` riêng cho các đốm có pháp tuyến hướng lên.
-3. **Trôi nhẹ phần dư sau pha Polish cuối:**
-   - Sau phép chiếu liên thông ở bước `144`, pha `24` bước `Conn-1024-Polish` vẫn mở `c_pos = 0.00015` thay vì khóa cứng `c_pos = 0.0`, khiến kết thúc vẫn còn `2` thành phần (`51.900/51.903` trong khối chính, dư `3` đốm tách = `0.006%`), `3.58%` ngoài superellipse (`rho > 1.02`), `11.65%` ngoài `SDF` (`sdf_max = 14.67 mm`).
-4. **Giai đoạn 1 (ước lượng tư thế 4 góc `90°` thực tế không AI):**
-   - Luồng 4 ảnh hiện đang lấy pose chuẩn từ `cameras_meta.json`; `COLMAP SIFT` thất bại ở bước nhảy góc `90°`, và hệ thống chưa có bộ giải bàn xoay/ArUco + Bundle Adjustment khớp silhouette.
-5. **Giới hạn thông tin cố hữu:**
-   - Với đúng 4 ảnh ngang (`elev = 0°`, `r = 6.28 m`, 0% AI), các mặt nhìn từ trên xuống, khe tự che và chi tiết cận cảnh có 0 pixel quan sát nên không thể đạt trần chất lượng như 36 ảnh đa cự ly (`35.72–45.88 dB`).
-
-### Nhóm B — Giai đoạn 3 (ngay cả trên bộ 36 ảnh `eastern_swordsman_multiscale36_dca\`, đang tạm gác để làm ngon GĐ 2 trước)
-1. **Đốm 3DGS từ GĐ 2 không liên tục (2–4 lớp bán trong suốt chồng chéo lệch `5–15 mm`):**
-   - Độ sâu trung vị bị nhảy bậc giữa các góc nhìn kề nhau, làm bề mặt TSDF xuất hiện vết rỗ/lổm nhổm `~5 mm` trên các vùng tối ít vân (gỗ bàn) và viền trong áo choàng.
-2. **Stage 3A neo vị trí `mu0` quá chặt (`mu_pos_weight = 14.0`):**
-   - Đồ thị kNN nối xuyên qua nhiều lớp lệch độ sâu và lực neo lớn giữ nguyên độ phân tán chiều sâu, chưa ép được các đốm dẹt sụp hẳn về một đa tạp 2D liên tục.
-3. **Stage 3B cập nhật đỉnh cục bộ 1-ring Taubin (`~5 mm`):**
-   - Pháp tuyến DCA `N*` đã giảm nhiễu `-95.9%`, nhưng bước tích phân đỉnh lại chỉ làm trơn cục bộ Taubin neo chặt vào đỉnh TSDF thô, nên vẫn để sót gợn sóng trung tần `15–25 mm`.
-4. **Các giải pháp thuần toán học chưa triển khai:**
-   - Depth-Distortion loss + Depth-Normal consistency (kiểu 2DGS) hoặc chạy luân phiên Stage 2 ↔ 3A; Screened Poisson ($\Delta f = \nabla \cdot \vec{N}$) + tích phân đỉnh toàn cục trực tiếp từ `N*` khóa theo nhãn cạnh sắc `z_e`.
-
-### Nhóm C — Vật mẫu đối chứng chưa chạy
-- 2 file PBR `2048×2048` đơn vật thể trong `stage1_ryzen5_output\input_glb_candidates\` (`MaterialsVariantsShoe.glb`, `DamagedHelmet.glb`) đã sẵn sàng để kiểm chứng tách biệt bài toán 4 ảnh đơn vật thể vs đa vật thể.
-
----
-
-## 16. Hạng Mục 16 — Nâng Cấp Toàn Diện Stage 2 v2 (`GPU-QP2 + V5 Secant Hybrid v2` SH2 Full-Batch 36 Góc, `327k` Đốm Mịn `1536×1536`, Hội Tụ Thật `epsilon_converged`) Vượt Bản 36 Ảnh Cũ ✅
-- **Thư mục cô lập riêng (5 Subagent `Pro` + Local HTTP Live Dashboard không popup tại `http://127.0.0.1:8765/`):** `c:\doan\colmap_sift\stage1_ryzen5_output\eastern_swordsman_gpu_qp2_v5_hybrid_v2\`
-- **Khắc phục triệt để các nút thắt bản v1 (`31.55 dB / 575.8s`) và bản nháp `165k` bị bóp trần (`36.87 dB / 86.64% Tenengrad`):**
-  1. Nâng cấp kernel NVRTC `compute_86` (`gpu_qp2_v2_kernels.cu` + `mod_02_nvrtc_sh2_alpha_engine.py`): tích hợp đầy đủ **`SH1 + SH2` (`24` hệ số/đốm)**, màu tuyến tính `dc_rgb = 0.5 + C0 * f_dc` bảo toàn `0.000 dB` roundtrip, đạo hàm giải tích Alpha-Matte chính xác `afp_T = -alpha * T_final / (1 - alpha)`, SSIM 3-conv giải tích (`1.35e-8`), trọng số chồng lấn tia Jensen `k_ray = 6.0`, chuẩn hóa `.mean()` cho `reg_sh`, và **tích lũy tại chỗ `acc_B_pair / acc_grad` trong CUDA** (tiết kiệm `~440 MB` VRAM -> chạy trọn `327k–350k` đốm chỉ hết `3.89–3.95 GB / 6.0 GB` VRAM RTX 3050!).
-  2. **Mở ngưỡng trần hợp lý không bóp tối ưu:**
-     - **Stage 2a** chạy đúng độ phân giải gốc **`1536×1536`**, trần phần cứng `--max-splats 350000` (`2.750` bước, `SH2`, **`247.10s`**), tỉa đốm mờ ma `op < 0.015` (`-0.0056 dB`) còn **`327.362` đốm mịn hữu ích** (`medR = 2.36 mm`, `P90 = 14.81 mm`, đạt sẵn `Tenengrad = 95.46%`).
-     - **Stage 2b** gộp 1 pha thống nhất `P1_QP2_Full36_1536` (36 góc tất định `1536×1536`, `lam = 2.45 → 1.95`, `mb = 2`, `mb_fwd = 4`), trần an toàn **`max_updates = 60`**, đồng bộ kiểm tra hội tụ theo đúng chu kỳ `monitor_every = hold = 6` (`eps = 2.4e-2`/chu kỳ 6 bước = `0.40%`/bước, `min_psnr_db = 37.30`), kết hợp ngoại suy cát tuyến mạnh `V5SecantHybridExtrapolator` (`a = 0.22, gamma_v5 = 0.38`, `KKT <= 1.0e-8`, `0%` rollback).
-- **Kết quả đối chứng công bằng trên 36 góc `@1024px` (`ab_v2_comparison_summary.json`, `beat_old_36_views = True`):**
-  - **Bản 36 ảnh cũ (`old_hardcoded_36`):** `503.74s`, `280.000` đốm (`267k` active), **`35.556 dB`** PSNR, `BBox 33.037 dB`, `Alpha-IoU 0.98855`, **`Tenengrad 94.09%`**.
-  - **Bản Brush 4 tầng (`uniform36_4tier` live viewer):** `1.006.26s`, `280.000` đốm, `38.404 dB`, `Tenengrad 98.35%`.
-  - **`GPU-QP2 v2 Baseline` (`327.362` đốm `SH2`):** tự dừng **`epsilon_converged`** ở **`60` bước** (`247.10s` Stage 2a + `527.72s` Stage 2b = **`774.83s`**, `15 acc / 5 rej = 25%` rollback, VRAM `3.89 GB`), đạt **`37.439 dB` PSNR**, `BBox 33.716 dB`, `SSIM 0.99034`, `Alpha-IoU 0.98801`, `Tenengrad 94.80%`.
-  - 🏆 **`GPU-QP2 + V5 Hybrid v2` (`327.362` đốm `SH2`):** tự dừng sớm **`epsilon_converged`** ngay ở **`24/60` bước** (`247.10s` Stage 2a + **`205.00s` Stage 2b** = **`452.15s`**, **`8 acc / 0 rej = 0%` rollback**, VRAM `3.95 GB`):
-    - **So với `GPU-QP2` gốc:** tăng tốc Stage 2b **`2.574×`** (**tiết kiệm `322.67s` = `-61.1%`**, giảm **`-60.0%` số bước**: `60 → 24`), tổng thời gian nhanh hơn **`1.714×` (`-41.6%`)**, đồng thời **cao hơn `+0.121 dB` PSNR (`37.560` vs `37.439 dB`)** và `SSIM 0.99065` vs `0.99034`.
-    - **So với Bản 36 ảnh cũ (`old_hardcoded_36`):** **nhanh hơn `1.114×` (tiết kiệm `51.59s`: `452.15s` vs `503.74s`)**, **vượt `+2.004 dB` PSNR (`37.560` vs `35.556 dB`)**, **vượt `+0.800 dB` BBox PSNR (`33.837` vs `33.037 dB`)**, **vượt độ nét biên Tenengrad (`94.75%` tổng / `97.06%` tầng giữa vs `94.09%`)**, và **nhanh hơn `2.23×` so với Brush 4 tầng (`1.006.26s`)**!
-    - **Từng tầng `@1024px`:** `T1 (+38°) 37.142 dB`, `T2 (+10°) 37.362 dB` (`Tenengrad 97.06%`), `T3 (-16°) 37.580 dB`, **`T4 (-38° đáy) 38.482 dB`** (`BBox 34.842 dB`, `Alpha-IoU 0.98981`).
-- **3 Trình xem Offline WebGL 2.0 `SH2` đầy đủ `327k` đốm (`max_splats_cap = 350,000`) & Kiểm chứng Playwright Edge (`mod_05_build_v2_viewers_and_audit.py`, `glError=0`, `dashBugs=[]`, `errors=[]`):**
-  - So sánh 50/50 với bản 36 ảnh cũ (căn khớp `Sim(3)` `7.7 mm`, `267k vs 327.3k` đốm): `eastern_swordsman_v2_vs_old36_viewer.html` (`41.27 MB`, `~58 FPS` dual-model).
-  - So sánh 50/50 `v2 Baseline` vs `v2 V5 Hybrid` (`327.3k vs 327.3k` đốm): `eastern_swordsman_v2_hybrid_vs_baseline_viewer.html` (`45.45 MB`, `~58 FPS` dual-model).
-  - Đơn kèm 36 camera 4 tầng (`C00..C35`, `327.3k` đốm): `eastern_swordsman_v2_hybrid_36cams_viewer.html` (`22.79 MB`, **`143.75 FPS`**).
-  - Biểu đồ & poster kiểm định: `convergence_curves_v2.png`, `ab_v2_gt_compare_poster.png`, `v2_webgl_audit_sheet.png`.
-
----
-
-## 17. Hạng Mục 17 — Stage 2 v3 Cô Lập (`GPU-QP2 + V5 + ABPG-g (acc_Breg_prox_grad) + Bregman KL Opacity`) Dùng Trực Tiếp Kết Quả Stage 1 Đa Cự Ly 36 Ảnh ✅
-- **Thư mục cô lập riêng (5 Subagent `Pro` + Live Web Dashboard nội bộ không popup `http://127.0.0.1:8767/`):** `c:\doan\colmap_sift\stage1_ryzen5_output\stage2_v3_bregman_abpg_v5\`
-- **Đầu vào Stage 1 tái sử dụng nguyên vẹn (0s chạy lại COLMAP/DCA-BA):** `stage1_colmap_speedup_bench\stage1b_dca_and_stage2_s3\clean_colmap_scene` (`36/36` RGBA `1536×1536`, `PINHOLE`, `2.352` điểm 3D).
-- **Kiến trúc tối ưu 3 bài báo & sửa lỗi thực nghiệm đã kiểm chứng (`acc_Breg_prox_grad.pdf` + `V5` + `GPU-QP2`):**
-  1. **Hình học Bregman KL nhị phân trên opacity (`gpu_qp2_v3_kernels.cu` + `mod_02_nvrtc_bregman_sh2_engine.py`):** trọng số độ cong Fisher $w_{kl} = \text{clamp}(4 \alpha_i (1 - \alpha_i), 0.25, 1.0)$, bán kính tin cậy co giãn $c_{\text{eff}} = c / \sqrt{w_{kl}}$ trong bộ giải warp FP64 Cholesky Box-QP (`KKT <= 7.98e-9`, sai khác GPU-CPU `1.86e-9`).
-  2. **Thuật toán 4 `ABPG-g` ($\gamma = 2$) + Adaptive Restart O'Donoghue–Candès (`mod_03_abpg_bregman_v5_hybrid.py`):** tách riêng khối hình học không lồi `13D` (`V5` secant-gated + RS) với khối hệ số điều hòa cầu lồi `24D SH2` (`ABPG-g` + Adaptive Gain `G_sh` + secant guard rời rạc + RS), đồng bộ điều khiển damping phi đơn điệu `AbpgNonMonotoneDampingController`.
-  3. **Sửa lỗi IRLS & Majorizer 2× tách khối màu + Streaming `1024px` (`144 MB` VRAM):** bỏ kẹp dưới giả tạo trên `wbar_I / wbar_T` (`eps_c = 0.0040`, `eps_a = 0.0050`), bổ sung `2.0f` Cauchy-Schwarz cho `curv_raw_rgb`, và nâng `max_rad` vùng cận cảnh (`128px @1024px`, parity cận cảnh `59.30 -> 59.92 dB`).
-  4. **Tinh chỉnh Stage 2a Brush (`1280px`, `3.000` bước):** `--aux-loss-time 0.72 --mean-noise-weight 18 --lr-opac 2.2e-2 --lr-scale 1.6e-2 --lr-scale-end 2.2e-3 --lr-rotation 2.0e-3 --lr-coeffs-dc 3.6e-3 --lr-coeffs-sh-scale 10.0 --sh-degree 2 --max-splats 275000` -> hoàn tất **`210.18s`**, đạt sẵn **`36.035 dB`**, `256.709` đốm sau tỉa `op < 0.020`, `op_med = 0.13665`, `rg_p50 = 1.7854 mm`.
-- **Kết quả A/B chính thức `@1024px` trên toàn bộ 36 góc đa cự ly (`ab_v3_comparison_summary.json`, `beat_old_36_views = True`):**
-  - **Bản 36 ảnh cũ (`old_hardcoded_36`):** `503.74s`, `280.000` đốm (`267k` active SH3), `35.556 dB` PSNR (`fullbody_20 = 35.393`, `closeup_16 = 35.759`), `BBox 33.037 dB`, `Alpha-IoU 0.98855`, `Tenengrad 0.9409`, `op_med 0.1004`, `rg_p50 1.790 mm`.
-  - **`v3 Baseline` (`GPU-QP2`, tắt V5/ABPG/Bregman):** `264.35s` (`210.18s` Stage 2a + `54.17s` Stage 2b, tự dừng `epsilon_converged` ở `12/48` bước, `4 acc / 0 rej`, VRAM `3.32 GB`), `256.709` đốm `SH2`, **`36.606 dB`** PSNR, `BBox 34.087 dB`, `SSIM 0.98082`, `Alpha-IoU 0.99014`, `Tenengrad 0.8665`.
-  - 🏆 **`v3 Hybrid (Bregman + ABPG-g + V5)`:** **`318.25s`** (`210.18s` Stage 2a + `108.07s` Stage 2b, tự dừng thật `epsilon_converged` ở `24/48` bước với `rel_delta_ema = 0.00288 <= 0.016`, `6 acc / 2 rej`, VRAM `3.41 GB`), `256.709` đốm `SH2`:
-    - **So với Bản 36 ảnh cũ:** **nhanh hơn `1.583×` (tiết kiệm `185.49s` = `-36.8%`)**, **vượt `+1.324 dB` PSNR (`36.880` vs `35.556 dB`)**, **vượt `+1.324 dB` BBox PSNR (`34.361` vs `33.037 dB`)**, **`Alpha-IoU = 0.99033`** (vs `0.98855`), **`op_med = 0.13651`**, **`rg_p50 = 1.7816 mm`**, **`SSIM = 0.98170`**.
-    - **So với `v3 Baseline`:** cùng điểm mốc `264.1s` (`12` bước) đã cao hơn (`37.025` vs `36.896 dB` monitor), đi tiếp tới hội tụ sâu hơn đạt **`+0.274 dB` PSNR (`36.880` vs `36.606 dB`)**, `fullbody_20 = 37.279 dB`, `closeup_16 = 36.381 dB`, `back_views = 37.056 dB`.
-    - **Theo 4 nhóm góc `@1024px`:** `full_mid = 37.335 dB`, `full_low_hi = 37.195 dB`, `close_face = 37.104 dB`, `close_plum_table = 35.659 dB`.
-- **3 Trình xem WebGL 2.0 `SH2` Offline & Kiểm định Playwright Edge (`mod_05_build_v3_viewers_and_audit.py`, `glError=0`, `errors=[]`, `dashBugs=[]`, căn khớp identity `0.000 mm`):**
-  - Split 50/50 `v3 Hybrid vs Bản 36 Ảnh Cũ`: `eastern_swordsman_v3_vs_old36_viewer.html` (`36.38 MB`, **`81.01 FPS`**).
-  - Split 50/50 `v3 Hybrid vs v3 Baseline`: `eastern_swordsman_v3_hybrid_vs_baseline_viewer.html` (`35.66 MB`, **`84.73 FPS`**).
-  - Đơn kèm 36 camera đa cự ly: `eastern_swordsman_v3_hybrid_36cams_viewer.html` (`17.90 MB`, **`143.75 FPS`**).
-  - Hình ảnh kiểm định: `v3_front_back_closeup_compare.png`, `convergence_curves_v3.png`, `ab_v3_gt_compare_poster.png`, `v3_webgl_audit_sheet.png`.
-- **Ghi chú trung thực về `Tenengrad` & hướng mở rộng tùy chọn:** `v3 Hybrid` đạt `Tenengrad = 0.8724` (vs `old_hardcoded_36 = 0.9409` do Stage 2a chạy `1280px`, Stage 2b chạy `1024px`, trong khi bản cũ có gai/răng cưa viền làm tăng Sobel nhân tạo). Nếu sau này cần đẩy `Tenengrad >= 0.94`, có thể bật thêm pha tùy chọn `P2_Polish_1536` (`6` bước `@1536px`, `+35–45s`, tổng `~355–365s`).
-- **Trạng thái phiên & Tiến trình nền (2026-11-29 08:00):** Toàn bộ 3 server HTTP nền (cổng `8765` v2 dashboard, `8766` static output server, `8767` v3 dashboard) đã được tắt sạch để giải phóng RAM/cổng; GPU VRAM = `0 MB`; Giai đoạn 3 vẫn đang tạm gác theo yêu cầu người dùng. Khi cần mở lại dashboard/viewer, chạy lại một trong các lệnh `--serve-only` (v2/v3) hoặc `python -m http.server 8766 --bind 127.0.0.1 --directory "c:\doan\colmap_sift\stage1_ryzen5_output"`.
-
----
-
-## 18. Hạng Mục 18 — Pipeline Tái Tạo Modular 100% Tổng Quát (0% Hard-Code Theo Cảnh), Tách Vật Thể 3D & Xuất Lưới Chuẩn Meshy Trên Sketchfab `Lowpoly City` (Hoàn Tất Stage 0 & Stage 1 ✅)
-- **Mô hình đích & Thư mục cô lập riêng:**
-  - Sketchfab `Lowpoly City` (`https://sketchfab.com/3d-models/lowpoly-city-605a0998c55c47fc932821611c6a09f3`, `201.5k` tris, `105k` verts, `0` animation, CC-BY 4.0).
-  - Thư mục dự án: `c:\doan\colmap_sift\stage1_ryzen5_output\lowpoly_city_modular_pipeline\` (`CPP_Stochastic_DCA\` giữ nguyên vẹn tuyệt đối).
-- **Stage 0 — Đã Hoàn Tất 100% (Chụp 56 Ảnh `1536×1536` RGBA Chống Che Khuất + Chụp Bù 6 Góc Dưới Tầng Mây + Kiểm Định & HTML Inspector) ✅:**
-  - **Hiệu chuẩn hình học tự động tách tầng mây (`mod_01_city_camera_plan.py`):** `fov_deg = 45.0°`, `base_az_rad = 2.3054` (`132.09°`), `full_target = [-181.8662, -431.3200, 1542.8310]`, `full_radius = 20274.0108`, `deck_target = [-181.8662, -431.3200, 2538.4261]`, `island_radius = 7205.8992`, `closeup_radius = 9511.7870`, `q_off = 2450.0057`.
-  - **Chụp ban đầu (`00_capture_lowpoly_city_56.py`, `338.6s`) + Chụp bù 6 góc cận dưới tầng mây (`00b_recapture_6_cloud_clear.py`, `61.9s`):**
-    - Probe nhanh `256×256` ở góc nâng thấp `+19°..+21.5°` và chụp lại đúng 6 góc `view_037, 042, 046, 047, 048, 055`, kéo tỷ lệ mây tiền cảnh từ `7.8%–15.1%` xuống còn **`0.29%–0.60%`**:
-      - `view_037` (`quad_NE`): `el+50/az115` → `el+19/az139`, mây `8.61% → 0.29%`, fg `64.33%`
-      - `view_042` (`quad_NW`): `el+34/az225` → `el+19/az211`, mây `7.90% → 0.33%`, fg `63.41%`
-      - `view_046` (`quad_SW`): `el+34/az245` → `el+19/az221`, mây `10.37% → 0.60%`, fg `60.91%`
-      - `view_047` (`quad_SW`): `el+50/az335` → `el+21.5/az335`, mây `7.80% → 0.47%`, fg `64.25%`
-      - `view_048` (`quad_SE`): `el+34/az10` → `el+19/az346`, mây `15.09% → 0.41%`, fg `60.50%`
-      - `view_055` (`center`): `el+56/az270` → `el+21.5/az246`, mây `8.45% → 0.39%`, fg `73.27%`
-    - Đã xóa sạch 6 file PNG cũ: `capture_1536\images\` chứa đúng `56` ảnh `1536×1536` RGBA, đồng bộ cả `capture_1536\cameras_meta.json` và `gt_eval\cameras_meta.json`.
-    - Giữ lại có chủ đích 5 góc cận dính mây nhẹ (`view_041` 6.58%, `view_052` 5.33%, `view_036` 4.77%, `view_051` 3.81%, `view_053` 3.57%) để bảo toàn góc cao `+34°..+56°` nhìn sâu vào hẻm/bãi xe và giữ dữ liệu 3D đám mây (sẽ mask mây khi chạy SIFT ở Stage 1–2).
-  - **Kiểm định phủ góc & che khuất (`mod_02_audit_coverage_occlusion.py`, `capture_audit_report.json` = PASSED):** `56/56` PNG RGBA hợp lệ, `clipped_full_views = 0`, `100.0%` điểm mặt đảo (`1.201` điểm) có `>= 1` góc cận & đủ `4` góc phần tư la bàn; `total_views` min `32` / mean `40.8` / max `50`; `closeup_views` min `2` / mean `10.8` / max `20`; `elev_span_mean = 68.9°`; `pixel_density_boost_mean = 2.90×` (peak `4.51×`).
-  - **Trình xem kiểm định Offline (`lowpoly_city_capture_inspector.html`, Playwright Edge QA PASSED):** `0` lỗi JS, `56/56` ảnh tải sạch; các contact sheet `preview_full_overview_36.png`, `preview_closeup_20.png`, `preview_all_56.png`, `coverage_and_camera_rig_report.png`, `qa_inspector_screenshot.png` đã lưu đủ; toàn bộ HTTP server tạm đã tắt, GPU VRAM = `0 MB`.
-
-- **Stage 1 — Đã Hoàn Tất 100% (Phát Hiện & Phân Đoạn 2D Prompt-Free Tổng Quát 0% Hard-Code + Cắt Ô Zoom `2×2` + Audit & Trình Xem QA) ✅:**
-  - **Thư mục đầu ra Stage 1:** `c:\doan\colmap_sift\stage1_ryzen5_output\lowpoly_city_modular_pipeline\stage1_detect\`
-  - **4 Module chuẩn hóa (`mod_s1_01` – `mod_s1_03` + `01_stage1_yoloe_tiled_detect.py`):**
-    - `mod_s1_01_tiling_fusion.py`: Cắt ô phóng to `2×2` bám vùng tiền cảnh (overlap `20%`), hợp nhất mặt nạ đa tỷ lệ không để khối lớn nuốt vật thể nhỏ, tạo bản đồ ưu tiên tổng quát `{0, 100, 160, 255}` (không phụ thuộc tên lớp), nén bitmask `.npz` (`7/7` `--self-test` PASSED).
-    - `01_stage1_yoloe_tiled_detect.py`: Chạy chế độ **Prompt-Free 100%** (tùy chọn `--prompts` mở rộng sau nếu muốn). *Ghi nhận thực nghiệm quan trọng:* `yoloe-26s-seg-pf.pt` trong `ultralytics 8.4.90` bị lỗi `Half != float` ở `process_mask_native` khi bật FP16 và ở FP32 sinh nhiễu `score = 1.00` kèm nhãn sai (`swab=3695`, `razor blade=753`, `remove=660`), nên đã loại bỏ và chuẩn hóa sang **`yoloe-11s-seg-pf.pt`** (FP32, `conf=0.15`, `iou=0.55`, `imgsz=640`).
-    - **Kết quả chạy thực tế trên 56 ảnh `1536×1536` (`stage1_summary.json`):** Tổng **`85.77s`** (`1.53s/góc`), đỉnh VRAM **`1.77 GB` (`1768.76 MB`)**, tổng **`2.027` instance (`36.20/góc`)** gồm `815` từ `global/both` và **`+1.212` `tile_only` (`+148.71%` Zoom-Tile Gain)**; riêng vật thể nhỏ (`small`, `< 1.5%` tiền cảnh) tăng **`+865` (`529 → 1.394`, `+163.52%`)**, `medium = 471`, `large = 162`, `314` lớp ngữ nghĩa Prompt-Free tự phát hiện.
-    - **Kiểm định chất lượng (`mod_s1_02_audit_stage1.py`, `stage1_audit_report.json`):** **`passed = True`**, `56/56` ảnh đầy đủ, **`alpha_leak_pixels = 0`**, `oob_or_invalid_boxes = 0`, `area_mismatch_count = 0`; độ phủ tiền cảnh trung bình `97.36%` (36 góc toàn cảnh) và `90.15%` (20 góc cận).
-    - **Trình xem & Playwright Edge QA (`mod_s1_03_build_stage1_viewer.py`, `stage1_detection_inspector.html`, `qa_stage1_inspector_screenshot.png`, `qa_stage1_modal_screenshot.png`):** `0` lỗi console/pageerror/network, `56/56` ảnh tải sạch, `2027/2027` bbox tương tác, `21` chip lọc động theo dữ liệu, kính lúp `2×` & chuyển 3 lớp ảnh (`Overlay / Original RGBA / Priority Map`) hoạt động chuẩn; HTTP server cổng `8788` đã tắt sạch, GPU VRAM = `0 MB`.
-    - *Nhận xét trung thực chuyển tiếp Stage 2–4:* Ranh giới hình học mặt nạ rất sát các công trình, xe nhỏ trong hẻm/bãi xe và đám mây; do ảnh đầu vào là mô hình *low-poly* phẳng màu nên nhãn chữ Prompt-Free 4.585 lớp còn mang tính ước lượng hình dạng (`chair/cube` cho xe nhỏ, `dollhouse/pulpit/information desk` cho nhà, `umbrella/moon` cho mây) và đôi lúc xuất hiện mask bao toàn đảo `>94%`. Vì vậy Stage 2 sẽ chạy **thuần hình học** (không lọc/xóa lớp theo tên), và Stage 4 sẽ dùng **hình học `3D-First`** để tách vật thể độc lập trước khi bỏ phiếu nhãn.
-  - **Nâng cấp Stage 1 v2 (`FastSAM-s.pt` Class-Agnostic 6 Khung + Khử Mép Ô + Lọc Mask Toàn Cảnh `<= 45%`) ✅:**
-    - **Thư mục đầu ra riêng (bảo toàn v1):** `c:\doan\colmap_sift\stage1_ryzen5_output\lowpoly_city_modular_pipeline\stage1_detect_v2_fastsam\` (`01b_stage1_fastsam_6crop.py`, `02_compare_v1_yoloe_vs_v2_fastsam.py`).
-    - Mở rộng `mod_s1_01_tiling_fusion.py` (`8/8` `--self-test` PASSED): thêm `include_center_tile=True` (`1 global + 4 ô góc + 1 ô trung tâm = 6 khung`), lọc bỏ mask `area_frac > 0.45`, và `drop_unrelieved_seam_cuts=True` xóa mảnh bị cắt dọc biên ô nội bộ.
-    - **Kết quả A/B chính thức trên 56 ảnh (`v1_vs_v2_metrics.json`, `stage1_audit_report.json` = PASSED):**
-      - `FastSAM-s.pt` chạy `395.16s` (`7.06s/góc`, đỉnh VRAM `3.55 GB`), phát hiện **`27.620` instance (`493.2/góc`, gấp `13.63×` bản v1)**, riêng vật thể nhỏ tăng **`19.42×` (`1.394 → 27.068`)**, Zoom-Tile Gain **`+205.09%`** (`+213.76%` trên vật thể nhỏ), **`alpha_leak_pixels = 0`**, **`0/56` mask trùm toàn cảnh (>45%)** (xóa sạch `55` blob của v1), biên cắt ô dọc giữa tâm giảm từ `20.16% → 12.58%` (cực đại `45.57% → 28.06%`).
-      - Soi trực quan trên `stage1_v1_vs_v2_compare_poster.png` & `priority_maps/view_052.png`: bắt trọn gần như 100% ô tô bãi đỗ/đường phố, xe buýt vàng, từng tòa nhà, toàn bộ cây viền đảo & đám mây; vết cắt dọc giữa `view_052` biến mất hoàn toàn. Trình xem HTML `stage1_detect_v2_fastsam\stage1_detection_inspector.html` vượt qua Playwright Edge QA (`0` lỗi, `56/56` ảnh tải đủ, cổng `8789` đóng sạch, GPU VRAM = `0 MiB`).
-
-- **Kiến Trúc & Kế Hoạch Tổng Quát 0% Hard-Code Triển Khai Tiếp (Stage 2 → Stage 5):**
-  - **Nguyên tắc cốt lõi:**
-    1. **`3D-First` Object Separation (Tổng quát mọi cảnh):** Không ghép đối tượng đa góc bằng ngoại hình 2D và không hard-code độ cao/tên lớp theo cảnh thành phố. Stage 4 tự tìm **bề mặt đỡ liên thông lớn nhất** (*Dominant Support Surface*: mặt đường, mặt bàn, sàn nhà — tự bỏ qua nếu không có đế phẳng), chạy **`3D Connected Components`** tách mọi cụm 3D rời nhau, sau đó chiếu 3D→2D qua `NVRTC Z-buffer` để bỏ phiếu nhãn và dùng `Multi-View Co-Mask Affinity` để chẻ vật thể chạm sát nhau.
-    2. **Thuật toán Vector hóa `O(1)` theo số vật thể:** 1 lưới voxel Visual Hull GPU, 1 trường 3DGS, 1 lượt render depth NVRTC, 1 lượt TSDF + DCA + Marching Cubes, 1 lượt `xatlas` + nướng 1 Shared 4K Texture Atlas; cắt sub-mesh từng vật thể trong vài mili-giây.
-  - **Stage 2 (`02_stage2_colmap_dca_blind.py`):** Chạy mù **thuần hình học** `COLMAP 4.2.1` CUDA (dùng mặt nạ tiền cảnh `alpha > 0` hoặc toàn ảnh, `.pgm` ROI, `first_octave=0`, `--Mapper.ba_min_num_residuals_for_cpu_multi_threading 2000`, `ba_global_max_num_iterations=35`) + `stochastic_dca_ryzen5.exe --full-reuse --no-warmup` (hàm Cauchy tự kháng ngoại lai, **không xóa mây/vật thể**) → đối chiếu `gt_eval\cameras_meta.json` (`56/56`, `fx_err < 0.5%`, `rot_mean < 0.1°`) + đóng gói `clean_colmap_scene\`.
-  - **Stage 3 (`03_stage3_coarse_init_and_3dgs_v3.py`):**
-    - *3a:* Khớp bề mặt đỡ chính (nếu có) + dựng Visual Hull GPU 1 lượt (`256×256×96`) qua 56 alpha mask + tăng mật độ điểm thô thích ứng theo `priority_maps/` cho các cụm/instance kích thước nhỏ (`small`, `< 1.5%` khung hình, **không phân biệt tên lớp**).
-    - *3b:* `Brush` warm-start (`1280px`, `SH2`, `--max-splats 280000`, `--match-alpha-weight 0.25`) + Stage 2 v3 CUDA NVRTC (`GPU-QP2 + V5 + ABPG-g + Bregman KL`) kèm điều chuẩn độ phẳng bề mặt → `city_v3_hybrid.ply` (mục tiêu `>= 36 dB`, VRAM `<= 3.8 GB`).
-  - **Stage 4 (`04_stage4_3d_object_separation.py`):** NVRTC kết xuất 56 bản đồ độ sâu trung vị (`~2.5s`), tự tách khối đế đỡ chính (Dominant Support Surface) + chạy `3D Connected Components` tách mọi vật thể rời trong 3D, bỏ phiếu nhãn 3D→2D qua Z-buffer từ `masks_2d/*.npz` (lọc bỏ mask toàn cảnh `area_frac > 0.50`) và chẻ cụm chạm nhau bằng Co-Mask Affinity → `city_segmented_splats.npz`, `objects_manifest.json`, `objects\splats\<obj_id>.splat`, `segmentation_3d_audit.png`.
-  - **Stage 5 (`05_stage5_dca_mesh_quad_viewer.py`):** Tinh chỉnh giữ cạnh sắc Bài báo 3 DCA + TSDF/Marching Cubes GPU 1 lượt (`cuBLAS torch.bmm`, `tile=24, chunk=512`), truyền `object_id` sang tam giác, đóng nắp đáy phẳng tại bề mặt tiếp xúc cho vật thể tách rời, nén Planar-Aware QEM (`pyfqmr`, khóa cạnh sắc $z_e$, còn `~30k–65k` tris toàn cảnh), `xatlas` UV 1 lượt + Shared 4K `sRGB` Texture Atlas, và gộp tam giác đồng phẳng sang tứ giác (Quad-Dominant `.obj`) → xuất `lowpoly_city_modular.glb` (multi-node), `lowpoly_city_quad.obj`, thư mục riêng `objects\glb\` & `objects\obj_quad\`, và trình xem WebGL 2.0 Offline `lowpoly_city_interactive_viewer.html` (chuyển `3DGS ↔ Mesh .glb ↔ Wireframe`, **bộ lọc danh mục động sinh từ `objects_manifest.json`**, bấm chọn từng vật thể cô lập xoay 360°), kiểm chứng bằng Playwright Edge (`0` lỗi).
-
----
-
-## 19. Hạng Mục 19 — YOLO-Guided Part-Aware 3D Point Cloud & Full Pure-DCA 3DGS (Bài Báo 2, 0% Brush) Trên Eastern Female Swordsman (HOÀN TẤT TRỌN BỘ 5 GIAI ĐOẠN ✅)
-- **Thư mục làm việc cô lập & Dữ liệu đầu vào:**
-  - Thư mục cô lập riêng: `c:\doan\colmap_sift\stage1_ryzen5_output\eastern_swordsman_yolo_dca_3dgs\` (tuyệt đối không sửa `CPP_Stochastic_DCA\` và không sửa `stage2_v3_bregman_abpg_v5\`).
-  - Tái sử dụng 36 ảnh `1536×1536` RGBA + camera/sparse COLMAP+DCA-BA (`1,178` điểm 3D) từ `eastern_swordsman_uniform36_4tier\`.
-- **GĐ1 v1.2 (Đã đóng băng làm mốc đối chiếu trong `stage1_yolo\`):**
-  - Single-model Text-Prompted `YOLOE` (`yoloe-11s-seg.pt 26.52 MB` + `MobileCLIPTS 573 MB`), `6/6 QA PASS`, `48.07s`, Peak VRAM `1,228 MB`, `92.29%` Cross-View, tách 4 phần (`person`, `sword`, `table`, `tree`).
-- **GĐ1 + GĐ2 Hợp Nhất — Kiến Trúc Tổng Quát 3D-First (0% CLIP, 0% Hard-Code/Prompt, ĐÃ HOÀN TẤT ✅):**
-  - **Thư mục & 6 module (`general_3d_decomp\`):** `mod_g01_photo_consistent_surface.py`, `mod_g02_pluggable_yolo_backends.py`, `mod_g03_general_3d_grouping.py`, `mod_g04_pointcloud_and_reproj.py`, `mod_g05_compare_visuals_and_viewer.py`, `01b_run_general_3d_decomp_benchmark.py`.
-  - **Bề mặt 3D dùng chung (`8.69s`, Peak VRAM `581.5 MB`):** Visual Hull `192³` (`35/36` hits khoét sạch gầm bàn) → 2 pass GPU Photo-Consistency Space Carving (`3,209` voxel lõm bị gọt) → loại hốc kín trong ruột (`vis == 0`) còn `64,802` voxel bề mặt (`voxel_size = 1.036 cm`), `5,796` 3D Supervoxel (`18,554` cạnh) → lấy mẫu RGB trung vị trực tiếp `1536×1536` (`3.18s`) + trộn `940` điểm SIFT → **`65,742` điểm 3D thô** (`part_init_pointcloud.npz` & `.ply`).
-  - **Benchmark 3 backend Ultralytics 0-CLIP (`59.80s` tổng, `FG Coverage = 100%`, `BG Leak = 0.000%`, khắc phục sạch mọi lỗ hổng của v1.2):**
-    - **`yolo11n-seg.pt` (`5.90 MB`, `0 MB CLIP` — NGƯỜI DÙNG ĐÃ CHỌN LÀM ĐẦU VÀO GĐ3+):** `6.59s` (`5.46 FPS`, `62.1 MB` VRAM), `3.89s` gom cụm, **`2` khối sạch** (`Obj_1 person: 54.23% / 35,862 pts`, `Obj_2 bench: 45.77% / 29,880 pts`), **`99.97%` Cross-View**.
-    - `FastSAM-s.pt` (`22.75 MB`, `0 MB CLIP`): `3.21s` (`11.23 FPS`, `121.4 MB` VRAM), `7` khối sạch, `99.51%` Cross-View.
-    - `yoloe-11s-seg-pf.pt` (`26.65 MB`, `0 MB CLIP`): `3.24s` (`11.12 FPS`, `187.9 MB` VRAM), `9` khối, `99.45%` Cross-View.
-  - **Đầu ra & Viewer (`general_3d_decomp\outputs\eastern_swordsman\`):** `yolo11n-seg\part_init_pointcloud.npz` (khóa cho GĐ3+), `benchmark_summary.json`, `general_3d_decomp_viewer.html` (WebGL 2.0 Explode Viewer, `node --check` PASS, Playwright Edge `0` lỗi, `124–144 FPS`).
-- **GĐ3 — Pha 1 DCA Bài Báo 2 (`GPU-QP2 + Bregman KL + V5`, `0% Brush`, ĐÃ HOÀN TẤT ✅):**
-  - **Thư mục & 5 module (`stage3_dca_phase1\`):** `mod_s3_01_init_loader.py`, `mod_s3_02_part_morton_and_reg.py` (CPU finite-diff self-test `rel_err = 1.105e-11`), `mod_s3_03_dca_phase1_solver.py`, `mod_s3_04_visuals_and_viewer.py`, `03_run_stage3_dca_phase1.py`.
-  - **Cơ chế Pha 1:** Giữ nguyên đúng `65,742` điểm từ `yolo11n-seg`, tắt `SH` (`use_sh=False`), khóa dạng cầu gần đẳng hướng (`AR <= 1.60 → 1.80`), dùng `FastGpuQP2BregmanSh2Engine` (CUDA NVRTC) + `Part-Aware Morton Pairing` (`cross_part_pairs = 0`, `10,813` cặp `person` + `9,636` cặp `bench`) + `PartKnnStructureRegularizer` (`k=6`, `w_lap=20.0`, `w_anc=2.0`) + `Bregman KL Opacity` + `V5` chạy `18` bước `P1A @768px` + `18` bước `P1B @1024px`.
-  - **Kết quả đo định lượng 36 góc `@1024px` (Trước Step 0 → Sau Step 36, `stage3_phase1_report.json`):**
-    - `Objective Loss`: `0.05315 → 0.01634` (`-69.3%`, giảm `3.25×`).
-    - `Full PSNR`: `21.437 → 30.339 dB` (**`+8.902 dB`**, RMSE giảm `2.79×` từ `0.08475 → 0.03041`).
-    - `BBox-PSNR`: `17.763 → 26.621 dB` (**`+8.858 dB`**, RMSE giảm `2.77×` từ `0.12937 → 0.04666`).
-    - `SSIM`: `0.8520 → 0.9455` (`1 - SSIM` giảm `2.71×`); `Alpha-IoU`: `0.8442 → 0.9734` (`1 - IoU` giảm `5.86×`).
-    - `Tenengrad ratio vs GT`: `0.2310 → 0.6017` (`2.60×` sắc nét hơn); 4 tầng góc `T1/T2/T3/T4`: `30.53 / 30.26 / 30.24 / 30.41 dB`.
-    - `Xê dịch 3D` $\|\Delta\mu_i\|$: trung bình `40.83 mm`, trung vị `32.52 mm`, p90 `83.66 mm`, max `252.93 mm` (`Obj_1 person`: `40.18 mm`; `Obj_2 bench`: `41.60 mm`).
-    - `Độ chuẩn tối ưu & hiệu năng`: `36/36` bước chấp nhận (`0` loại, `17` V5), **`Max KKT = 1.00e-08`**, **`cross_part_pairs = 0`**, thời gian giải **`70.92s`** (`89.17s` tổng), Peak VRAM **`1,907.6 MB / 6.0 GB`**.
-    - `Chẩn đoán hình học cuối Pha 1`: `rg_p50` co từ `8.91 → 3.19 mm`; có `10,219` đốm trong suốt (`op < 0.05`, chiếm `15.5%`, gồm `6,133` điểm tối) tạo lấm tấm khi hiển thị dạng điểm đặc ở viewer — sẽ bị cắt bỏ sạch ngay đầu GĐ4 (`prune`).
-  - **Đầu ra chính (`stage3_dca_phase1\outputs\yolo11n_seg_phase1\`):** `stage3_phase1_adjusted.npz` (checkpoint khóa đầu vào cho GĐ4), `stage3_phase1_adjusted.ply`, `stage3_phase1_report.json`, `stage3_before_after_point_adjust.png`, `stage3_convergence_and_displacement.png`, `stage3_3d_displacement_heatmap_preview.png`, `stage3_phase1_morph_viewer.html` (`node --check` PASS, Playwright Edge `0` lỗi, `142 FPS`).
-- **GĐ4 — Pha 2 Full Pure-DCA 3DGS (`0% Brush`, `SH2`, ĐÃ HOÀN TẤT ✅):**
-  - **Thư mục & 4 module (`stage4_dca_phase2\`):** `mod_s4_01_part_densify_and_loader.py` (CPU self-test PASS), `mod_s4_02_dca_phase2_full_solver.py`, `mod_s4_03_visuals_and_audit.py`, `04_run_stage4_dca_phase2.py`.
-  - **Cơ chế Pha 2 (100% Pure-DCA, 0% Brush):** Nạp `stage3_phase1_adjusted.npz` (`65,742` điểm) → cắt tỉa đốm chết đầu pha (`op < 0.04`: `65,742 → 56,918` đốm sạch: `31,300` person + `25,618` bench) → mở khóa toàn bộ `13D` Gaussian dị hướng (`AR <= 5.0`) + `24D SH2` (`use_sh=True`) + `GPU-QP2 + Bregman KL Opacity + V5 + ABPG-g (gamma=2)` trên đủ 36 góc `@1024px` theo 3 pha kế tiếp (`P2A 24u: 56.9k → 115k`, `P2B 30u: 115k → 185k`, `P2C 36u polish: 185k`) với **`densify_and_prune_part_aware`** kế thừa `instance_id` cho mọi đốm con (`Obj_1 person: 104,614`, `Obj_2 bench: 80,386`, `8` lần refresh Morton, **`cross_part_pairs = 0`**).
-  - **Kết quả đo định lượng 36 góc `@1024px` (`stage4_phase2_report.json`):**
-    - **Full PSNR:** `21.437 (Init) → 30.339 (Pha 1) → 38.283 dB (Pha 2)` (**`+16.846 dB`** so với Init PC, **`+7.944 dB`** so với Pha 1).
-    - **BBox-PSNR:** `17.763 → 26.621 → 34.566 dB` (`+16.803 dB`) · **SSIM:** `0.8520 → 0.9455 → 0.98576` · **Alpha-IoU:** `0.8442 → 0.9734 → 0.97985` · **Tenengrad ratio vs GT:** `23.10% → 60.17% → 85.99%`.
-    - **Theo 4 tầng góc (`T1/T2/T3/T4`):** `38.518 / 37.924 / 37.978 / 39.198 dB` (góc đáy `T4 -38°` đạt `39.20 dB`, `BBox 35.56 dB`).
-    - **So sánh đối chuẩn (Head-to-Head):**
-      - Vượt **Pure-DCA v1 (`31.546 dB / 575.8s`, `13k` đốm, `0% Brush`)**: **`+6.737 dB`** và nhanh hơn `1.29×` (`445.79s` vs `575.80s`).
-      - Vượt **Stage 2 v3 Hybrid (`36.880 dB / 318.25s`, có Brush)**: **`+1.403 dB`** dù hoàn toàn **0% Brush**!
-      - Tiệm cận sát **Brush 4400 SH3 trên `uniform36` (`38.404 dB / 1006.26s`, `280k` đốm)** chỉ kém `0.121 dB`, trong khi nhanh hơn **`2.26×`**, dùng ít hơn **`1.51×`** số đốm (`185k` vs `280k`), **0% Brush**, và bảo toàn hoàn toàn nhãn khối 3D YOLO (`cross_part_pairs = 0`).
-    - **Độ chuẩn tối ưu & phần cứng:** `90` cập nhật (`26/30` nhóm chấp nhận), **`Max KKT = 1.00e-08`**, **`cross_part_pairs = 0`**, `op_med = 0.350`, `rg_p50 = 3.39 mm`, thời gian giải **`445.79s`** (`466.09s` wall gồm eval + poster), Peak VRAM **`2,757.9 MB / 6.0 GB`**.
-  - **Đầu ra chính (`stage4_dca_phase2\outputs\yolo11n_seg_phase2\`):** `stage4_pure_dca_3dgs.ply`, `stage4_pure_dca_3dgs.splat`, `stage4_pure_dca_3dgs.npz`, `stage4_phase2_report.json`, `stage4_progression_poster.png` (6×5 tight-crop, đã soi trực quan), `stage4_convergence_and_benchmark.png` (2×2 biểu đồ hội tụ & đối chuẩn, đã soi trực quan).
-- **GĐ5 — Trình Xem WebGL 2.0 Offline Hợp Nhất 3 Giai Đoạn & Kiểm Định QA (`stage5_3stage_viewer\`, ĐÃ HOÀN TẤT ✅):**
-  - **3 module:** `mod_s5_01_pack_3stages.py` (CPU self-test PASS, sai số FP16 micro-splat `0.029%`), `mod_s5_02_webgl2_3stage_html.py`, `05_build_stage5_3stage_viewer.py`.
-  - **Đầu ra (`stage5_3stage_viewer\outputs\yolo11n_seg_3stage\`):** `stage5_3stage_unified_viewer.html` (`18.08 MB` tự chứa offline, `65,742 / 61,565 / 184,944` đốm, chuẩn `#version 300 es`, đủ `precision highp float/int`, 0 `bitfieldExtract`, `cov_scale` thích ứng, SH2 đầy đủ, rèm kéo 50/50 3 giai đoạn, bật/tắt cô lập từng khối `Obj_1 person` / `Obj_2 bench`, 36 camera frustums, 6 góc preset, bảng thông số & thời gian full pipeline).
-  - **Kiểm định QA (`stage5_viewer_qa_report.json`, `qa_stage5_3stage_viewer_sheet.png`):** `node --check` PASS, Playwright Edge headless **`passed = True`**, **`console_errors = 0`**, **`page_errors = 0`**, **`gl_error = 0`**, **`110.1 FPS`** (đơn Pha 2: `115.6 FPS`, split 50/50: `106.2–112.5 FPS`, cô lập `Obj_1 person`: `143.9 FPS`), thời gian đóng gói viewer `2.10s`, QA `8.69s` (tổng GĐ5 `11.09s`), GPU VRAM trả về `0 MiB`.
-- **Tổng Thời Gian Chạy Full Pipeline (`0% Brush`, từ 36 ảnh `1536×1536` đến Trình Xem WebGL 2.0 3 Giai Đoạn):**
-  - **Lõi tính toán (Compute Core — không tính thời gian vẽ poster/QA):** `13.94s` (GĐ0 COLMAP+DCA-BA) + `26.16s` (GĐ1-2 YOLO11n-seg + 3D Carving + Supervoxel) + `70.92s` (GĐ3 Pha 1 DCA) + `445.79s` (GĐ4 Pha 2 Full Pure-DCA 3DGS) + `2.10s` (GĐ5 đóng gói HTML Viewer) = **`558.91s` (`9 phút 18.9 giây`)**.
-  - **Toàn trình End-to-End (gồm mọi poster đối chứng, xuất tệp trung gian & Playwright QA):** `13.94s` + `26.16s` + `89.17s` + `466.09s` + `11.09s` = **`606.45s` (`10 phút 06.5 giây`)** — nhanh hơn `1.68×` so với riêng Brush 4400 (`1006.26s`, chưa tính COLMAP/viewer) trong khi đạt `38.283 dB` (`0% Brush`) và có đầy đủ phân tách khối 3D từ YOLO11n-seg!
-
----
-
-## 20. Hạng Mục 20 — Phương Án B (Hybrid Zoom 1536px + Fast Brush Split/Clone/Prune + Paper V5/GPU-QP2/ABPG-g/Bregman + 3D-First Micro-Splat Parts + Unclipped WebGL 2.0) (HOÀN TẤT ✅)
-- **Thư mục làm việc cô lập mới:** `c:\doan\colmap_sift\stage1_ryzen5_output\eastern_swordsman_planB_v5_1536_parts\` (tuyệt đối không sửa mã gốc `CPP_Stochastic_DCA\`, `stage2_v3_bregman_abpg_v5\`, hay `eastern_swordsman_yolo_dca_3dgs\`).
-- **Xây dựng song song bởi 5 Subagent (`Model = pro`):**
-  - Thời gian viết & kiểm thử CPU song song 5 module (`mod_b01`..`mod_b05` + `run_planB_full_pipeline.py`): **`684.0s`** (`0` xung đột file, `run_planB_full_pipeline.py --dry-run-check` → `ALL 5 MODULES PASS`).
-- **Bảng thời gian thực thi tuần tự trên RTX 3050 6GB (`Plan B v3`, GPU sạch `0 MiB` trước khi chạy):**
-  - **Stage 1 (`mod_b01`):** Kiểm chứng & nạp bộ `multiscale36` (20 góc toàn thân + 16 góc Zoom cận cảnh `@1536×1536` RGBA, `2,352` điểm SIFT COLMAP+DCA-BA): **`1.989s`**.
-  - **Stage 2a (`mod_b01`):** Chạy `brush_app.exe` (`2,900` bước `@1280px`, `SH2`, `43` chu kỳ Split/Clone/Prune, `max_splats=275,000`): **`207.587s`** + lọc đốm ma (`op < 0.020`, `275,000 → 256,511` micro-splats) **`0.528s`** → seed `@1024px`: `PSNR = 35.682 dB`, `Tenengrad = 84.77%`, `rg_p50 = 1.807 mm`, `op_med = 0.1331`.
-  - **Stage 2b (`mod_b02` — Bài báo V5 + GPU-QP2 + ABPG-g + Bregman KL):** **`9.811s`** VRAM pack + **`137.456s`** tối ưu 2 pha zero-paging (`+0.887 dB` & `+2.10%` Tenengrad so với seed, `Max KKT = 1.00e-08`, Peak VRAM **`3,416.0 MB / 6.0 GB`**):
-    - *Pha 1 (`P1_V5_QP2_Full36_1536_EdgeLock`):* `6` bước toàn bộ 36 góc `@1536×1536` (`54.215s`, `0%` rollback, Peak `2,824.2 MB`, `mon1536 PSNR: 35.683 → 36.204 dB`).
-    - *Pha 2 (`P2_V5_QP2_Full36_1024_PeakPSNR`):* `18` bước `@1024×1024` (`88.850s`, `4/6` nhóm chấp nhận, Peak `3,416.0 MB`, `mon1024 PSNR: 35.955 → 36.917 dB`).
-  - **Lõi tính toán (`Stage 1 + 2a + 2b`):** **`357.371s` (`5m 57.4s`)** — nhanh hơn **`1.410×`** so với bản 36 ảnh cũ (`503.74s`) và **`1.558×`** so với Pure-DCA (`556.81s` core / `558.91s` có viewer).
-  - **Stage 3 (`mod_b03` — Tách vật thể 3D-First trực tiếp trên `256,511` Micro-Splats):** **`17.890s`** (NVRTC depth `20` góc `@512px` `1.045s` + lưới micro-voxel `256³` `93,932` voxel / `600` supervoxel `4.377s` + `FastSAM-s` ra **`7` bộ phận** `7.587s` + `YOLO11n-seg` ra **`4` vật thể** [`person`, `potted plant`, `2× bench`] `1.315s` + làm mịn biên k-NN `k=12` `0.825s`) → **`core + parts = 375.261s`**.
-  - **Stage 4 (`mod_b04` — Unclipped `rgb_dc` WebGL 2.0 Viewers + Playwright QA):** **`22.958s`** (xuất `planB_v5_1536.splat` `8.21 MB`, `planB_v5_1536_parts_viewer.html` `18.57 MB` đạt **`91.3 FPS`**, `planB_vs_baselines_split_viewer.html` `54.18 MB` đạt **`77.3–80.8 FPS`**; giữ nguyên dải động `rgb_dc ∈ [-0.040, +1.261]` trước khi cộng SH2, adaptive FP16 `cov_scale = 1,048,576×`, `node --check` PASS, Playwright Edge **`QA_PASS = True`**, `glError = 0`, `0` lỗi console/page).
-  - **Stage 5 (`mod_b05` — Poster đối chứng & Báo cáo tổng hợp):** **`18.156s`** (`planB_closeup_sharpness_poster.png`, `planB_3d_parts_and_convergence_poster.png`) + Stage 2b eval `19.585s` → **Tổng E2E: `435.960s` (`7m 16.0s`)**.
-- **Kết quả đo chuẩn 36 góc `@1024px` (`multiscale36`, `bg = 0.12`, `planB_master_report.json`):**
-  - `Full PSNR = 36.569 dB` (**`+1.013 dB`** vs Old 36 `35.556 dB`, `-0.311 dB` vs `v3 Hybrid = 36.880 dB` do Stage 2a bắt đầu thấp hơn `0.35 dB` ở `2900` vs `3000` bước) · `BBox-PSNR = 34.050 dB` · `SSIM = 0.98118` · `Alpha-IoU = 0.98957` · `Tenengrad = 86.87%` (cận cảnh `view_022_close_face` đạt `Ten = 84.2%`, nhỉnh hơn `+0.3%` so với `v3 Hybrid = 83.9%`).
-  - `Toàn thân (20 góc): 36.978 dB` · `Cận cảnh Zoom (16 góc): 36.058 dB` (`close_face = 36.785 dB`, `close_plum_table = 35.331 dB`) · `Mặt sau: 36.789 dB`.
-  - Hình học đốm cuối: `rg_p50 = 1.804 mm`, `rmax_p50 = 7.628 mm`, `rmin_p50 = 0.502 mm`, `op_med = 0.1331`, `frac(rgb_dc > 1) = 3.44%`.
-- **Tệp đầu ra chính:** `planB_master_report.json`, `planB_closeup_sharpness_poster.png`, `planB_3d_parts_and_convergence_poster.png`, `stage3_parts\planB_v5_1536_parts.npz`, `stage4_viewers\planB_v5_1536_parts_viewer.html`, `stage4_viewers\planB_vs_baselines_split_viewer.html`, `stage4_viewers\planB_webgl_qa_sheet.png`.
-
----
-
-## 21. Hạng Mục 21 — Stage 5: Tạo Mesh & Xuất `.GLB` 4K Chuẩn Sloyd Bằng Bài Báo 3 DCA (`Surfel -> 2.5D Depth -> Full-3D Mesh Normal-Crease DCA + Hard-Edge Split`) Trên Phương Án B ✅
-- **Thư mục cô lập riêng:** `c:\doan\colmap_sift\stage1_ryzen5_output\eastern_swordsman_planB_v5_1536_parts\stage5_paper3_mesh_glb\` *(tuyệt đối không sửa `CPP_Stochastic_DCA\` hay Stage 1–4; tái sử dụng trực tiếp `planB_v5_1536.ply` `256,511` đốm + `planB_v5_1536_parts.npz`)*.
-- **Kiến trúc 5 module + điều phối tuần tự (`run_stage5_mesh_pipeline.py`):**
-  1. **`mod_m01_dca_surfel_and_depth.py` (`44.78s`, Peak VRAM `1,968.3 MB`):**
-     - Lọc Visual Hull 36 góc (`256,511 → 256,342` đốm) + đồ thị $k=7$ khóa ranh giới bộ phận (`1,111,143` cạnh nội bộ, loại bỏ `3,414` cạnh bắc cầu qua nhãn `yolo_id`).
-     - **Bài báo 3 Tầng 1 (Part-Aware Surfel-DCA `E(n, mu, z)`):** sai số đồng nhất thức tách DC = **`1.16e-10`**, giảm đơn điệu `-35.72%`.
-     - **Bài báo 3 Tầng 2 (NVRTC Median Depth `36×1024²` + 5×5 Repair + 2.5D Depth-DCA):** vá `1,092,798` pixel xuyên, giải mini-batch `6` góc (`563.2 MB` VRAM), sai số DC = **`5.68e-14`**, giảm đơn điệu `-27.4%`.
-  2. **`mod_m02_surface_extraction.py` (`26.99s`, Peak VRAM `655.5 MB`):**
-     - Chuyển từ COLMAP Poisson (`trim=7.2` + thin-box bị lỗ bàn/váy và vỏ kép `Z-fighting`, `220.2s`, `PSNR 24.16 dB`) sang **Single-Volume Fine Visual-Hull GPU TSDF (`4.0 mm` voxel, lưới `463×366×398`, không hard-code vật thể)** kèm **Single-Field Thin-SDF Union** (`opac >= 0.25` chỉ tại vùng `w_sum <= 1e-4` bên trong Visual Hull) → Gaussian `sigma=0.70` → Marching Cubes `1,953,442` mặt → QEM `pyfqmr` gọn về **`199,188` mặt (`98,563` đỉnh)** + định hướng pháp tuyến theo 36 camera (`mean_visible_dot = 0.3317`). Triệt tiêu 100% lỗ hổng mặt bàn/tà áo & giữ cành hoa mai 2–3 mm.
-  3. **`mod_m03_paper3_3d_mesh_dca.py` (`6.34s`, Peak VRAM `127.8 MB`):**
-     - **Bài báo 3 Tầng 3 (Full-3D Mesh Normal-Crease DCA `E(N, z) = G - H` trên `199k` mặt + GPU PCG Normal-Snap + Taubin khóa cạnh `(1-z_e^*)^2` + Hard-Edge Normal Split + Truyền nhãn bộ phận khóa theo cạnh sắc):**
-       - Sai số đồng nhất thức DC = **`2.91e-11`**, giảm đơn điệu `906k → 207k`.
-       - Giảm nhiễu pháp tuyến vùng trơn **`-21.24%`** (`22.174° → 17.465°`), giữ & tăng sắc độ gập tại **`55,348` cạnh sắc (`z_e* >= 0.5`)** (`74.591° → 76.033°`).
-  4. **`mod_m04_xatlas_difftex_glb.py` (`50.89s`, Peak VRAM `3,127.6 MB`):**
-     - Trải UV `xatlas` cô lập theo bộ phận (`person` weight `1.25`), nướng Top-4 Z-buffer `(fx/z)^2 cos^2`, tối ưu Texture 4K khả vi `140` bước (`L1 + Sobel`), vá hốc cô lập bộ phận + giãn biên `8 px` → `m4_glb_export\atlas_4k_srgb.png` (`4096×4096` RGB).
-     - Chuyển chuẩn `Z-up → Y-up` (`y_min = 0.0`) và xuất **3 file `.glb` hợp lệ 100% (`validate_glb_for_sloyd = True`, `0` lỗi, `0` cảnh báo, `has_color_0 = False`, `max_normal_unit_error = 1.1e-7`, `UV ∈ [0.00098, 0.99895]`):**
-       - `planB_paper3_unified.glb` (`33.66 MB`, `199,183` tris, `202,503` verts, 1 node `EasternSwordsman_Paper3_Unified`).
-       - `planB_paper3_multipart_yolo4.glb` (`33.66 MB`, `199,183` tris, 4 node: `person`, `potted_plant`, `bench_1`, `bench_2`).
-       - `planB_paper3_multipart_fastsam7.glb` (`33.75 MB`, `199,183` tris, 7 node: `part_1`..`part_7`).
-  5. **`mod_m05_audit_and_mesh_viewer.py` (`30.26s`, Peak VRAM `806.3 MB`):**
-     - **Tổng thời gian toàn tuyến Stage 5 Mesh (`M1..M5`):** **`159.26s` (`2m 39.3s`)**, Đỉnh VRAM **`3,127.6 MB / 6.0 GB`**.
-     - **Đánh giá 36 góc `@1024px` (`bg = 0.12`, so với GT):** `Full PSNR = 25.405 dB` (`Toàn thân 20 góc: 27.685 dB`, `view_009 = 28.83 dB`), `BBox-PSNR = 22.891 dB`, `Interior PSNR = 22.833 dB` (lệch do diffuse baseColor tĩnh so với phản xạ `SH2`), `Rim MSE = 52.22%` (viền 1–2 px Z-buffer cứng), `SSIM = 0.88311`, **`Alpha-IoU = 0.95695`**, **`Tenengrad = 1.1076`**.
-     - **Trình xem Offline WebGL 2.0 & Kiểm định Playwright Edge (`stage5_viewers\planB_paper3_mesh_viewer.html`, `53.80 MB`):** đạt **`131.03 FPS`**, `node --check = PASS`, **`QA = True` (`0` lỗi console/page/WebGL)**, hỗ trợ PBR 4K / MatCap Before-After / Split 50-50 / Crease Map $z_e$ / Wireframe / 3D Parts Explode (`YOLO-4` & `FastSAM-7`).
-     - **Poster kiểm định trực quan:** `stage5_paper3_matcap_crease_poster.png`, `stage5_mesh_vs_3dgs_pbr_poster.png`, `stage5_webgl_qa_sheet.png`, `stage5_master_report.json`.
+- **Quy ước người dùng.** Khi được yêu cầu `/team`, dùng skill AGY CLI và Gemini qua `dispatch --lead "Gemini Lead"`. Báo phần trăm ở các mốc và khoảng mỗi phút khi chạy lâu. Dùng số đã hoàn thành để tính tiến độ, ghi rõ phần ước lượng và nêu điểm nghẽn nếu tiến độ đứng. Các quy ước đã lưu trong `C:/Users/viet cong/.codex/AGENTS.md`.
