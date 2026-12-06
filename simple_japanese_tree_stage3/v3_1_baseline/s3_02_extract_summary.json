@@ -1,0 +1,150 @@
+{
+  "total_runtime_s": 31.412,
+  "device": "cuda",
+  "tau": 0.5,
+  "base_clip_z": 0.03324,
+  "inputs": {
+    "splats_npz": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\s3_01_come_splats.npz",
+    "raw_ply": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\refine_closeups\\polished_denoised.ply",
+    "train_meta": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\refine_closeups\\clean_colmap_scene\\cameras_meta.json",
+    "n_train_views": 18,
+    "n_whole_views": 12,
+    "n_closeup_views": 6
+  },
+  "outputs": {
+    "mt_raw_mesh_npz": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\s3_02_mt_raw_mesh.npz",
+    "tsdf_baseline_mesh_npz": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\s3_02_tsdf_baseline_mesh.npz"
+  },
+  "mt": {
+    "V": 81380,
+    "F": 162832,
+    "open_edges": 0,
+    "non_manifold_edges": 0,
+    "n_components": 1,
+    "lcc_face_ratio": 1.0,
+    "watertight": true,
+    "euler_characteristic": -36,
+    "genus_est": 19.0,
+    "runtime_s": 21.45,
+    "peak_vram_mb": 148.63,
+    "tau": 0.5,
+    "min_opac": 0.08,
+    "knn_k": 24,
+    "n_tetrahedra": 890949,
+    "uses_solid_depth_field": true,
+    "base_clip_z": 0.03324,
+    "timings_s": {
+      "scaffold_s": 0.837,
+      "delaunay_s": 5.582,
+      "field_eval_s": 0.527,
+      "bridge_refine_s": 10.16,
+      "cavity_fill_s": 0.619,
+      "mt_and_bsearch_s": 3.307
+    },
+    "sampling_stats": {
+      "n_active_splats": 18970,
+      "raw_candidates": 132790,
+      "dedup_vertices": 85033,
+      "total_delaunay_vertices": 134020,
+      "spatial_hash_cell": 0.011532,
+      "bbox_lo": [
+        -1.914021,
+        -0.774247,
+        -0.38555
+      ],
+      "bbox_hi": [
+        2.079495,
+        3.246093,
+        3.042598
+      ],
+      "scaffold_grid_shape": [
+        64,
+        64,
+        55
+      ],
+      "scaffold_grid_cell": 0.063815,
+      "scaffold_grid_total": 225280,
+      "scaffold_grid_carved": 217941,
+      "scaffold_near_candidates": 41779,
+      "scaffold_near_empty_pts": 41779,
+      "scaffold_interior_candidates": 4143,
+      "scaffold_interior_solid_pts": 4143,
+      "scaffold_bbox_face_pts": 602,
+      "scaffold_far_empty_pts": 1398,
+      "scaffold_outer_shell_pts": 2000,
+      "base_steiner_pts": 899
+    },
+    "carve_stats": {
+      "alpha_carve_thresh": 0.04,
+      "closeup_carve_thresh": 0.05,
+      "whole_carve_min_views": 1,
+      "delaunay_verts_evaluated": 134020,
+      "delaunay_verts_carved": 45237,
+      "delaunay_verts_carved_by_closeup": 39376,
+      "delaunay_verts_carved_by_whole": 44339,
+      "delaunay_verts_inside_tau": 85642,
+      "bridge_refine_iters_run": 1,
+      "bridge_tets_initial": 87,
+      "bridge_edges_initial": 88,
+      "bridge_steiner_added": 166,
+      "bridge_tets_remaining": 0,
+      "bridge_edges_remaining": 0,
+      "cavity_components_filled": 5,
+      "cavity_verts_filled": 5,
+      "inside_speck_components_dropped": 1,
+      "inside_speck_verts_dropped": 1,
+      "active_tets": 126454,
+      "unique_sign_edges": 81380,
+      "bs_steps": 6,
+      "bs_carved_out_edges": 5705,
+      "dust_components_dropped": 0,
+      "dust_faces_dropped": 0
+    },
+    "orient_stats": {
+      "closed_checked": 1,
+      "closed_flipped": 0,
+      "open_checked": 0,
+      "open_flipped": 0
+    },
+    "depth_render_s": 1.156,
+    "total_with_depth_s": 22.606
+  },
+  "tsdf": {
+    "V": 140613,
+    "F": 281308,
+    "open_edges": 6,
+    "non_manifold_edges": 0,
+    "n_components": 2,
+    "lcc_face_ratio": 0.999645,
+    "watertight": false,
+    "euler_characteristic": -44,
+    "genus_est": 24.0,
+    "runtime_s": 4.551,
+    "peak_vram_mb": 323.14,
+    "grid_shape": [
+      255,
+      256,
+      219
+    ],
+    "voxel_size": 0.013725,
+    "trunc_voxels": 2.0,
+    "carve_stats": {
+      "total_voxels": 14296320,
+      "fused_band_voxels": 306344,
+      "deep_fill_voxels": 419790,
+      "voxels_carved_silhouette_or_front": 36012,
+      "solid_voxels_raw": 571158,
+      "solid_voxels_final": 577189,
+      "voxel_islands_dropped": 913
+    },
+    "orient_stats": {
+      "closed_checked": 1,
+      "closed_flipped": 0,
+      "open_checked": 1,
+      "open_flipped": 1
+    },
+    "depth_render_s": 0.697,
+    "total_with_depth_s": 5.248,
+    "splat_source": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\refine_closeups\\polished_denoised.ply"
+  }
+}

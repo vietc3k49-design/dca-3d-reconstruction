@@ -1,0 +1,80 @@
+{
+  "elapsed_s": 3.8137,
+  "registered_views": 12,
+  "total_views": 12,
+  "seed_point_count": 8000,
+  "bbox": {
+    "min": [
+      -1.476609,
+      -0.323067,
+      -0.019096
+    ],
+    "max": [
+      1.634619,
+      2.788162,
+      2.647671
+    ],
+    "extent": [
+      3.111229,
+      3.111229,
+      2.666767
+    ],
+    "center": [
+      0.079005,
+      1.232548,
+      1.314288
+    ]
+  },
+  "visual_hull": {
+    "grid_res": 104,
+    "target_center": [
+      0.079005,
+      1.232548,
+      1.011246
+    ],
+    "half_extent": 2.101089,
+    "voxel_size": 0.040406,
+    "alpha_threshold": 16,
+    "dilate_px": 1,
+    "occupied_voxels": 30540,
+    "surface_voxels": 8964
+  },
+  "pose_validation": {
+    "all_image_dimensions_matched": true,
+    "det_R_min": 0.9999999999999999,
+    "det_R_max": 1.0000000000000002,
+    "max_abs_det_R_minus_1": 2.220446049250313e-16,
+    "max_orthogonality_err": 2.220446049250313e-16,
+    "max_eye_reconstruction_l2_err": 1.790180836524724e-15,
+    "max_qvec_roundtrip_err": 3.3306690738754696e-16,
+    "target_depth_z_min": 5.768277058732308,
+    "target_depth_z_max": 5.76827705873231
+  },
+  "colmap_model_analyzer": {
+    "rigs": 1,
+    "cameras": 1,
+    "frames": 12,
+    "registered_frames": 12,
+    "images": 12,
+    "registered_images": 12,
+    "points": 8000,
+    "observations": 0,
+    "executed": true,
+    "bin_files": [
+      "cameras.bin",
+      "frames.bin",
+      "images.bin",
+      "points3D.bin",
+      "rigs.bin"
+    ]
+  },
+  "paths": {
+    "source_readonly": "C:\\doan\\colmap_sift\\sketchfab_capture\\output\\simple_japanese_tree_12views\\res_512x512",
+    "clean_colmap_scene": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\clean_colmap_scene",
+    "images_dir": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\clean_colmap_scene\\images",
+    "sparse_0_dir": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\clean_colmap_scene\\sparse\\0",
+    "cameras_meta_json": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\clean_colmap_scene\\cameras_meta.json",
+    "visual_hull_ply": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\visual_hull.ply",
+    "stage1_summary_json": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage1_summary.json"
+  }
+}

@@ -1,0 +1,869 @@
+{
+  "stage": "Stage 3.2 Paper 3 3D Mesh Normal-Crease DCA + Quantitative Clay Audit",
+  "device": "cuda",
+  "clay_gate_passed": true,
+  "gate_checks": {
+    "whole_iou": 0.973723,
+    "whole_iou_target": 0.9,
+    "holdout_iou": 0.967359,
+    "holdout_iou_target": 0.88,
+    "holdout_recall": 0.993609,
+    "holdout_recall_target": 0.88,
+    "dc_monotonic_verified": true,
+    "non_manifold_edges": 0
+  },
+  "inputs": {
+    "mt_raw_npz": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\s3_02_mt_raw_mesh.npz",
+    "tsdf_npz": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\s3_02_tsdf_baseline_mesh.npz",
+    "splats_npz": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\s3_01_come_splats.npz",
+    "train_meta": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\refine_closeups\\clean_colmap_scene\\cameras_meta.json",
+    "holdout_meta": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\refine_closeups\\closeups\\cameras_meta.json",
+    "dropped_degenerate_mt": 0,
+    "dropped_degenerate_tsdf": 7
+  },
+  "topology": {
+    "verts_V": 81380,
+    "faces_F": 162832,
+    "interior_edges_E": 244248,
+    "open_edges": 0,
+    "non_manifold_edges": 0,
+    "input_mt_topology": {
+      "open_edges": 0,
+      "interior_edges": 244248,
+      "non_manifold_edges": 0
+    }
+  },
+  "dca_summary": {
+    "params": {
+      "s_e_base": 0.42,
+      "lam": 4.6,
+      "beta": 3.9,
+      "eta": 0.4,
+      "gamma": 0.3,
+      "huber_delta": 0.22,
+      "outer_dca_iters": 12,
+      "guided_rings": 2,
+      "sigma_cos_guided": 0.13,
+      "edge_length_normalized_sec8": true
+    },
+    "section8_edge_norm": {
+      "s_e_base": 0.42,
+      "s_e_min": 0.2604,
+      "s_e_median": 0.42,
+      "s_e_max": 0.588,
+      "w_edge_mean": 0.8005
+    },
+    "edge_length_median_world": 0.015714,
+    "collinear_pairs": 72058,
+    "confidence_stats": {
+      "splat_count_finite": 19211,
+      "conf_tilde_median": 1.57042,
+      "knn_dist_median": 0.03366,
+      "w_vert_min": 0.5259,
+      "w_vert_max": 1.6626,
+      "w_face_mean": 1.0068
+    },
+    "dc_identity_error": 1.8682894185568875e-16,
+    "max_dc_abs_err": 1.1641532182693481e-10,
+    "max_dc_rel_err": 1.8682894185568875e-16,
+    "dc_monotonic_verified": true,
+    "outer_iters": 12,
+    "energy_history": [
+      608512.049826,
+      112598.650302,
+      95018.584399,
+      91796.127511,
+      91007.48991,
+      90805.990849,
+      90735.099121,
+      90708.433776,
+      90693.407281,
+      90684.653812,
+      90684.394099,
+      90684.384506,
+      90684.377321
+    ],
+    "repaired_near_degenerate_tris": 0,
+    "vertex_integration_guard": {
+      "n_outer_passes": 4,
+      "passes_accepted": 1,
+      "chosen_step_scale": 0.7,
+      "pass_step_scales": [
+        0.7
+      ],
+      "smooth_pass_history_deg": [
+        25.798,
+        24.751
+      ],
+      "smooth_before_deg": 25.798,
+      "smooth_after_deg": 24.751,
+      "sharp_before_deg": 72.776,
+      "sharp_after_deg": 70.685,
+      "mu_data_flat": 0.12,
+      "mu_data_twig": 0.65,
+      "max_edge_frac": 0.3,
+      "max_cum_edge_frac": 0.5
+    },
+    "taubin_passes": 2,
+    "taubin_crease_lock_thresh": 0.5,
+    "taubin_max_disp_world": 0.003511,
+    "base_cap_snapped_verts": 1972,
+    "base_cap_z": 0.03324,
+    "base_cap_max_z_err": 0.048526,
+    "base_cap_rim_crease_edges": 937,
+    "base_cap_source": "npz",
+    "winding_flipped_components": 0,
+    "winding_mean_visible_dot": 0.4649,
+    "qem": {
+      "qem_applied": false,
+      "qem_faces_before": 162832,
+      "qem_faces_after": 162832,
+      "qem_note": "skipped (F <= 180000)"
+    },
+    "smooth_edges_count": 216654,
+    "crease_edge_count": 27594,
+    "crease_edge_pct": 11.298,
+    "smooth_roughness_before_deg": 25.788,
+    "smooth_roughness_after_deg": 23.022,
+    "smooth_roughness_dca_target_deg": 2.052,
+    "smooth_noise_drop_pct": 10.73,
+    "sharp_dihedral_before_deg": 71.455,
+    "sharp_dihedral_after_deg": 69.912,
+    "vertex_mean_disp_world": 0.001584,
+    "vertex_max_disp_world": 0.04156,
+    "vertex_p95_disp_world": 0.004119
+  },
+  "meshes": {
+    "tsdf_baseline": {
+      "name": "tsdf_baseline",
+      "vertices_V": 140613,
+      "faces_F": 281301,
+      "topology": {
+        "open_edges": 23,
+        "interior_edges": 421940,
+        "non_manifold_edges": 0
+      },
+      "splits": {
+        "whole_12": {
+          "num_views": 12,
+          "silhouette_iou": 0.971014,
+          "foreground_recall": 0.986785,
+          "outside_alpha_pct": 0.009061,
+          "canopy_gap_recall": 0.99464,
+          "per_view": [
+            {
+              "view": "view_000_z0_el-05_az000.png",
+              "width": 512,
+              "height": 512,
+              "silhouette_iou": 0.970967,
+              "foreground_recall": 0.987362,
+              "outside_alpha_pct": 0.005246,
+              "canopy_gap_recall": 0.995817
+            },
+            {
+              "view": "view_001_z0_el-05_az045.png",
+              "width": 512,
+              "height": 512,
+              "silhouette_iou": 0.973273,
+              "foreground_recall": 0.987793,
+              "outside_alpha_pct": 0.0,
+              "canopy_gap_recall": 0.995789
+            },
+            {
+              "view": "view_002_z0_el-05_az090.png",
+              "width": 512,
+              "height": 512,
+              "silhouette_iou": 0.970495,
+              "foreground_recall": 0.988363,
+              "outside_alpha_pct": 0.0,
+              "canopy_gap_recall": 0.994477
+            },
+            {
+              "view": "view_003_z0_el-05_az135.png",
+              "width": 512,
+              "height": 512,
+              "silhouette_iou": 0.969208,
+              "foreground_recall": 0.986016,
+              "outside_alpha_pct": 0.0,
+              "canopy_gap_recall": 0.996037
+            },
+            {
+              "view": "view_004_z0_el-05_az180.png",
+              "width": 512,
+              "height": 512,
+              "silhouette_iou": 0.967616,
+              "foreground_recall": 0.986486,
+              "outside_alpha_pct": 0.002802,
+              "canopy_gap_recall": 0.996283
+            },
+            {
+              "view": "view_005_z0_el-05_az225.png",
+              "width": 512,
+              "height": 512,
+              "silhouette_iou": 0.97244,
+              "foreground_recall": 0.985277,
+              "outside_alpha_pct": 0.0,
+              "canopy_gap_recall": 0.996854
+            },
+            {
+              "view": "view_006_z0_el-05_az270.png",
+              "width": 512,
+              "height": 512,
+              "silhouette_iou": 0.971516,
+              "foreground_recall": 0.987753,
+              "outside_alpha_pct": 0.003041,
+              "canopy_gap_recall": 0.995179
+            },
+            {
+              "view": "view_007_z0_el-05_az315.png",
+              "width": 512,
+              "height": 512,
+              "silhouette_iou": 0.972403,
+              "foreground_recall": 0.987862,
+              "outside_alpha_pct": 0.0,
+              "canopy_gap_recall": 0.994072
+            },
+            {
+              "view": "view_008_z0_el+38_az022.png",
+              "width": 512,
+              "height": 512,
+              "silhouette_iou": 0.970806,
+              "foreground_recall": 0.988146,
+              "outside_alpha_pct": 0.0,
+              "canopy_gap_recall": 0.996404
+            },
+            {
+              "view": "view_009_z0_el+38_az112.png",
+              "width": 512,
+              "height": 512,
+              "silhouette_iou": 0.972488,
+              "foreground_recall": 0.9895,
+              "outside_alpha_pct": 0.061363,
+              "canopy_gap_recall": 0.986363
+            },
+            {
+              "view": "view_010_z0_el+38_az202.png",
+              "width": 512,
+              "height": 512,
+              "silhouette_iou": 0.971785,
+              "foreground_recall": 0.983287,
+              "outside_alpha_pct": 0.034252,
+              "canopy_gap_recall": 0.993906
+            },
+            {
+              "view": "view_011_z0_el+38_az292.png",
+              "width": 512,
+              "height": 512,
+              "silhouette_iou": 0.969165,
+              "foreground_recall": 0.983572,
+              "outside_alpha_pct": 0.00203,
+              "canopy_gap_recall": 0.994504
+            }
+          ]
+        },
+        "train_closeups_6": {
+          "num_views": 6,
+          "silhouette_iou": 0.975036,
+          "foreground_recall": 0.9917,
+          "outside_alpha_pct": 0.145708,
+          "canopy_gap_recall": 0.982406,
+          "per_view": [
+            {
+              "view": "close_00_roi_left_el+08_az320.png",
+              "width": 768,
+              "height": 768,
+              "silhouette_iou": 0.972104,
+              "foreground_recall": 0.989875,
+              "outside_alpha_pct": 0.085423,
+              "canopy_gap_recall": 0.983634
+            },
+            {
+              "view": "close_01_roi_left_el+22_az035.png",
+              "width": 768,
+              "height": 768,
+              "silhouette_iou": 0.969053,
+              "foreground_recall": 0.989839,
+              "outside_alpha_pct": 0.203472,
+              "canopy_gap_recall": 0.986507
+            },
+            {
+              "view": "close_02_roi_left_el+32_az125.png",
+              "width": 768,
+              "height": 768,
+              "silhouette_iou": 0.976622,
+              "foreground_recall": 0.993947,
+              "outside_alpha_pct": 0.140875,
+              "canopy_gap_recall": 0.983299
+            },
+            {
+              "view": "close_04_roi_right_el+10_az015.png",
+              "width": 768,
+              "height": 768,
+              "silhouette_iou": 0.972527,
+              "foreground_recall": 0.992226,
+              "outside_alpha_pct": 0.273856,
+              "canopy_gap_recall": 0.980113
+            },
+            {
+              "view": "close_05_roi_right_el+26_az100.png",
+              "width": 768,
+              "height": 768,
+              "silhouette_iou": 0.978907,
+              "foreground_recall": 0.9917,
+              "outside_alpha_pct": 0.084515,
+              "canopy_gap_recall": 0.978373
+            },
+            {
+              "view": "close_06_roi_right_el+34_az195.png",
+              "width": 768,
+              "height": 768,
+              "silhouette_iou": 0.981002,
+              "foreground_recall": 0.992615,
+              "outside_alpha_pct": 0.086105,
+              "canopy_gap_recall": 0.982511
+            }
+          ]
+        },
+        "holdout_closeups_2": {
+          "num_views": 2,
+          "silhouette_iou": 0.965684,
+          "foreground_recall": 0.986455,
+          "outside_alpha_pct": 0.538214,
+          "canopy_gap_recall": 0.969988,
+          "per_view": [
+            {
+              "view": "close_03_roi_left_el+14_az215.png",
+              "width": 768,
+              "height": 768,
+              "silhouette_iou": 0.961821,
+              "foreground_recall": 0.984212,
+              "outside_alpha_pct": 0.622692,
+              "canopy_gap_recall": 0.959001
+            },
+            {
+              "view": "close_07_roi_right_el+18_az290.png",
+              "width": 768,
+              "height": 768,
+              "silhouette_iou": 0.969546,
+              "foreground_recall": 0.988697,
+              "outside_alpha_pct": 0.453736,
+              "canopy_gap_recall": 0.980974
+            }
+          ]
+        }
+      }
+    },
+    "mt_raw": {
+      "name": "mt_raw",
+      "vertices_V": 81380,
+      "faces_F": 162832,
+      "topology": {
+        "open_edges": 0,
+        "interior_edges": 244248,
+        "non_manifold_edges": 0
+      },
+      "splits": {
+        "whole_12": {
+          "num_views": 12,
+          "silhouette_iou": 0.969054,
+          "foreground_recall": 0.994068,
+          "outside_alpha_pct": 0.000476,
+          "canopy_gap_recall": 0.991095,
+          "per_view": [
+            {
+              "view": "view_000_z0_el-05_az000.png",
+              "width": 512,
+              "height": 512,
+              "silhouette_iou": 0.963415,
+              "foreground_recall": 0.991505,
+              "outside_alpha_pct": 0.0,
+              "canopy_gap_recall": 0.990709
+            },
+            {
+              "view": "view_001_z0_el-05_az045.png",
+              "width": 512,
+              "height": 512,
+              "silhouette_iou": 0.969081,
+              "foreground_recall": 0.993425,
+              "outside_alpha_pct": 0.0,
+              "canopy_gap_recall": 0.989955
+            },
+            {
+              "view": "view_002_z0_el-05_az090.png",
+              "width": 512,
+              "height": 512,
+              "silhouette_iou": 0.966146,
+              "foreground_recall": 0.993278,
+              "outside_alpha_pct": 0.0,
+              "canopy_gap_recall": 0.988635
+            },
+            {
+              "view": "view_003_z0_el-05_az135.png",
+              "width": 512,
+              "height": 512,
+              "silhouette_iou": 0.968372,
+              "foreground_recall": 0.993891,
+              "outside_alpha_pct": 0.0,
+              "canopy_gap_recall": 0.994121
+            },
+            {
+              "view": "view_004_z0_el-05_az180.png",
+              "width": 512,
+              "height": 512,
+              "silhouette_iou": 0.964078,
+              "foreground_recall": 0.993453,
+              "outside_alpha_pct": 0.0,
+              "canopy_gap_recall": 0.992315
+            },
+            {
+              "view": "view_005_z0_el-05_az225.png",
+              "width": 512,
+              "height": 512,
+              "silhouette_iou": 0.971275,
+              "foreground_recall": 0.993648,
+              "outside_alpha_pct": 0.0,
+              "canopy_gap_recall": 0.993756
+            },
+            {
+              "view": "view_006_z0_el-05_az270.png",
+              "width": 512,
+              "height": 512,
+              "silhouette_iou": 0.968634,
+              "foreground_recall": 0.993831,
+              "outside_alpha_pct": 0.0,
+              "canopy_gap_recall": 0.989894
+            },
+            {
+              "view": "view_007_z0_el-05_az315.png",
+              "width": 512,
+              "height": 512,
+              "silhouette_iou": 0.969409,
+              "foreground_recall": 0.993187,
+              "outside_alpha_pct": 0.0,
+              "canopy_gap_recall": 0.988997
+            },
+            {
+              "view": "view_008_z0_el+38_az022.png",
+              "width": 512,
+              "height": 512,
+              "silhouette_iou": 0.970572,
+              "foreground_recall": 0.996863,
+              "outside_alpha_pct": 0.0,
+              "canopy_gap_recall": 0.995735
+            },
+            {
+              "view": "view_009_z0_el+38_az112.png",
+              "width": 512,
+              "height": 512,
+              "silhouette_iou": 0.974377,
+              "foreground_recall": 0.996418,
+              "outside_alpha_pct": 0.0,
+              "canopy_gap_recall": 0.988258
+            },
+            {
+              "view": "view_010_z0_el+38_az202.png",
+              "width": 512,
+              "height": 512,
+              "silhouette_iou": 0.975113,
+              "foreground_recall": 0.994553,
+              "outside_alpha_pct": 0.005709,
+              "canopy_gap_recall": 0.991524
+            },
+            {
+              "view": "view_011_z0_el+38_az292.png",
+              "width": 512,
+              "height": 512,
+              "silhouette_iou": 0.968181,
+              "foreground_recall": 0.994767,
+              "outside_alpha_pct": 0.0,
+              "canopy_gap_recall": 0.989245
+            }
+          ]
+        },
+        "train_closeups_6": {
+          "num_views": 6,
+          "silhouette_iou": 0.975121,
+          "foreground_recall": 0.997959,
+          "outside_alpha_pct": 0.011668,
+          "canopy_gap_recall": 0.979927,
+          "per_view": [
+            {
+              "view": "close_00_roi_left_el+08_az320.png",
+              "width": 768,
+              "height": 768,
+              "silhouette_iou": 0.972057,
+              "foreground_recall": 0.997227,
+              "outside_alpha_pct": 0.003029,
+              "canopy_gap_recall": 0.979029
+            },
+            {
+              "view": "close_01_roi_left_el+22_az035.png",
+              "width": 768,
+              "height": 768,
+              "silhouette_iou": 0.96724,
+              "foreground_recall": 0.997622,
+              "outside_alpha_pct": 0.008713,
+              "canopy_gap_recall": 0.981713
+            },
+            {
+              "view": "close_02_roi_left_el+32_az125.png",
+              "width": 768,
+              "height": 768,
+              "silhouette_iou": 0.975395,
+              "foreground_recall": 0.998343,
+              "outside_alpha_pct": 0.027228,
+              "canopy_gap_recall": 0.982317
+            },
+            {
+              "view": "close_04_roi_right_el+10_az015.png",
+              "width": 768,
+              "height": 768,
+              "silhouette_iou": 0.974005,
+              "foreground_recall": 0.998504,
+              "outside_alpha_pct": 0.001826,
+              "canopy_gap_recall": 0.980348
+            },
+            {
+              "view": "close_05_roi_right_el+26_az100.png",
+              "width": 768,
+              "height": 768,
+              "silhouette_iou": 0.980324,
+              "foreground_recall": 0.997421,
+              "outside_alpha_pct": 0.004876,
+              "canopy_gap_recall": 0.978172
+            },
+            {
+              "view": "close_06_roi_right_el+34_az195.png",
+              "width": 768,
+              "height": 768,
+              "silhouette_iou": 0.981704,
+              "foreground_recall": 0.99864,
+              "outside_alpha_pct": 0.024334,
+              "canopy_gap_recall": 0.977981
+            }
+          ]
+        },
+        "holdout_closeups_2": {
+          "num_views": 2,
+          "silhouette_iou": 0.963833,
+          "foreground_recall": 0.995517,
+          "outside_alpha_pct": 0.722196,
+          "canopy_gap_recall": 0.954911,
+          "per_view": [
+            {
+              "view": "close_03_roi_left_el+14_az215.png",
+              "width": 768,
+              "height": 768,
+              "silhouette_iou": 0.962122,
+              "foreground_recall": 0.993985,
+              "outside_alpha_pct": 0.832602,
+              "canopy_gap_recall": 0.940456
+            },
+            {
+              "view": "close_07_roi_right_el+18_az290.png",
+              "width": 768,
+              "height": 768,
+              "silhouette_iou": 0.965543,
+              "foreground_recall": 0.997049,
+              "outside_alpha_pct": 0.611791,
+              "canopy_gap_recall": 0.969367
+            }
+          ]
+        }
+      }
+    },
+    "mt_dca": {
+      "name": "mt_dca",
+      "vertices_V": 81380,
+      "faces_F": 162832,
+      "topology": {
+        "open_edges": 0,
+        "interior_edges": 244248,
+        "non_manifold_edges": 0
+      },
+      "splits": {
+        "whole_12": {
+          "num_views": 12,
+          "silhouette_iou": 0.973723,
+          "foreground_recall": 0.992582,
+          "outside_alpha_pct": 0.001555,
+          "canopy_gap_recall": 0.994612,
+          "per_view": [
+            {
+              "view": "view_000_z0_el-05_az000.png",
+              "width": 512,
+              "height": 512,
+              "silhouette_iou": 0.969364,
+              "foreground_recall": 0.990587,
+              "outside_alpha_pct": 0.010492,
+              "canopy_gap_recall": 0.994744
+            },
+            {
+              "view": "view_001_z0_el-05_az045.png",
+              "width": 512,
+              "height": 512,
+              "silhouette_iou": 0.973075,
+              "foreground_recall": 0.992039,
+              "outside_alpha_pct": 0.0,
+              "canopy_gap_recall": 0.993811
+            },
+            {
+              "view": "view_002_z0_el-05_az090.png",
+              "width": 512,
+              "height": 512,
+              "silhouette_iou": 0.971252,
+              "foreground_recall": 0.99187,
+              "outside_alpha_pct": 0.0,
+              "canopy_gap_recall": 0.992768
+            },
+            {
+              "view": "view_003_z0_el-05_az135.png",
+              "width": 512,
+              "height": 512,
+              "silhouette_iou": 0.974466,
+              "foreground_recall": 0.992251,
+              "outside_alpha_pct": 0.0,
+              "canopy_gap_recall": 0.996962
+            },
+            {
+              "view": "view_004_z0_el-05_az180.png",
+              "width": 512,
+              "height": 512,
+              "silhouette_iou": 0.970232,
+              "foreground_recall": 0.992166,
+              "outside_alpha_pct": 0.0,
+              "canopy_gap_recall": 0.995675
+            },
+            {
+              "view": "view_005_z0_el-05_az225.png",
+              "width": 512,
+              "height": 512,
+              "silhouette_iou": 0.975111,
+              "foreground_recall": 0.991922,
+              "outside_alpha_pct": 0.0,
+              "canopy_gap_recall": 0.996807
+            },
+            {
+              "view": "view_006_z0_el-05_az270.png",
+              "width": 512,
+              "height": 512,
+              "silhouette_iou": 0.972889,
+              "foreground_recall": 0.992372,
+              "outside_alpha_pct": 0.0,
+              "canopy_gap_recall": 0.994298
+            },
+            {
+              "view": "view_007_z0_el-05_az315.png",
+              "width": 512,
+              "height": 512,
+              "silhouette_iou": 0.974021,
+              "foreground_recall": 0.99248,
+              "outside_alpha_pct": 0.0,
+              "canopy_gap_recall": 0.993134
+            },
+            {
+              "view": "view_008_z0_el+38_az022.png",
+              "width": 512,
+              "height": 512,
+              "silhouette_iou": 0.97676,
+              "foreground_recall": 0.995519,
+              "outside_alpha_pct": 0.0,
+              "canopy_gap_recall": 0.99834
+            },
+            {
+              "view": "view_009_z0_el+38_az112.png",
+              "width": 512,
+              "height": 512,
+              "silhouette_iou": 0.978054,
+              "foreground_recall": 0.994971,
+              "outside_alpha_pct": 0.002455,
+              "canopy_gap_recall": 0.991622
+            },
+            {
+              "view": "view_010_z0_el+38_az202.png",
+              "width": 512,
+              "height": 512,
+              "silhouette_iou": 0.977577,
+              "foreground_recall": 0.992271,
+              "outside_alpha_pct": 0.005709,
+              "canopy_gap_recall": 0.994682
+            },
+            {
+              "view": "view_011_z0_el+38_az292.png",
+              "width": 512,
+              "height": 512,
+              "silhouette_iou": 0.97188,
+              "foreground_recall": 0.992537,
+              "outside_alpha_pct": 0.0,
+              "canopy_gap_recall": 0.992506
+            }
+          ]
+        },
+        "train_closeups_6": {
+          "num_views": 6,
+          "silhouette_iou": 0.980283,
+          "foreground_recall": 0.99634,
+          "outside_alpha_pct": 0.008152,
+          "canopy_gap_recall": 0.988714,
+          "per_view": [
+            {
+              "view": "close_00_roi_left_el+08_az320.png",
+              "width": 768,
+              "height": 768,
+              "silhouette_iou": 0.977683,
+              "foreground_recall": 0.994568,
+              "outside_alpha_pct": 0.000606,
+              "canopy_gap_recall": 0.988475
+            },
+            {
+              "view": "close_01_roi_left_el+22_az035.png",
+              "width": 768,
+              "height": 768,
+              "silhouette_iou": 0.97403,
+              "foreground_recall": 0.995916,
+              "outside_alpha_pct": 0.003588,
+              "canopy_gap_recall": 0.989838
+            },
+            {
+              "view": "close_02_roi_left_el+32_az125.png",
+              "width": 768,
+              "height": 768,
+              "silhouette_iou": 0.980663,
+              "foreground_recall": 0.996568,
+              "outside_alpha_pct": 0.01539,
+              "canopy_gap_recall": 0.990356
+            },
+            {
+              "view": "close_04_roi_right_el+10_az015.png",
+              "width": 768,
+              "height": 768,
+              "silhouette_iou": 0.979998,
+              "foreground_recall": 0.997488,
+              "outside_alpha_pct": 0.001826,
+              "canopy_gap_recall": 0.988533
+            },
+            {
+              "view": "close_05_roi_right_el+26_az100.png",
+              "width": 768,
+              "height": 768,
+              "silhouette_iou": 0.983566,
+              "foreground_recall": 0.996115,
+              "outside_alpha_pct": 0.003792,
+              "canopy_gap_recall": 0.986641
+            },
+            {
+              "view": "close_06_roi_right_el+34_az195.png",
+              "width": 768,
+              "height": 768,
+              "silhouette_iou": 0.98576,
+              "foreground_recall": 0.997387,
+              "outside_alpha_pct": 0.02371,
+              "canopy_gap_recall": 0.988439
+            }
+          ]
+        },
+        "holdout_closeups_2": {
+          "num_views": 2,
+          "silhouette_iou": 0.967359,
+          "foreground_recall": 0.993609,
+          "outside_alpha_pct": 0.579697,
+          "canopy_gap_recall": 0.963465,
+          "per_view": [
+            {
+              "view": "close_03_roi_left_el+14_az215.png",
+              "width": 768,
+              "height": 768,
+              "silhouette_iou": 0.964652,
+              "foreground_recall": 0.992244,
+              "outside_alpha_pct": 0.708884,
+              "canopy_gap_recall": 0.951078
+            },
+            {
+              "view": "close_07_roi_right_el+18_az290.png",
+              "width": 768,
+              "height": 768,
+              "silhouette_iou": 0.970067,
+              "foreground_recall": 0.994974,
+              "outside_alpha_pct": 0.450511,
+              "canopy_gap_recall": 0.975852
+            }
+          ]
+        }
+      }
+    }
+  },
+  "deltas": {
+    "mt_dca_vs_tsdf": {
+      "whole_12": {
+        "silhouette_iou": 0.002709,
+        "foreground_recall": 0.005797,
+        "outside_alpha_pct": -0.007506,
+        "canopy_gap_recall": -2.8e-05
+      },
+      "train_closeups_6": {
+        "silhouette_iou": 0.005247,
+        "foreground_recall": 0.00464,
+        "outside_alpha_pct": -0.137556,
+        "canopy_gap_recall": 0.006308
+      },
+      "holdout_closeups_2": {
+        "silhouette_iou": 0.001675,
+        "foreground_recall": 0.007154,
+        "outside_alpha_pct": 0.041483,
+        "canopy_gap_recall": -0.006523
+      }
+    },
+    "mt_dca_vs_mt_raw": {
+      "whole_12": {
+        "silhouette_iou": 0.004669,
+        "foreground_recall": -0.001486,
+        "outside_alpha_pct": 0.001079,
+        "canopy_gap_recall": 0.003517
+      },
+      "train_closeups_6": {
+        "silhouette_iou": 0.005162,
+        "foreground_recall": -0.001619,
+        "outside_alpha_pct": -0.003516,
+        "canopy_gap_recall": 0.008787
+      },
+      "holdout_closeups_2": {
+        "silhouette_iou": 0.003526,
+        "foreground_recall": -0.001908,
+        "outside_alpha_pct": -0.142499,
+        "canopy_gap_recall": 0.008554
+      }
+    }
+  },
+  "glb_export": {
+    "glb_path": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\s3_03_clay_dca.glb",
+    "glb_bytes": 3908336,
+    "y_shift_applied": 0.032781,
+    "bbox_yup_min": [
+      -1.49016,
+      0.0,
+      -2.80575
+    ],
+    "bbox_yup_max": [
+      1.64164,
+      2.63425,
+      0.34141
+    ]
+  },
+  "peak_vram_mb": 353.12,
+  "timings": {
+    "load_s": 0.433,
+    "graph_and_conf_s": 0.496,
+    "dca_solver_s": 2.222,
+    "vertex_taubin_qem_s": 1.134,
+    "winding_s": 0.702,
+    "clay_audit_s": 3.688,
+    "save_npz_glb_s": 0.934,
+    "total_s": 11.328
+  },
+  "outputs": {
+    "clay_dca_mesh_npz": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\s3_03_clay_dca_mesh.npz",
+    "clay_dca_glb": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\s3_03_clay_dca.glb",
+    "clay_audit_json": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\s3_03_clay_audit.json",
+    "clay_ab_poster_png": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\s3_03_clay_ab_poster.png"
+  }
+}

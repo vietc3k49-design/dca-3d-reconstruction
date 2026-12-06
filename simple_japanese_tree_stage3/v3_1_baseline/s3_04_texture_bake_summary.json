@@ -1,0 +1,514 @@
+{
+  "stage": "Stage 3.3 Multi-View Texture Bake + Sloyd GLB + WebGL2 Viewer",
+  "device": "cuda",
+  "peak_vram_mb": 1240.36,
+  "clay_gate_passed": true,
+  "force_bake": false,
+  "baked": true,
+  "skipped_reason": null,
+  "clay_audit_present": true,
+  "orig_triangles": 162832,
+  "bake_triangles": 162832,
+  "main_triangles": 162832,
+  "tsdf_triangles": 281308,
+  "decimation_stats": {
+    "applied": false,
+    "method": "pyfqmr_ladder_fallback_input",
+    "fallback_to_watertight_input": true,
+    "fallback_reason": "all_qem_candidates_non_watertight_preserving_0_0_input",
+    "target_faces": 45000,
+    "aggressiveness": 3.0,
+    "chosen_aggressiveness": null,
+    "chosen_target_faces": 162832,
+    "retry_triggered": true,
+    "candidates_tried": [
+      {
+        "target_faces": 45000,
+        "aggressiveness": 3.0,
+        "triangles": 44952,
+        "open_edges": 0,
+        "non_manifold_edges": 12,
+        "holes_repaired": false,
+        "is_watertight": false
+      },
+      {
+        "target_faces": 45000,
+        "aggressiveness": 2.0,
+        "triangles": 68287,
+        "open_edges": 3,
+        "non_manifold_edges": 7,
+        "holes_repaired": false,
+        "is_watertight": false
+      },
+      {
+        "target_faces": 65000,
+        "aggressiveness": 2.5,
+        "triangles": 64977,
+        "open_edges": 3,
+        "non_manifold_edges": 6,
+        "holes_repaired": false,
+        "is_watertight": false
+      },
+      {
+        "target_faces": 90000,
+        "aggressiveness": 2.0,
+        "triangles": 89988,
+        "open_edges": 0,
+        "non_manifold_edges": 5,
+        "holes_repaired": false,
+        "is_watertight": false
+      }
+    ],
+    "preserve_border": true,
+    "orig_vertices": 81380,
+    "orig_triangles": 162832,
+    "bake_vertices": 81380,
+    "bake_triangles": 162832,
+    "reduction_ratio": 1.0,
+    "duplicate_faces_removed": 0,
+    "pinch_fins_removed": 0,
+    "holes_repaired": false,
+    "n_hole_faces_added": 0,
+    "open_edges": 0,
+    "non_manifold_edges": 0,
+    "euler_characteristic": -36,
+    "n_components": 1,
+    "is_watertight": true,
+    "bfs_flipped_faces": 0,
+    "components_flipped_outward": 0,
+    "n_manifold_components": 1,
+    "min_face_normal_dot": -1.0,
+    "neg_face_normal_dot_count": 1820,
+    "elapsed_s": 4.51
+  },
+  "transform": {
+    "R_zup_to_yup": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    ],
+    "y_shift": -0.032781,
+    "y_min_after": 0.0,
+    "flipped_faces_yup": 0,
+    "min_face_normal_dot": 0.250885
+  },
+  "atlas_stats": {
+    "xatlas_width": 3001,
+    "xatlas_height": 2999,
+    "target_tex_size": 2048,
+    "xatlas_charts": 9701,
+    "xatlas_utilization": 0.8105,
+    "pack_padding_raw_px": 4,
+    "effective_padding_px": 2.72,
+    "uv_min": 0.001953,
+    "uv_max": 0.997881,
+    "uv_vertices": 138965,
+    "triangles": 162832,
+    "winding_flipped_after_uv": 0,
+    "min_face_normal_dot": -1.0,
+    "neg_face_normal_dot_count": 1820,
+    "elapsed_s": 18.458
+  },
+  "crease_split_stats": {
+    "crease_angle_deg": 35.0,
+    "crease_z_thresh": 0.5,
+    "used_dca_face_normals": true,
+    "verts_before": 138965,
+    "verts_after": 150510,
+    "split_vertices_added": 11545,
+    "extra_smoothing_groups": 27201,
+    "neg_face_normal_dot_before": 62,
+    "neg_face_normal_dot_after": 0,
+    "min_face_normal_dot_before": -0.958729,
+    "min_face_normal_dot_after": 0.250885,
+    "elapsed_s": 2.0
+  },
+  "bake_stats": {
+    "tex_size": 2048,
+    "n_train_views": 18,
+    "n_whole_views": 12,
+    "n_closeup_views": 6,
+    "covered_texels": 1548700,
+    "coverage_pct": 36.92,
+    "unseen_crevice_texels": 137154,
+    "unseen_crevice_pct": 8.86,
+    "welded_vert_seen_pct": 93.32,
+    "crevice_fill_source": "mesh_surface_seen_diffusion",
+    "diffusion_iters": 160,
+    "top_k_views": 5,
+    "median_l1_thresh": 0.14,
+    "median_outliers_rejected": 16542,
+    "gutter_dilation_px": 8,
+    "depth_tol": 0.01291,
+    "cos_min": 0.15,
+    "alpha_min": 0.65,
+    "diff_steps": 60,
+    "tv_weight": 0.025,
+    "diff_loss_init": 0.00694,
+    "diff_loss_final": 0.00482,
+    "timings_s": {
+      "zbuf_and_gbuf_s": 3.053,
+      "multiview_bake_s": 0.75,
+      "crevice_and_dilation_s": 1.295,
+      "diff_refine_s": 7.677,
+      "total_bake_refine_s": 12.775
+    }
+  },
+  "photometric_audit": {
+    "bg_val": 0.0,
+    "elapsed_s": 1.828,
+    "whole_12": {
+      "n_views": 12,
+      "mean_psnr_db": 30.321,
+      "mean_bbox_psnr_db": 26.245,
+      "mean_ssim": 0.97332,
+      "mean_silhouette_iou": 0.97371
+    },
+    "train_closeups_6": {
+      "n_views": 6,
+      "mean_psnr_db": 28.032,
+      "mean_bbox_psnr_db": 25.944,
+      "mean_ssim": 0.96149,
+      "mean_silhouette_iou": 0.98028
+    },
+    "holdout_closeups_2": {
+      "n_views": 2,
+      "mean_psnr_db": 25.067,
+      "mean_bbox_psnr_db": 23.178,
+      "mean_ssim": 0.93405,
+      "mean_silhouette_iou": 0.96735
+    },
+    "all_views": {
+      "n_views": 20,
+      "mean_psnr_db": 29.109,
+      "mean_bbox_psnr_db": 25.848,
+      "mean_ssim": 0.96584,
+      "mean_silhouette_iou": 0.97505
+    },
+    "per_view": [
+      {
+        "view_name": "view_000_z0_el-05_az000.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 30.4001,
+        "bbox_psnr_db": 26.3927,
+        "ssim": 0.97373,
+        "silhouette_iou": 0.96934
+      },
+      {
+        "view_name": "view_001_z0_el-05_az045.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 30.1824,
+        "bbox_psnr_db": 25.7658,
+        "ssim": 0.97452,
+        "silhouette_iou": 0.97307
+      },
+      {
+        "view_name": "view_002_z0_el-05_az090.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 30.3149,
+        "bbox_psnr_db": 26.1738,
+        "ssim": 0.97337,
+        "silhouette_iou": 0.9712
+      },
+      {
+        "view_name": "view_003_z0_el-05_az135.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 31.7944,
+        "bbox_psnr_db": 28.2154,
+        "ssim": 0.97392,
+        "silhouette_iou": 0.97444
+      },
+      {
+        "view_name": "view_004_z0_el-05_az180.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 31.3638,
+        "bbox_psnr_db": 27.1288,
+        "ssim": 0.97153,
+        "silhouette_iou": 0.97023
+      },
+      {
+        "view_name": "view_005_z0_el-05_az225.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 30.1097,
+        "bbox_psnr_db": 25.3326,
+        "ssim": 0.97329,
+        "silhouette_iou": 0.97514
+      },
+      {
+        "view_name": "view_006_z0_el-05_az270.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 30.8177,
+        "bbox_psnr_db": 26.7742,
+        "ssim": 0.97542,
+        "silhouette_iou": 0.97286
+      },
+      {
+        "view_name": "view_007_z0_el-05_az315.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 30.2768,
+        "bbox_psnr_db": 25.8124,
+        "ssim": 0.97324,
+        "silhouette_iou": 0.974
+      },
+      {
+        "view_name": "view_008_z0_el+38_az022.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 29.7748,
+        "bbox_psnr_db": 27.1763,
+        "ssim": 0.97145,
+        "silhouette_iou": 0.97676
+      },
+      {
+        "view_name": "view_009_z0_el+38_az112.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 29.7954,
+        "bbox_psnr_db": 25.2321,
+        "ssim": 0.97732,
+        "silhouette_iou": 0.97803
+      },
+      {
+        "view_name": "view_010_z0_el+38_az202.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 30.242,
+        "bbox_psnr_db": 25.5299,
+        "ssim": 0.97678,
+        "silhouette_iou": 0.97763
+      },
+      {
+        "view_name": "view_011_z0_el+38_az292.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 28.7833,
+        "bbox_psnr_db": 25.4114,
+        "ssim": 0.96522,
+        "silhouette_iou": 0.97188
+      },
+      {
+        "view_name": "close_00_roi_left_el+08_az320.png",
+        "group": "train_closeup",
+        "roi": "roi_left",
+        "resolution": [
+          768,
+          768
+        ],
+        "psnr_db": 27.8706,
+        "bbox_psnr_db": 25.3608,
+        "ssim": 0.96056,
+        "silhouette_iou": 0.97767
+      },
+      {
+        "view_name": "close_01_roi_left_el+22_az035.png",
+        "group": "train_closeup",
+        "roi": "roi_left",
+        "resolution": [
+          768,
+          768
+        ],
+        "psnr_db": 25.9157,
+        "bbox_psnr_db": 25.0762,
+        "ssim": 0.94622,
+        "silhouette_iou": 0.97405
+      },
+      {
+        "view_name": "close_02_roi_left_el+32_az125.png",
+        "group": "train_closeup",
+        "roi": "roi_left",
+        "resolution": [
+          768,
+          768
+        ],
+        "psnr_db": 28.6396,
+        "bbox_psnr_db": 26.0654,
+        "ssim": 0.96716,
+        "silhouette_iou": 0.98066
+      },
+      {
+        "view_name": "close_04_roi_right_el+10_az015.png",
+        "group": "train_closeup",
+        "roi": "roi_right",
+        "resolution": [
+          768,
+          768
+        ],
+        "psnr_db": 28.1645,
+        "bbox_psnr_db": 26.1781,
+        "ssim": 0.96374,
+        "silhouette_iou": 0.98001
+      },
+      {
+        "view_name": "close_05_roi_right_el+26_az100.png",
+        "group": "train_closeup",
+        "roi": "roi_right",
+        "resolution": [
+          768,
+          768
+        ],
+        "psnr_db": 28.5729,
+        "bbox_psnr_db": 26.5107,
+        "ssim": 0.96349,
+        "silhouette_iou": 0.98357
+      },
+      {
+        "view_name": "close_06_roi_right_el+34_az195.png",
+        "group": "train_closeup",
+        "roi": "roi_right",
+        "resolution": [
+          768,
+          768
+        ],
+        "psnr_db": 29.0279,
+        "bbox_psnr_db": 26.4737,
+        "ssim": 0.96776,
+        "silhouette_iou": 0.98575
+      },
+      {
+        "view_name": "close_03_roi_left_el+14_az215.png",
+        "group": "holdout_closeup",
+        "roi": "roi_left",
+        "resolution": [
+          768,
+          768
+        ],
+        "psnr_db": 23.8361,
+        "bbox_psnr_db": 21.7828,
+        "ssim": 0.93134,
+        "silhouette_iou": 0.96461
+      },
+      {
+        "view_name": "close_07_roi_right_el+18_az290.png",
+        "group": "holdout_closeup",
+        "roi": "roi_right",
+        "resolution": [
+          768,
+          768
+        ],
+        "psnr_db": 26.2974,
+        "bbox_psnr_db": 24.5731,
+        "ssim": 0.93675,
+        "silhouette_iou": 0.97009
+      }
+    ]
+  },
+  "glb_export": {
+    "glb_path": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\simple_japanese_tree_stage3_textured.glb",
+    "file_bytes": 11797376,
+    "file_mb": 11.797,
+    "node_name": "SimpleJapaneseTree_Stage3_Textured"
+  },
+  "glb_validation": {
+    "valid": true,
+    "glb_path": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\simple_japanese_tree_stage3_textured.glb",
+    "file_bytes": 11797376,
+    "file_mb": 11.797,
+    "vertices": 150510,
+    "triangles": 162832,
+    "no_color_0": true,
+    "finite_ok": true,
+    "y_min": 0.0,
+    "min_winding_dot": 0.250885,
+    "texture_dims": [
+      2048,
+      2048
+    ],
+    "texture_std": 61.74,
+    "topology": {
+      "is_watertight": false,
+      "boundary_edges": 0,
+      "non_manifold_edges": 19,
+      "unique_edges": 244228,
+      "welded_vertices": 81370,
+      "euler_characteristic": -26
+    },
+    "errors": [],
+    "warnings": [
+      "Non-watertight organic surface: boundary_edges=0, non_manifold_edges=19"
+    ]
+  },
+  "viewer": {
+    "viewer_html": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\simple_japanese_tree_stage3_viewer.html",
+    "viewer_mb": 25.971,
+    "node_check_passed": true,
+    "build_s": 1.306
+  },
+  "outputs": {
+    "glb": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\simple_japanese_tree_stage3_textured.glb",
+    "viewer_html": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\simple_japanese_tree_stage3_viewer.html",
+    "bake_summary_json": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\s3_04_texture_bake_summary.json",
+    "qa_report_json": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\s3_04_qa_report.json",
+    "final_poster_png": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\s3_04_final_poster.png"
+  },
+  "elapsed_s": 45.771,
+  "total_elapsed_s": 55.641,
+  "qa_passed": true
+}

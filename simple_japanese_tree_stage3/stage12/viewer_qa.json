@@ -1,0 +1,17 @@
+{
+  "browser": "msedge",
+  "gl_error": 0,
+  "fps": "144 FPS (1.5 ms)",
+  "active_splats": 22128,
+  "captured_camera_presets": 6,
+  "mean_pixel_delta_top": 18.9677,
+  "render_modes": [
+    "EWA + SH1",
+    "Points + SH1"
+  ],
+  "console_errors": [],
+  "page_errors": [],
+  "external_requests": [],
+  "screenshot": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\simple_japanese_tree_3dgs_preview.png",
+  "passed": true
+}

@@ -1,0 +1,473 @@
+{
+  "stage": "Stage 3 v4 Step 3 — Facet-Chart UV Packing + Anti-Bleed Bake + GLB/Viewer/QA + A/B Posters",
+  "device": "cuda",
+  "peak_vram_mb": 1179.85,
+  "input_npz": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\stage3_v4_planar\\v4_02_planar_mesh.npz",
+  "main_triangles": 86924,
+  "tsdf_triangles": 281308,
+  "transform": {
+    "R_zup_to_yup": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    ],
+    "y_shift": -0.03301,
+    "y_min_after": 0.0,
+    "neg_face_normal_dot_yup": 0,
+    "min_face_normal_dot_yup": 0.253707
+  },
+  "atlas_stats": {
+    "planar_faces": 47674,
+    "nonplanar_faces": 39250,
+    "planar_charts": 721,
+    "twig_components": 1,
+    "twig_charts": 8092,
+    "total_charts": 8813,
+    "nonplanar_crease_deg": 45.0,
+    "packer": "shelf_ffdh_fast",
+    "ok": true,
+    "global_metric_scale_px_per_unit": 289.725,
+    "pack_padding_raw_px": 6,
+    "effective_padding_px": 6.0,
+    "shelf_count": 79,
+    "elapsed_s": 1.12,
+    "overlap_pixels": 0,
+    "covered_pixels": 1500881,
+    "raster_uv_coverage_pct": 35.784,
+    "analytic_uv_coverage_pct": 32.518,
+    "uv_island_count": 8813,
+    "median_tris_per_island": 2.0,
+    "pct_islands_under_100_texels": 90.264,
+    "uv_min": 0.00293,
+    "uv_max": 0.997069,
+    "uv_coverage_pct": 35.784,
+    "target_tex_size": 2048,
+    "min_pad_px_req": 6,
+    "uv_vertices": 88233,
+    "triangles": 86924,
+    "min_face_normal_dot": -1.0,
+    "neg_face_normal_dot_count": 1318,
+    "total_uv_elapsed_s": 6.628
+  },
+  "crease_split_stats": {
+    "crease_angle_deg": 30.0,
+    "crease_z_thresh": 0.5,
+    "used_dca_face_normals": true,
+    "verts_before": 88233,
+    "verts_after": 95874,
+    "split_vertices_added": 7641,
+    "extra_smoothing_groups": 22413,
+    "neg_face_normal_dot_before": 26,
+    "neg_face_normal_dot_after": 0,
+    "min_face_normal_dot_before": -0.601372,
+    "min_face_normal_dot_after": 0.253707,
+    "elapsed_s": 2.202
+  },
+  "bake_stats": {
+    "tex_size": 2048,
+    "n_train_views": 18,
+    "n_whole_views": 12,
+    "n_closeup_views": 6,
+    "covered_texels": 1406958,
+    "coverage_pct": 33.54,
+    "unseen_crevice_texels": 114390,
+    "unseen_crevice_pct": 8.13,
+    "welded_vert_seen_pct": 95.62,
+    "crevice_fill_source": "mesh_surface_seen_diffusion",
+    "diffusion_iters": 160,
+    "top_k_views": 5,
+    "median_l1_thresh": 0.14,
+    "median_outliers_rejected": 13684,
+    "gutter_dilation_px": 8,
+    "depth_tol": 0.0129,
+    "cos_min": 0.2,
+    "alpha_min": 0.65,
+    "diff_steps": 60,
+    "tv_weight": 0.025,
+    "diff_loss_init": 0.00704,
+    "diff_loss_final": 0.00508,
+    "timings_s": {
+      "zbuf_and_gbuf_s": 2.937,
+      "multiview_bake_s": 0.91,
+      "crevice_and_dilation_s": 0.735,
+      "diff_refine_s": 8.909,
+      "total_bake_refine_s": 13.49
+    }
+  },
+  "photometric_audit": {
+    "bg_val": 0.0,
+    "elapsed_s": 1.804,
+    "whole_12": {
+      "n_views": 12,
+      "mean_psnr_db": 30.122,
+      "mean_bbox_psnr_db": 26.05,
+      "mean_ssim": 0.97251,
+      "mean_silhouette_iou": 0.97282
+    },
+    "train_closeups_6": {
+      "n_views": 6,
+      "mean_psnr_db": 27.299,
+      "mean_bbox_psnr_db": 25.211,
+      "mean_ssim": 0.9589,
+      "mean_silhouette_iou": 0.97775
+    },
+    "holdout_closeups_2": {
+      "n_views": 2,
+      "mean_psnr_db": 24.87,
+      "mean_bbox_psnr_db": 22.982,
+      "mean_ssim": 0.93128,
+      "mean_silhouette_iou": 0.96593
+    },
+    "all_views": {
+      "n_views": 20,
+      "mean_psnr_db": 28.75,
+      "mean_bbox_psnr_db": 25.491,
+      "mean_ssim": 0.96431,
+      "mean_silhouette_iou": 0.97361
+    },
+    "per_view": [
+      {
+        "view_name": "view_000_z0_el-05_az000.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 30.1385,
+        "bbox_psnr_db": 26.1518,
+        "ssim": 0.97312,
+        "silhouette_iou": 0.96804
+      },
+      {
+        "view_name": "view_001_z0_el-05_az045.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 30.0341,
+        "bbox_psnr_db": 25.6175,
+        "ssim": 0.97503,
+        "silhouette_iou": 0.97235
+      },
+      {
+        "view_name": "view_002_z0_el-05_az090.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 30.5222,
+        "bbox_psnr_db": 26.3811,
+        "ssim": 0.9737,
+        "silhouette_iou": 0.97235
+      },
+      {
+        "view_name": "view_003_z0_el-05_az135.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 31.08,
+        "bbox_psnr_db": 27.501,
+        "ssim": 0.97165,
+        "silhouette_iou": 0.97134
+      },
+      {
+        "view_name": "view_004_z0_el-05_az180.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 31.1083,
+        "bbox_psnr_db": 26.8733,
+        "ssim": 0.97105,
+        "silhouette_iou": 0.97001
+      },
+      {
+        "view_name": "view_005_z0_el-05_az225.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 29.6729,
+        "bbox_psnr_db": 24.9042,
+        "ssim": 0.97195,
+        "silhouette_iou": 0.97526
+      },
+      {
+        "view_name": "view_006_z0_el-05_az270.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 30.7301,
+        "bbox_psnr_db": 26.6866,
+        "ssim": 0.97443,
+        "silhouette_iou": 0.9715
+      },
+      {
+        "view_name": "view_007_z0_el-05_az315.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 30.256,
+        "bbox_psnr_db": 25.8217,
+        "ssim": 0.97273,
+        "silhouette_iou": 0.9719
+      },
+      {
+        "view_name": "view_008_z0_el+38_az022.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 29.396,
+        "bbox_psnr_db": 26.7963,
+        "ssim": 0.96988,
+        "silhouette_iou": 0.97548
+      },
+      {
+        "view_name": "view_009_z0_el+38_az112.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 30.1423,
+        "bbox_psnr_db": 25.5688,
+        "ssim": 0.97731,
+        "silhouette_iou": 0.97794
+      },
+      {
+        "view_name": "view_010_z0_el+38_az202.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 29.6391,
+        "bbox_psnr_db": 24.9269,
+        "ssim": 0.97521,
+        "silhouette_iou": 0.97675
+      },
+      {
+        "view_name": "view_011_z0_el+38_az292.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 28.7416,
+        "bbox_psnr_db": 25.3697,
+        "ssim": 0.9641,
+        "silhouette_iou": 0.97095
+      },
+      {
+        "view_name": "close_00_roi_left_el+08_az320.png",
+        "group": "train_closeup",
+        "roi": "roi_left",
+        "resolution": [
+          768,
+          768
+        ],
+        "psnr_db": 27.3288,
+        "bbox_psnr_db": 24.819,
+        "ssim": 0.95727,
+        "silhouette_iou": 0.97666
+      },
+      {
+        "view_name": "close_01_roi_left_el+22_az035.png",
+        "group": "train_closeup",
+        "roi": "roi_left",
+        "resolution": [
+          768,
+          768
+        ],
+        "psnr_db": 25.276,
+        "bbox_psnr_db": 24.4364,
+        "ssim": 0.94438,
+        "silhouette_iou": 0.97197
+      },
+      {
+        "view_name": "close_02_roi_left_el+32_az125.png",
+        "group": "train_closeup",
+        "roi": "roi_left",
+        "resolution": [
+          768,
+          768
+        ],
+        "psnr_db": 28.3145,
+        "bbox_psnr_db": 25.7403,
+        "ssim": 0.96473,
+        "silhouette_iou": 0.97729
+      },
+      {
+        "view_name": "close_04_roi_right_el+10_az015.png",
+        "group": "train_closeup",
+        "roi": "roi_right",
+        "resolution": [
+          768,
+          768
+        ],
+        "psnr_db": 26.5868,
+        "bbox_psnr_db": 24.6003,
+        "ssim": 0.96044,
+        "silhouette_iou": 0.97495
+      },
+      {
+        "view_name": "close_05_roi_right_el+26_az100.png",
+        "group": "train_closeup",
+        "roi": "roi_right",
+        "resolution": [
+          768,
+          768
+        ],
+        "psnr_db": 28.05,
+        "bbox_psnr_db": 25.9877,
+        "ssim": 0.96035,
+        "silhouette_iou": 0.98102
+      },
+      {
+        "view_name": "close_06_roi_right_el+34_az195.png",
+        "group": "train_closeup",
+        "roi": "roi_right",
+        "resolution": [
+          768,
+          768
+        ],
+        "psnr_db": 28.2353,
+        "bbox_psnr_db": 25.6811,
+        "ssim": 0.96623,
+        "silhouette_iou": 0.98462
+      },
+      {
+        "view_name": "close_03_roi_left_el+14_az215.png",
+        "group": "holdout_closeup",
+        "roi": "roi_left",
+        "resolution": [
+          768,
+          768
+        ],
+        "psnr_db": 23.7374,
+        "bbox_psnr_db": 21.6844,
+        "ssim": 0.92667,
+        "silhouette_iou": 0.96418
+      },
+      {
+        "view_name": "close_07_roi_right_el+18_az290.png",
+        "group": "holdout_closeup",
+        "roi": "roi_right",
+        "resolution": [
+          768,
+          768
+        ],
+        "psnr_db": 26.0034,
+        "bbox_psnr_db": 24.279,
+        "ssim": 0.93588,
+        "silhouette_iou": 0.96768
+      }
+    ]
+  },
+  "glb_export": {
+    "glb_path": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\stage3_v4_planar\\export\\simple_japanese_tree_v4_textured.glb",
+    "file_bytes": 8291680,
+    "file_mb": 8.292,
+    "node_name": "SimpleJapaneseTree_Stage3_v4_Planar_Textured"
+  },
+  "glb_validation": {
+    "valid": true,
+    "glb_path": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\stage3_v4_planar\\export\\simple_japanese_tree_v4_textured.glb",
+    "file_bytes": 8291680,
+    "file_mb": 8.292,
+    "vertices": 95874,
+    "triangles": 86924,
+    "no_color_0": true,
+    "finite_ok": true,
+    "y_min": 0.0,
+    "min_winding_dot": 0.253707,
+    "texture_dims": [
+      2048,
+      2048
+    ],
+    "texture_std": 74.766,
+    "topology": {
+      "is_watertight": true,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "collapsed_edges": 0,
+      "unique_edges": 130386,
+      "welded_vertices": 43426,
+      "euler_characteristic": -36
+    },
+    "errors": [],
+    "warnings": []
+  },
+  "viewer": {
+    "viewer_html": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\stage3_v4_planar\\export\\simple_japanese_tree_v4_viewer.html",
+    "viewer_mb": 20.592,
+    "node_check_passed": true,
+    "build_s": 1.129
+  },
+  "qa_passed": true,
+  "posters": {
+    "clay_ab_poster": {
+      "path": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\stage3_v4_planar\\export\\v4_03_clay_ab_poster.png",
+      "rows": [
+        "Holdout close_03",
+        "Holdout close_07",
+        "Whole View A",
+        "Whole View B"
+      ]
+    },
+    "textured_ab_poster": {
+      "path": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\stage3_v4_planar\\export\\v4_03_textured_ab_poster.png",
+      "rows": [
+        "Holdout close_03",
+        "Holdout close_07",
+        "Bottom / Base View"
+      ],
+      "dca_v31_loaded": true
+    }
+  },
+  "outputs": {
+    "glb": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\stage3_v4_planar\\export\\simple_japanese_tree_v4_textured.glb",
+    "viewer_html": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\stage3_v4_planar\\export\\simple_japanese_tree_v4_viewer.html",
+    "clay_ab_poster_png": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\stage3_v4_planar\\export\\v4_03_clay_ab_poster.png",
+    "textured_ab_poster_png": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\stage3_v4_planar\\export\\v4_03_textured_ab_poster.png",
+    "bake_summary_json": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\stage3_v4_planar\\export\\v4_03_bake_summary.json",
+    "qa_report_json": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\stage3_v4_planar\\export\\v4_03_qa_report.json"
+  },
+  "total_elapsed_s": 45.173
+}

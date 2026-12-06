@@ -1,0 +1,14 @@
+{
+  "engine": "Brush 3D Gaussian Splatting",
+  "training_views": 12,
+  "max_resolution": 512,
+  "sh_degree": 1,
+  "total_steps": 2200,
+  "growth_stop_iter": 1100,
+  "stage2_wall_s": 32.418,
+  "splats_by_checkpoint": {
+    "stage2_1100": 24000,
+    "stage2_2200": 24000
+  },
+  "final_ply": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage2_gaussians\\stage2_2200.ply"
+}

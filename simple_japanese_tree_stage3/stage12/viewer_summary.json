@@ -1,0 +1,39 @@
+{
+  "ply": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage2_gaussians\\stage2_2200.ply",
+  "splat": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\simple_japanese_tree_3dgs.splat",
+  "splat_bytes": 708096,
+  "html": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\simple_japanese_tree_3dgs.html",
+  "html_bytes": 1143266,
+  "total_ply_splats": 24000,
+  "active_splats": 22128,
+  "sh_degree": 1,
+  "verified_cpu_ewa_psnr_db": null,
+  "node_check": "PASSED",
+  "elapsed_s": 0.396,
+  "scene_title": "Simple Japanese Tree",
+  "run_dir": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12",
+  "sparse_dir": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\clean_colmap_scene\\sparse\\0",
+  "images_dir": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\clean_colmap_scene\\images",
+  "min_opacity": 0.015,
+  "apply_yup": true,
+  "verify_psnr": false,
+  "qa_hooks": {
+    "canvas": "#glcanvas",
+    "stats": [
+      "#statSplats",
+      "#statFps",
+      "#statMode"
+    ],
+    "orbit_presets": [
+      "#btnReset",
+      "#btnFront",
+      "#btnSide",
+      "#btnTop"
+    ],
+    "captured_presets": "#colmapPresetRow button",
+    "runtime_functions": [
+      "setOrbitPreset(azim, elev, dist)",
+      "snapToColmapPreset(p)"
+    ]
+  }
+}
