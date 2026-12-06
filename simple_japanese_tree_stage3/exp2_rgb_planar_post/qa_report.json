@@ -1,0 +1,137 @@
+{
+  "qa_passed": true,
+  "viewer_html": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\exp2_rgb_planar_post\\exp2_ab_viewer.html",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "combinations_tested": 8,
+  "all_combinations_passed": true,
+  "matrix_results": [
+    {
+      "model": "v31",
+      "renderMode": "clay",
+      "passed": true,
+      "stats": {
+        "glError": 0,
+        "fps": 143.69,
+        "model": "v31",
+        "renderMode": "clay",
+        "vertCount": 81380,
+        "faceCount": 162832,
+        "canvasNonBlank": true
+      }
+    },
+    {
+      "model": "v31",
+      "renderMode": "patches",
+      "passed": true,
+      "stats": {
+        "glError": 0,
+        "fps": 143.69,
+        "model": "v31",
+        "renderMode": "patches",
+        "vertCount": 81380,
+        "faceCount": 162832,
+        "canvasNonBlank": true
+      }
+    },
+    {
+      "model": "v31",
+      "renderMode": "normal",
+      "passed": true,
+      "stats": {
+        "glError": 0,
+        "fps": 132.29,
+        "model": "v31",
+        "renderMode": "normal",
+        "vertCount": 81380,
+        "faceCount": 162832,
+        "canvasNonBlank": true
+      }
+    },
+    {
+      "model": "v31",
+      "renderMode": "wireframe",
+      "passed": true,
+      "stats": {
+        "glError": 0,
+        "fps": 132.29,
+        "model": "v31",
+        "renderMode": "wireframe",
+        "vertCount": 81380,
+        "faceCount": 162832,
+        "canvasNonBlank": true
+      }
+    },
+    {
+      "model": "exp2",
+      "renderMode": "clay",
+      "passed": true,
+      "stats": {
+        "glError": 0,
+        "fps": 119.92,
+        "model": "exp2",
+        "renderMode": "clay",
+        "vertCount": 41337,
+        "faceCount": 82746,
+        "canvasNonBlank": true
+      }
+    },
+    {
+      "model": "exp2",
+      "renderMode": "patches",
+      "passed": true,
+      "stats": {
+        "glError": 0,
+        "fps": 119.92,
+        "model": "exp2",
+        "renderMode": "patches",
+        "vertCount": 41337,
+        "faceCount": 82746,
+        "canvasNonBlank": true
+      }
+    },
+    {
+      "model": "exp2",
+      "renderMode": "normal",
+      "passed": true,
+      "stats": {
+        "glError": 0,
+        "fps": 122.29,
+        "model": "exp2",
+        "renderMode": "normal",
+        "vertCount": 41337,
+        "faceCount": 82746,
+        "canvasNonBlank": true
+      }
+    },
+    {
+      "model": "exp2",
+      "renderMode": "wireframe",
+      "passed": true,
+      "stats": {
+        "glError": 0,
+        "fps": 121.39,
+        "model": "exp2",
+        "renderMode": "wireframe",
+        "vertCount": 41337,
+        "faceCount": 82746,
+        "canvasNonBlank": true
+      }
+    }
+  ],
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "external_urls": [],
+  "static_external_urls": [],
+  "runtime_external_urls": [],
+  "screenshots": {
+    "qa_exp2_v31_clay.png": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\exp2_rgb_planar_post\\qa_exp2_v31_clay.png",
+    "qa_exp2_clay.png": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\exp2_rgb_planar_post\\qa_exp2_clay.png",
+    "qa_exp2_patches.png": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\exp2_rgb_planar_post\\qa_exp2_patches.png",
+    "qa_exp2_wireframe.png": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\exp2_rgb_planar_post\\qa_exp2_wireframe.png"
+  },
+  "elapsed_s": 5.034
+}

@@ -1,0 +1,458 @@
+{
+  "stage": "Stage 3.3 Multi-View Texture Bake + Sloyd GLB + WebGL2 Viewer",
+  "device": "cuda",
+  "peak_vram_mb": 1223.23,
+  "clay_gate_passed": true,
+  "force_bake": true,
+  "baked": true,
+  "skipped_reason": null,
+  "clay_audit_present": true,
+  "orig_triangles": 82746,
+  "bake_triangles": 82746,
+  "main_triangles": 82746,
+  "tsdf_triangles": 281308,
+  "decimation_stats": {
+    "applied": false,
+    "fallback_to_watertight_input": false,
+    "target_faces": 82746,
+    "chosen_aggressiveness": 3.0,
+    "orig_vertices": 41337,
+    "orig_triangles": 82746,
+    "bake_vertices": 41337,
+    "bake_triangles": 82746,
+    "open_edges": 0,
+    "non_manifold_edges": 0,
+    "euler_characteristic": -36,
+    "n_components": 1,
+    "is_watertight": true
+  },
+  "transform": {
+    "R_zup_to_yup": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    ],
+    "y_shift": -0.03301,
+    "y_min_after": 0.0,
+    "flipped_faces_yup": 0,
+    "min_face_normal_dot": 0.252745
+  },
+  "atlas_stats": {
+    "xatlas_width": 2677,
+    "xatlas_height": 2674,
+    "target_tex_size": 2048,
+    "xatlas_charts": 6085,
+    "xatlas_utilization": 0.832,
+    "pack_padding_raw_px": 4,
+    "effective_padding_px": 3.05,
+    "uv_min": 0.001953,
+    "uv_max": 0.997861,
+    "uv_vertices": 74649,
+    "triangles": 82746,
+    "winding_flipped_after_uv": 0,
+    "min_face_normal_dot": -1.0,
+    "neg_face_normal_dot_count": 1222,
+    "elapsed_s": 21.451
+  },
+  "crease_split_stats": {
+    "crease_angle_deg": 35.0,
+    "crease_z_thresh": 0.5,
+    "used_dca_face_normals": true,
+    "verts_before": 74649,
+    "verts_after": 81062,
+    "split_vertices_added": 6413,
+    "extra_smoothing_groups": 15910,
+    "neg_face_normal_dot_before": 16,
+    "neg_face_normal_dot_after": 0,
+    "min_face_normal_dot_before": -0.464135,
+    "min_face_normal_dot_after": 0.252745,
+    "elapsed_s": 1.958
+  },
+  "bake_stats": {
+    "tex_size": 2048,
+    "n_train_views": 18,
+    "n_whole_views": 12,
+    "n_closeup_views": 6,
+    "covered_texels": 1928970,
+    "coverage_pct": 45.99,
+    "unseen_crevice_texels": 153090,
+    "unseen_crevice_pct": 7.94,
+    "welded_vert_seen_pct": 96.26,
+    "crevice_fill_source": "mesh_surface_seen_diffusion",
+    "diffusion_iters": 160,
+    "top_k_views": 5,
+    "median_l1_thresh": 0.14,
+    "median_outliers_rejected": 22146,
+    "gutter_dilation_px": 8,
+    "depth_tol": 0.01291,
+    "cos_min": 0.15,
+    "alpha_min": 0.65,
+    "diff_steps": 60,
+    "tv_weight": 0.025,
+    "diff_loss_init": 0.00689,
+    "diff_loss_final": 0.00477,
+    "timings_s": {
+      "zbuf_and_gbuf_s": 1.267,
+      "multiview_bake_s": 1.071,
+      "crevice_and_dilation_s": 0.825,
+      "diff_refine_s": 8.893,
+      "total_bake_refine_s": 12.056
+    }
+  },
+  "photometric_audit": {
+    "bg_val": 0.0,
+    "elapsed_s": 1.916,
+    "whole_12": {
+      "n_views": 12,
+      "mean_psnr_db": 30.158,
+      "mean_bbox_psnr_db": 26.082,
+      "mean_ssim": 0.97262,
+      "mean_silhouette_iou": 0.97247
+    },
+    "train_closeups_6": {
+      "n_views": 6,
+      "mean_psnr_db": 27.295,
+      "mean_bbox_psnr_db": 25.207,
+      "mean_ssim": 0.9597,
+      "mean_silhouette_iou": 0.97698
+    },
+    "holdout_closeups_2": {
+      "n_views": 2,
+      "mean_psnr_db": 24.904,
+      "mean_bbox_psnr_db": 23.016,
+      "mean_ssim": 0.93335,
+      "mean_silhouette_iou": 0.96592
+    },
+    "all_views": {
+      "n_views": 20,
+      "mean_psnr_db": 28.774,
+      "mean_bbox_psnr_db": 25.513,
+      "mean_ssim": 0.96482,
+      "mean_silhouette_iou": 0.97317
+    },
+    "per_view": [
+      {
+        "view_name": "view_000_z0_el-05_az000.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 30.2107,
+        "bbox_psnr_db": 26.2033,
+        "ssim": 0.97472,
+        "silhouette_iou": 0.96898
+      },
+      {
+        "view_name": "view_001_z0_el-05_az045.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 29.953,
+        "bbox_psnr_db": 25.5364,
+        "ssim": 0.97386,
+        "silhouette_iou": 0.97118
+      },
+      {
+        "view_name": "view_002_z0_el-05_az090.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 30.7163,
+        "bbox_psnr_db": 26.5752,
+        "ssim": 0.97341,
+        "silhouette_iou": 0.97135
+      },
+      {
+        "view_name": "view_003_z0_el-05_az135.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 31.6,
+        "bbox_psnr_db": 28.0211,
+        "ssim": 0.97207,
+        "silhouette_iou": 0.97131
+      },
+      {
+        "view_name": "view_004_z0_el-05_az180.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 31.0664,
+        "bbox_psnr_db": 26.8314,
+        "ssim": 0.97034,
+        "silhouette_iou": 0.96988
+      },
+      {
+        "view_name": "view_005_z0_el-05_az225.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 29.8811,
+        "bbox_psnr_db": 25.104,
+        "ssim": 0.97282,
+        "silhouette_iou": 0.97546
+      },
+      {
+        "view_name": "view_006_z0_el-05_az270.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 30.6936,
+        "bbox_psnr_db": 26.6501,
+        "ssim": 0.97444,
+        "silhouette_iou": 0.97121
+      },
+      {
+        "view_name": "view_007_z0_el-05_az315.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 30.2321,
+        "bbox_psnr_db": 25.7677,
+        "ssim": 0.97301,
+        "silhouette_iou": 0.97241
+      },
+      {
+        "view_name": "view_008_z0_el+38_az022.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 29.0652,
+        "bbox_psnr_db": 26.4654,
+        "ssim": 0.96867,
+        "silhouette_iou": 0.97257
+      },
+      {
+        "view_name": "view_009_z0_el+38_az112.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 29.8379,
+        "bbox_psnr_db": 25.2773,
+        "ssim": 0.9766,
+        "silhouette_iou": 0.97722
+      },
+      {
+        "view_name": "view_010_z0_el+38_az202.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 29.8856,
+        "bbox_psnr_db": 25.1735,
+        "ssim": 0.97667,
+        "silhouette_iou": 0.97631
+      },
+      {
+        "view_name": "view_011_z0_el+38_az292.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 28.7556,
+        "bbox_psnr_db": 25.3837,
+        "ssim": 0.96479,
+        "silhouette_iou": 0.97173
+      },
+      {
+        "view_name": "close_00_roi_left_el+08_az320.png",
+        "group": "train_closeup",
+        "roi": "roi_left",
+        "resolution": [
+          768,
+          768
+        ],
+        "psnr_db": 27.713,
+        "bbox_psnr_db": 25.2032,
+        "ssim": 0.96055,
+        "silhouette_iou": 0.97688
+      },
+      {
+        "view_name": "close_01_roi_left_el+22_az035.png",
+        "group": "train_closeup",
+        "roi": "roi_left",
+        "resolution": [
+          768,
+          768
+        ],
+        "psnr_db": 25.2612,
+        "bbox_psnr_db": 24.4217,
+        "ssim": 0.9444,
+        "silhouette_iou": 0.96874
+      },
+      {
+        "view_name": "close_02_roi_left_el+32_az125.png",
+        "group": "train_closeup",
+        "roi": "roi_left",
+        "resolution": [
+          768,
+          768
+        ],
+        "psnr_db": 28.1641,
+        "bbox_psnr_db": 25.5901,
+        "ssim": 0.96668,
+        "silhouette_iou": 0.978
+      },
+      {
+        "view_name": "close_04_roi_right_el+10_az015.png",
+        "group": "train_closeup",
+        "roi": "roi_right",
+        "resolution": [
+          768,
+          768
+        ],
+        "psnr_db": 27.4554,
+        "bbox_psnr_db": 25.469,
+        "ssim": 0.96059,
+        "silhouette_iou": 0.97488
+      },
+      {
+        "view_name": "close_05_roi_right_el+26_az100.png",
+        "group": "train_closeup",
+        "roi": "roi_right",
+        "resolution": [
+          768,
+          768
+        ],
+        "psnr_db": 27.3045,
+        "bbox_psnr_db": 25.2422,
+        "ssim": 0.9594,
+        "silhouette_iou": 0.97985
+      },
+      {
+        "view_name": "close_06_roi_right_el+34_az195.png",
+        "group": "train_closeup",
+        "roi": "roi_right",
+        "resolution": [
+          768,
+          768
+        ],
+        "psnr_db": 27.8719,
+        "bbox_psnr_db": 25.3178,
+        "ssim": 0.96659,
+        "silhouette_iou": 0.98351
+      },
+      {
+        "view_name": "close_03_roi_left_el+14_az215.png",
+        "group": "holdout_closeup",
+        "roi": "roi_left",
+        "resolution": [
+          768,
+          768
+        ],
+        "psnr_db": 23.4878,
+        "bbox_psnr_db": 21.4349,
+        "ssim": 0.93128,
+        "silhouette_iou": 0.96411
+      },
+      {
+        "view_name": "close_07_roi_right_el+18_az290.png",
+        "group": "holdout_closeup",
+        "roi": "roi_right",
+        "resolution": [
+          768,
+          768
+        ],
+        "psnr_db": 26.3207,
+        "bbox_psnr_db": 24.5963,
+        "ssim": 0.93542,
+        "silhouette_iou": 0.96773
+      }
+    ]
+  },
+  "glb_export": {
+    "glb_path": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\exp2_rgb_planar_post\\export\\simple_japanese_tree_stage3_textured.glb",
+    "file_bytes": 8644024,
+    "file_mb": 8.644,
+    "node_name": "SimpleJapaneseTree_Stage3_Textured"
+  },
+  "glb_validation": {
+    "valid": true,
+    "glb_path": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\exp2_rgb_planar_post\\export\\simple_japanese_tree_stage3_textured.glb",
+    "file_bytes": 8644024,
+    "file_mb": 8.644,
+    "vertices": 81062,
+    "triangles": 82746,
+    "no_color_0": true,
+    "finite_ok": true,
+    "y_min": 0.0,
+    "min_winding_dot": 0.252745,
+    "texture_dims": [
+      2048,
+      2048
+    ],
+    "texture_std": 62.49,
+    "topology": {
+      "is_watertight": true,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "collapsed_edges": 0,
+      "unique_edges": 124119,
+      "welded_vertices": 41337,
+      "euler_characteristic": -36
+    },
+    "errors": [],
+    "warnings": []
+  },
+  "viewer": {
+    "viewer_html": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\exp2_rgb_planar_post\\export\\simple_japanese_tree_stage3_viewer.html",
+    "viewer_mb": 21.526,
+    "node_check_passed": true,
+    "build_s": 1.675
+  },
+  "outputs": {
+    "glb": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\exp2_rgb_planar_post\\export\\simple_japanese_tree_stage3_textured.glb",
+    "viewer_html": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\exp2_rgb_planar_post\\export\\simple_japanese_tree_stage3_viewer.html",
+    "bake_summary_json": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\exp2_rgb_planar_post\\export\\s3_04_texture_bake_summary.json",
+    "qa_report_json": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\exp2_rgb_planar_post\\export\\s3_04_qa_report.json",
+    "final_poster_png": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\exp2_rgb_planar_post\\export\\s3_04_final_poster.png"
+  },
+  "elapsed_s": 41.867,
+  "total_elapsed_s": 51.991,
+  "qa_passed": true
+}
