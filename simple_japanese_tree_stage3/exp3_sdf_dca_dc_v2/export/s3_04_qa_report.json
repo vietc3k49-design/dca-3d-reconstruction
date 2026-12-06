@@ -1,0 +1,51 @@
+{
+  "qa_passed": true,
+  "viewer_ready": true,
+  "fps_measured": 143.74,
+  "gl_error": 0,
+  "webgl_errors": [],
+  "console_errors": [],
+  "page_errors": [],
+  "hud_check": {
+    "hudWidthPx": 276,
+    "topBarFlexWrap": "nowrap",
+    "topBarHeightPx": 36,
+    "hud_constraints_passed": true
+  },
+  "camera_api_verified": true,
+  "modes_captured": [
+    "textured",
+    "clay_mt_dca",
+    "crease",
+    "old_tsdf"
+  ],
+  "stats_final": {
+    "ready": true,
+    "texLoaded": true,
+    "hasTexture": true,
+    "mode": 1,
+    "modeName": "clay_mt_dca",
+    "wireframe": true,
+    "fps": 143.74,
+    "framesRendered": 627,
+    "glError": 0,
+    "webglErrors": [],
+    "mainTris": 43256,
+    "tsdfTris": 281308,
+    "camera": {
+      "az": 0,
+      "el": 0.16,
+      "dist": 6.3744,
+      "target": [
+        0.0981,
+        1.1643,
+        -1.2735
+      ]
+    },
+    "canvasSize": [
+      1280,
+      800
+    ]
+  },
+  "elapsed_s": 8.68
+}

@@ -1,0 +1,460 @@
+{
+  "stage": "Stage 3.3 Multi-View Texture Bake + Sloyd GLB + WebGL2 Viewer",
+  "device": "cuda",
+  "peak_vram_mb": 1240.24,
+  "clay_gate_passed": true,
+  "force_bake": true,
+  "baked": true,
+  "skipped_reason": null,
+  "clay_audit_present": true,
+  "orig_triangles": 43256,
+  "bake_triangles": 43256,
+  "main_triangles": 43256,
+  "tsdf_triangles": 281308,
+  "decimation_stats": {
+    "applied": false,
+    "fallback_to_watertight_input": false,
+    "target_faces": 60000,
+    "chosen_aggressiveness": 3.0,
+    "orig_vertices": 21590,
+    "orig_triangles": 43256,
+    "bake_vertices": 21590,
+    "bake_triangles": 43256,
+    "open_edges": 0,
+    "non_manifold_edges": 0,
+    "euler_characteristic": -38,
+    "n_components": 1,
+    "is_watertight": true
+  },
+  "transform": {
+    "R_zup_to_yup": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    ],
+    "y_shift": -0.03324,
+    "y_min_after": 0.0,
+    "flipped_faces_yup": 0,
+    "min_face_normal_dot": 0.255194
+  },
+  "atlas_stats": {
+    "xatlas_width": 2395,
+    "xatlas_height": 2367,
+    "target_tex_size": 2048,
+    "xatlas_charts": 2363,
+    "xatlas_utilization": 0.8261,
+    "pack_padding_raw_px": 4,
+    "effective_padding_px": 3.41,
+    "uv_min": 0.001953,
+    "uv_max": 0.997839,
+    "uv_vertices": 37312,
+    "triangles": 43256,
+    "winding_flipped_after_uv": 0,
+    "min_face_normal_dot": -0.99984,
+    "neg_face_normal_dot_count": 735,
+    "elapsed_s": 19.466
+  },
+  "crease_split_stats": {
+    "crease_angle_deg": 35.0,
+    "crease_z_thresh": 0.5,
+    "used_dca_face_normals": true,
+    "verts_before": 37312,
+    "verts_after": 41207,
+    "split_vertices_added": 3895,
+    "extra_smoothing_groups": 9077,
+    "neg_face_normal_dot_before": 4,
+    "neg_face_normal_dot_after": 0,
+    "min_face_normal_dot_before": -0.237399,
+    "min_face_normal_dot_after": 0.255194,
+    "elapsed_s": 0.799
+  },
+  "bake_stats": {
+    "tex_size": 2048,
+    "n_train_views": 18,
+    "n_whole_views": 12,
+    "n_closeup_views": 6,
+    "covered_texels": 2401734,
+    "coverage_pct": 57.26,
+    "unseen_crevice_texels": 205712,
+    "unseen_crevice_pct": 8.57,
+    "welded_vert_seen_pct": 91.55,
+    "crevice_fill_source": "mesh_surface_seen_diffusion",
+    "diffusion_iters": 160,
+    "top_k_views": 5,
+    "median_l1_thresh": 0.14,
+    "median_outliers_rejected": 34957,
+    "gutter_dilation_px": 8,
+    "depth_tol": 0.01283,
+    "cos_min": 0.15,
+    "alpha_min": 0.65,
+    "diff_steps": 60,
+    "tv_weight": 0.025,
+    "diff_loss_init": 0.00704,
+    "diff_loss_final": 0.00456,
+    "timings_s": {
+      "zbuf_and_gbuf_s": 1.186,
+      "multiview_bake_s": 1.253,
+      "crevice_and_dilation_s": 0.384,
+      "diff_refine_s": 8.908,
+      "total_bake_refine_s": 11.73
+    }
+  },
+  "photometric_audit": {
+    "bg_val": 0.0,
+    "elapsed_s": 1.711,
+    "whole_12": {
+      "n_views": 12,
+      "mean_psnr_db": 29.444,
+      "mean_bbox_psnr_db": 25.368,
+      "mean_ssim": 0.96974,
+      "mean_silhouette_iou": 0.96929
+    },
+    "train_closeups_6": {
+      "n_views": 6,
+      "mean_psnr_db": 26.22,
+      "mean_bbox_psnr_db": 24.132,
+      "mean_ssim": 0.95437,
+      "mean_silhouette_iou": 0.97038
+    },
+    "holdout_closeups_2": {
+      "n_views": 2,
+      "mean_psnr_db": 24.341,
+      "mean_bbox_psnr_db": 22.452,
+      "mean_ssim": 0.92653,
+      "mean_silhouette_iou": 0.96368
+    },
+    "all_views": {
+      "n_views": 20,
+      "mean_psnr_db": 27.966,
+      "mean_bbox_psnr_db": 24.706,
+      "mean_ssim": 0.96081,
+      "mean_silhouette_iou": 0.96906
+    },
+    "per_view": [
+      {
+        "view_name": "view_000_z0_el-05_az000.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 29.614,
+        "bbox_psnr_db": 25.6066,
+        "ssim": 0.97031,
+        "silhouette_iou": 0.96593
+      },
+      {
+        "view_name": "view_001_z0_el-05_az045.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 29.5998,
+        "bbox_psnr_db": 25.1832,
+        "ssim": 0.9724,
+        "silhouette_iou": 0.97232
+      },
+      {
+        "view_name": "view_002_z0_el-05_az090.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 30.0067,
+        "bbox_psnr_db": 25.8656,
+        "ssim": 0.97051,
+        "silhouette_iou": 0.96886
+      },
+      {
+        "view_name": "view_003_z0_el-05_az135.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 30.9657,
+        "bbox_psnr_db": 27.3867,
+        "ssim": 0.9695,
+        "silhouette_iou": 0.96719
+      },
+      {
+        "view_name": "view_004_z0_el-05_az180.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 30.5911,
+        "bbox_psnr_db": 26.3561,
+        "ssim": 0.96858,
+        "silhouette_iou": 0.96568
+      },
+      {
+        "view_name": "view_005_z0_el-05_az225.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 29.279,
+        "bbox_psnr_db": 24.5019,
+        "ssim": 0.96988,
+        "silhouette_iou": 0.96904
+      },
+      {
+        "view_name": "view_006_z0_el-05_az270.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 30.123,
+        "bbox_psnr_db": 26.0795,
+        "ssim": 0.973,
+        "silhouette_iou": 0.96913
+      },
+      {
+        "view_name": "view_007_z0_el-05_az315.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 29.3692,
+        "bbox_psnr_db": 24.9047,
+        "ssim": 0.97124,
+        "silhouette_iou": 0.97141
+      },
+      {
+        "view_name": "view_008_z0_el+38_az022.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 28.2496,
+        "bbox_psnr_db": 25.6484,
+        "ssim": 0.96424,
+        "silhouette_iou": 0.96832
+      },
+      {
+        "view_name": "view_009_z0_el+38_az112.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 28.4889,
+        "bbox_psnr_db": 23.9324,
+        "ssim": 0.97253,
+        "silhouette_iou": 0.97198
+      },
+      {
+        "view_name": "view_010_z0_el+38_az202.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 29.3352,
+        "bbox_psnr_db": 24.623,
+        "ssim": 0.97386,
+        "silhouette_iou": 0.9738
+      },
+      {
+        "view_name": "view_011_z0_el+38_az292.png",
+        "group": "whole",
+        "roi": null,
+        "resolution": [
+          512,
+          512
+        ],
+        "psnr_db": 27.7033,
+        "bbox_psnr_db": 24.3314,
+        "ssim": 0.96085,
+        "silhouette_iou": 0.9678
+      },
+      {
+        "view_name": "close_00_roi_left_el+08_az320.png",
+        "group": "train_closeup",
+        "roi": "roi_left",
+        "resolution": [
+          768,
+          768
+        ],
+        "psnr_db": 25.7697,
+        "bbox_psnr_db": 23.2614,
+        "ssim": 0.95014,
+        "silhouette_iou": 0.96296
+      },
+      {
+        "view_name": "close_01_roi_left_el+22_az035.png",
+        "group": "train_closeup",
+        "roi": "roi_left",
+        "resolution": [
+          768,
+          768
+        ],
+        "psnr_db": 23.6585,
+        "bbox_psnr_db": 22.8189,
+        "ssim": 0.93384,
+        "silhouette_iou": 0.95815
+      },
+      {
+        "view_name": "close_02_roi_left_el+32_az125.png",
+        "group": "train_closeup",
+        "roi": "roi_left",
+        "resolution": [
+          768,
+          768
+        ],
+        "psnr_db": 27.3517,
+        "bbox_psnr_db": 24.7775,
+        "ssim": 0.96247,
+        "silhouette_iou": 0.97268
+      },
+      {
+        "view_name": "close_04_roi_right_el+10_az015.png",
+        "group": "train_closeup",
+        "roi": "roi_right",
+        "resolution": [
+          768,
+          768
+        ],
+        "psnr_db": 26.8041,
+        "bbox_psnr_db": 24.8177,
+        "ssim": 0.95873,
+        "silhouette_iou": 0.9712
+      },
+      {
+        "view_name": "close_05_roi_right_el+26_az100.png",
+        "group": "train_closeup",
+        "roi": "roi_right",
+        "resolution": [
+          768,
+          768
+        ],
+        "psnr_db": 26.3351,
+        "bbox_psnr_db": 24.2728,
+        "ssim": 0.95725,
+        "silhouette_iou": 0.97774
+      },
+      {
+        "view_name": "close_06_roi_right_el+34_az195.png",
+        "group": "train_closeup",
+        "roi": "roi_right",
+        "resolution": [
+          768,
+          768
+        ],
+        "psnr_db": 27.3993,
+        "bbox_psnr_db": 24.8452,
+        "ssim": 0.96376,
+        "silhouette_iou": 0.97957
+      },
+      {
+        "view_name": "close_03_roi_left_el+14_az215.png",
+        "group": "holdout_closeup",
+        "roi": "roi_left",
+        "resolution": [
+          768,
+          768
+        ],
+        "psnr_db": 23.8281,
+        "bbox_psnr_db": 21.773,
+        "ssim": 0.92872,
+        "silhouette_iou": 0.96627
+      },
+      {
+        "view_name": "close_07_roi_right_el+18_az290.png",
+        "group": "holdout_closeup",
+        "roi": "roi_right",
+        "resolution": [
+          768,
+          768
+        ],
+        "psnr_db": 24.8549,
+        "bbox_psnr_db": 23.1305,
+        "ssim": 0.92434,
+        "silhouette_iou": 0.9611
+      }
+    ]
+  },
+  "glb_export": {
+    "glb_path": "c:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\exp3_sdf_dca_dc_v2\\export\\simple_japanese_tree_stage3_textured.glb",
+    "file_bytes": 6916492,
+    "file_mb": 6.916,
+    "node_name": "SimpleJapaneseTree_Stage3_Textured"
+  },
+  "glb_validation": {
+    "valid": true,
+    "glb_path": "c:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\exp3_sdf_dca_dc_v2\\export\\simple_japanese_tree_stage3_textured.glb",
+    "file_bytes": 6916492,
+    "file_mb": 6.916,
+    "vertices": 41207,
+    "triangles": 43256,
+    "no_color_0": true,
+    "finite_ok": true,
+    "y_min": 0.0,
+    "min_winding_dot": 0.255194,
+    "texture_dims": [
+      2048,
+      2048
+    ],
+    "texture_std": 63.321,
+    "topology": {
+      "is_watertight": false,
+      "boundary_edges": 0,
+      "non_manifold_edges": 8,
+      "collapsed_edges": 0,
+      "unique_edges": 64876,
+      "welded_vertices": 21587,
+      "euler_characteristic": -33
+    },
+    "errors": [],
+    "warnings": [
+      "Non-watertight organic surface: boundary_edges=0, non_manifold_edges=8"
+    ]
+  },
+  "viewer": {
+    "viewer_html": "c:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\exp3_sdf_dca_dc_v2\\export\\simple_japanese_tree_stage3_viewer.html",
+    "viewer_mb": 19.344,
+    "node_check_passed": true,
+    "build_s": 1.313
+  },
+  "outputs": {
+    "glb": "c:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\exp3_sdf_dca_dc_v2\\export\\simple_japanese_tree_stage3_textured.glb",
+    "viewer_html": "c:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\exp3_sdf_dca_dc_v2\\export\\simple_japanese_tree_stage3_viewer.html",
+    "bake_summary_json": "c:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\exp3_sdf_dca_dc_v2\\export\\s3_04_texture_bake_summary.json",
+    "qa_report_json": "c:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\exp3_sdf_dca_dc_v2\\export\\s3_04_qa_report.json",
+    "final_poster_png": "c:\\doan\\colmap_sift\\stage1_ryzen5_output\\simple_japanese_tree_stage12\\stage3_come_mt_dca\\exp3_sdf_dca_dc_v2\\export\\s3_04_final_poster.png"
+  },
+  "elapsed_s": 37.312,
+  "total_elapsed_s": 47.076,
+  "qa_passed": true
+}
