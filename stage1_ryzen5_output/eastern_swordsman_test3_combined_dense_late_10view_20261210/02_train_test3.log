@@ -1,0 +1,11 @@
+[Init mode=connected] N=50,000 | cam_extent=6.323 | total_updates=168
+[Experiment Conn-768-P1a] ray=0.0 KL=0.0
+[Conn-768-P1a] upd= 40 | t= 30.07s | N=53,835 | acc=14/20 | 10v-1024 PSNR=28.240 dB SSIM=0.9511 | VRAM=999.0 MB
+[Experiment Conn-768-P1b] ray=4.0 KL=0.15
+[Conn-768-P1b] upd= 80 | t= 65.22s | N=53,835 | acc=28/40 | 10v-1024 PSNR=29.568 dB SSIM=0.9638 | VRAM=1060.1 MB
+[Experiment Conn-1024-P2a] ray=4.0 KL=0.15
+[Conn-1024-P2a] upd=144 | t=143.16s | N=79,290 | acc=51/72 | 10v-1024 PSNR=29.856 dB SSIM=0.9612 | VRAM=1352.6 MB
+[Experiment Conn-1024-Polish] ray=4.0 KL=0.15
+[Conn-1024-Polish] upd=168 | t=173.56s | N=79,290 | acc=63/84 | 10v-1024 PSNR=30.609 dB SSIM=0.9693 | VRAM=1460.4 MB
+
+[DONE mode=connected] t=173.84s | N=79,290 | Black PSNR=30.609 dB SSIM=0.9693 | Studio(0.12) PSNR=31.701 dB SSIM=0.9708 | acc=63/84 | max_kkt=1.00e-08 | VRAM=1460.4 MB

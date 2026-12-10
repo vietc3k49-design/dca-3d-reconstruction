@@ -1,0 +1,101 @@
+{
+  "test": "Test 3: dense Stage1 + late Stage2 densification",
+  "input_images": 10,
+  "stage1": {
+    "grid_shape": [
+      256,
+      201,
+      225
+    ],
+    "voxel_mm": 8.7644,
+    "n_connected_init": 50000,
+    "median_nn_mm": 9.329,
+    "elapsed_s": 18.528
+  },
+  "stage2": {
+    "growth_targets": {
+      "Conn-768-P1a": 54000,
+      "Conn-768-P1b": 0,
+      "Conn-1024-P2a": 80000,
+      "Conn-1024-Polish": 0
+    },
+    "updates": [
+      40,
+      40,
+      64,
+      24
+    ],
+    "total_updates": 168,
+    "ray_weight": 4.0,
+    "kl_weight": 0.15,
+    "final_splats": 79290,
+    "elapsed_s": 173.837,
+    "peak_vram_mb": 1460.38,
+    "accepted_groups": 63,
+    "rejected_groups": 21,
+    "black_psnr": 30.6092,
+    "black_ssim": 0.96926,
+    "studio_psnr": 31.7008,
+    "studio_ssim": 0.970806
+  },
+  "comparison": {
+    "train": {
+      "mean_psnr_db": {
+        "baseline": 31.8,
+        "test3": 31.5887,
+        "delta": -0.2113
+      },
+      "mean_ssim": {
+        "baseline": 0.97445,
+        "test3": 0.96966,
+        "delta": -0.00479
+      },
+      "mean_alpha_iou": {
+        "baseline": 0.971,
+        "test3": 0.9762,
+        "delta": 0.0052
+      }
+    },
+    "novel_6": {
+      "mean_psnr_db": {
+        "baseline": 25.58,
+        "test3": 25.4831,
+        "delta": -0.0969
+      },
+      "mean_ssim": {
+        "baseline": 0.91642,
+        "test3": 0.91512,
+        "delta": -0.0013
+      },
+      "mean_alpha_iou": {
+        "baseline": 0.94659,
+        "test3": 0.94908,
+        "delta": 0.00249
+      }
+    },
+    "lower_heldout": {
+      "mean_psnr_db": {
+        "baseline": 24.9922,
+        "test3": 24.7201,
+        "delta": -0.2721
+      },
+      "mean_ssim": {
+        "baseline": 0.90999,
+        "test3": 0.9081,
+        "delta": -0.00189
+      },
+      "mean_alpha_iou": {
+        "baseline": 0.96348,
+        "test3": 0.96503,
+        "delta": 0.00155
+      }
+    }
+  },
+  "artifacts": {
+    "ply": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_test3_combined_dense_late_10view_20261210\\gs_out\\connected_4view_stage2.ply",
+    "evaluator_json": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_test3_combined_dense_late_10view_20261210\\stage2_10view_comparison.json",
+    "comparison_preview": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_test3_combined_dense_late_10view_20261210\\swordsman_test3_vs_baseline.png",
+    "train_log": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_test3_combined_dense_late_10view_20261210\\02_train_test3.log",
+    "stage1_log": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_test3_combined_dense_late_10view_20261210\\01_hull_test3.log"
+  }
+}

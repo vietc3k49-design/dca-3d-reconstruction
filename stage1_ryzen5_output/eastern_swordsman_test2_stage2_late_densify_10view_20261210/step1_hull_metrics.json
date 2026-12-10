@@ -1,0 +1,23 @@
+{
+  "elapsed_s": 11.762,
+  "grid_shape": [
+    192,
+    151,
+    169
+  ],
+  "voxel_mm": 11.7012,
+  "raw_vh_voxels": 343034,
+  "carved_voxels": 324823,
+  "carved_pct": 5.309,
+  "n_3d_components": 2,
+  "n_base_pts": 32000,
+  "n_up_pts": 38000,
+  "median_nn_mm": 10.3508,
+  "topdown_fill_raw_mid": 0.4034,
+  "topdown_fill_carved_mid": 0.4188,
+  "base_median_nn_mm": 13.8581,
+  "mid_slice_iz": 96,
+  "mid_slice_z_m": 0.8877,
+  "p_min": 2.0,
+  "p_max": 4.8
+}

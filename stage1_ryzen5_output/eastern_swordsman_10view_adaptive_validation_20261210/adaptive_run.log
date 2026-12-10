@@ -1,0 +1,22 @@
+[Init mode=connected] N=38,000 | cam_extent=6.323 | total_updates=400
+[Experiment Conn-768-P1a] ray=0.0 KL=0.0
+[Conn-768-P1a] upd= 40 | t= 60.53s | N=53,605 | acc=14/20 | 10v-1024 PSNR=27.928 dB SSIM=0.9459 | VRAM=840.1 MB
+[Experiment Conn-768-P1b] ray=4.0 KL=0.15
+[Conn-768-P1b] upd= 80 | t=121.75s | N=53,605 | acc=28/40 | 10v-1024 PSNR=29.319 dB SSIM=0.9620 | VRAM=951.2 MB
+[Experiment Conn-1024-P2a] ray=4.0 KL=0.15
+[VALIDATION] upd=120 PSNR=24.5593 SSIM=0.913108 IoU=0.945739 worstPSNR=22.6309 d=(+0.000,+0.0000,+0.0000) plateau=0/4
+[VALIDATION] upd=140 PSNR=24.6242 SSIM=0.913810 IoU=0.946267 worstPSNR=22.6939 d=(+0.065,+0.0007,+0.0005) plateau=1/4
+[Conn-1024-P2a] upd=144 | t=282.43s | N=53,255 | acc=51/72 | 10v-1024 PSNR=30.211 dB SSIM=0.9696 | VRAM=1251.5 MB
+[Experiment Conn-1024-Polish] ray=4.0 KL=0.15
+[VALIDATION] upd=160 PSNR=24.7802 SSIM=0.915914 IoU=0.950864 worstPSNR=22.7552 d=(+0.156,+0.0021,+0.0046) plateau=0/4
+[Conn-1024-Polish] upd=168 | t=352.52s | N=53,255 | acc=59/84 | 10v-1024 PSNR=30.581 dB SSIM=0.9727 | VRAM=1251.5 MB
+[Experiment Conn-1024-AdaptiveContinue] ray=4.0 KL=0.15
+[VALIDATION] upd=180 PSNR=24.8282 SSIM=0.916360 IoU=0.952577 worstPSNR=22.7962 d=(+0.048,+0.0004,+0.0017) plateau=0/4
+[VALIDATION] upd=200 PSNR=24.8786 SSIM=0.916734 IoU=0.953699 worstPSNR=22.8342 d=(+0.050,+0.0004,+0.0011) plateau=0/4
+[VALIDATION] upd=220 PSNR=24.8947 SSIM=0.916860 IoU=0.954090 worstPSNR=22.8581 d=(+0.016,+0.0001,+0.0004) plateau=1/4
+[VALIDATION] upd=240 PSNR=24.9165 SSIM=0.916867 IoU=0.954421 worstPSNR=22.8607 d=(+0.022,+0.0000,+0.0003) plateau=2/4
+[VALIDATION] upd=260 PSNR=24.9414 SSIM=0.917001 IoU=0.954663 worstPSNR=22.8759 d=(+0.025,+0.0001,+0.0002) plateau=3/4
+[VALIDATION] upd=280 PSNR=24.9603 SSIM=0.917034 IoU=0.954974 worstPSNR=22.8841 d=(+0.019,+0.0000,+0.0003) plateau=4/4
+[Conn-1024-AdaptiveContinue] upd=280 | t=549.72s | N=53,255 | acc=100/140 | 10v-1024 PSNR=30.992 dB SSIM=0.9756 | VRAM=1251.5 MB
+[RESTORE] using best validation checkpoint from update 280
+[DONE mode=connected] t=549.99s | N=53,255 | Black PSNR=30.992 dB SSIM=0.9756 | Studio(0.12) PSNR=32.298 dB SSIM=0.9773 | acc=100/140 | max_kkt=1.00e-08 | VRAM=1251.5 MB

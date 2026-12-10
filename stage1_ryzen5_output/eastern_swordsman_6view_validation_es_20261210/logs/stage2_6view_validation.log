@@ -1,0 +1,14 @@
+[Init mode=connected] N=38,000 | cam_extent=6.323 | total_updates=400
+[Experiment Conn-768-P1a] ray=0.0 KL=0.0
+[Conn-768-P1a] upd= 40 | t= 44.16s | N=53,600 | acc=14/20 | 6v-1024 PSNR=28.011 dB SSIM=0.9489 | VRAM=805.3 MB
+[Experiment Conn-768-P1b] ray=4.0 KL=0.15
+[HELDOUT] step=120 PSNR=20.3919dB SSIM=0.87625 IoU=0.85171 worstPSNR=19.289 worstIoU=0.8109
+[Conn-768-P1b] upd=120 | t=159.67s | N=53,600 | acc=43/60 | 6v-1024 PSNR=30.890 dB SSIM=0.9717 | VRAM=917.4 MB
+[Experiment Conn-1024-P2a] ray=4.0 KL=0.15
+[HELDOUT] step=140 PSNR=20.4156dB SSIM=0.87694 IoU=0.85265 worstPSNR=19.301 worstIoU=0.8112
+[HELDOUT] step=160 PSNR=20.4172dB SSIM=0.87662 IoU=0.85317 worstPSNR=19.327 worstIoU=0.8117
+[HELDOUT] step=180 PSNR=20.4308dB SSIM=0.87650 IoU=0.85387 worstPSNR=19.351 worstIoU=0.8123
+[HELDOUT] step=200 PSNR=20.4394dB SSIM=0.87624 IoU=0.85431 worstPSNR=19.367 worstIoU=0.8123
+[EARLY STOP] step=200 reason=validation_plateau_patience; best_step=200
+
+[DONE mode=connected] t=324.54s | N=53,600 | Black PSNR=31.769 dB SSIM=0.9767 | Studio(0.12) PSNR=33.190 dB SSIM=0.9789 | acc=72/100 | max_kkt=1.00e-08 | VRAM=1224.8 MB

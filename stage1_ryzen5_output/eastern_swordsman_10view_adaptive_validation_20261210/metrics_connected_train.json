@@ -1,0 +1,830 @@
+{
+  "mode": "connected",
+  "input_views": [
+    "upper",
+    "lower",
+    "upper",
+    "lower",
+    "upper",
+    "lower",
+    "upper",
+    "lower",
+    "upper",
+    "lower"
+  ],
+  "ray_weight": 4.0,
+  "kl_weight": 0.15,
+  "elapsed_s": 549.989,
+  "peak_vram_mb": 1251.53,
+  "n_final_splats": 53255,
+  "psnr_4view_1024": 30.9917,
+  "ssim_4view_1024": 0.97557,
+  "psnr_4view_1024_studio": 32.2978,
+  "ssim_4view_1024_studio": 0.977288,
+  "accepted_groups": 100,
+  "rejected_groups": 40,
+  "total_groups": 140,
+  "total_attempted_updates": 280,
+  "max_kkt": 9.999998796044655e-09,
+  "ply_path": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_10view_adaptive_validation_20261210\\gs_out\\connected_4view_stage2.ply",
+  "per_view_black_1024": [
+    {
+      "label": "upper",
+      "psnr_db": 29.4585,
+      "ssim": 0.968589
+    },
+    {
+      "label": "lower",
+      "psnr_db": 30.2412,
+      "ssim": 0.971557
+    },
+    {
+      "label": "upper",
+      "psnr_db": 31.0194,
+      "ssim": 0.974977
+    },
+    {
+      "label": "lower",
+      "psnr_db": 33.0433,
+      "ssim": 0.980436
+    },
+    {
+      "label": "upper",
+      "psnr_db": 30.2874,
+      "ssim": 0.975482
+    },
+    {
+      "label": "lower",
+      "psnr_db": 29.8299,
+      "ssim": 0.973743
+    },
+    {
+      "label": "upper",
+      "psnr_db": 33.1987,
+      "ssim": 0.980612
+    },
+    {
+      "label": "lower",
+      "psnr_db": 30.11,
+      "ssim": 0.977178
+    },
+    {
+      "label": "upper",
+      "psnr_db": 31.1117,
+      "ssim": 0.975258
+    },
+    {
+      "label": "lower",
+      "psnr_db": 31.6172,
+      "ssim": 0.977865
+    }
+  ],
+  "per_view_studio_1024": [
+    {
+      "label": "upper",
+      "psnr_db": 30.8438,
+      "ssim": 0.970702
+    },
+    {
+      "label": "lower",
+      "psnr_db": 31.3838,
+      "ssim": 0.973012
+    },
+    {
+      "label": "upper",
+      "psnr_db": 32.1875,
+      "ssim": 0.976453
+    },
+    {
+      "label": "lower",
+      "psnr_db": 34.2196,
+      "ssim": 0.981783
+    },
+    {
+      "label": "upper",
+      "psnr_db": 31.7921,
+      "ssim": 0.977567
+    },
+    {
+      "label": "lower",
+      "psnr_db": 31.3643,
+      "ssim": 0.975914
+    },
+    {
+      "label": "upper",
+      "psnr_db": 34.3002,
+      "ssim": 0.98192
+    },
+    {
+      "label": "lower",
+      "psnr_db": 31.4973,
+      "ssim": 0.978955
+    },
+    {
+      "label": "upper",
+      "psnr_db": 32.4902,
+      "ssim": 0.977173
+    },
+    {
+      "label": "lower",
+      "psnr_db": 32.8994,
+      "ssim": 0.979402
+    }
+  ],
+  "timeline": [
+    {
+      "phase": "Conn-768-P1a",
+      "res": 768,
+      "scheduled_updates": 40,
+      "n_gaussians": 53605,
+      "accepted_groups": 14,
+      "rejected_groups": 6,
+      "elapsed_s": 60.53,
+      "psnr_4view_1024_black": 27.928,
+      "ssim_4view_1024_black": 0.94589,
+      "peak_vram_mb": 840.08
+    },
+    {
+      "phase": "Conn-768-P1b",
+      "res": 768,
+      "scheduled_updates": 80,
+      "n_gaussians": 53605,
+      "accepted_groups": 28,
+      "rejected_groups": 12,
+      "elapsed_s": 121.75,
+      "psnr_4view_1024_black": 29.319,
+      "ssim_4view_1024_black": 0.96202,
+      "peak_vram_mb": 951.22
+    },
+    {
+      "phase": "Conn-1024-P2a",
+      "res": 1024,
+      "scheduled_updates": 144,
+      "n_gaussians": 53255,
+      "accepted_groups": 51,
+      "rejected_groups": 21,
+      "elapsed_s": 282.43,
+      "psnr_4view_1024_black": 30.211,
+      "ssim_4view_1024_black": 0.96962,
+      "peak_vram_mb": 1251.53
+    },
+    {
+      "phase": "Conn-1024-Polish",
+      "res": 1024,
+      "scheduled_updates": 168,
+      "n_gaussians": 53255,
+      "accepted_groups": 59,
+      "rejected_groups": 25,
+      "elapsed_s": 352.52,
+      "psnr_4view_1024_black": 30.581,
+      "ssim_4view_1024_black": 0.97267,
+      "peak_vram_mb": 1251.53
+    },
+    {
+      "phase": "Conn-1024-AdaptiveContinue",
+      "res": 1024,
+      "scheduled_updates": 280,
+      "n_gaussians": 53255,
+      "accepted_groups": 100,
+      "rejected_groups": 40,
+      "elapsed_s": 549.72,
+      "psnr_4view_1024_black": 30.992,
+      "ssim_4view_1024_black": 0.97557,
+      "peak_vram_mb": 1251.53
+    }
+  ],
+  "validation": {
+    "views": [
+      "view_006_tier1_top_el+38_az292.png",
+      "view_009_tier2_mid_el+10_az030.png",
+      "view_010_tier2_mid_el+10_az060.png",
+      "view_013_tier2_mid_el+10_az150.png",
+      "view_016_tier2_mid_el+10_az240.png",
+      "view_018_tier2_mid_el+10_az300.png"
+    ],
+    "eval_every": 20,
+    "minimum_updates": 120,
+    "plateau_patience": 4,
+    "plateau_thresholds": {
+      "psnr_db": 0.1,
+      "ssim": 0.001,
+      "alpha_iou": 0.001
+    },
+    "max_updates": 400,
+    "stop_reason": "heldout_plateau_4_checks",
+    "best_step": 280,
+    "best_metrics": {
+      "mean_psnr_db": 24.960300022243974,
+      "mean_ssim": 0.9170339703559875,
+      "mean_alpha_iou": 0.9549742142359415,
+      "worst_psnr_db": 22.88405297869716,
+      "worst_alpha_iou": 0.9388171434402466,
+      "per_view": [
+        {
+          "view": "view_006_tier1_top_el+38_az292.png",
+          "psnr_db": 22.8841,
+          "ssim": 0.891318,
+          "alpha_iou": 0.938817
+        },
+        {
+          "view": "view_009_tier2_mid_el+10_az030.png",
+          "psnr_db": 23.1696,
+          "ssim": 0.906684,
+          "alpha_iou": 0.956892
+        },
+        {
+          "view": "view_010_tier2_mid_el+10_az060.png",
+          "psnr_db": 28.0448,
+          "ssim": 0.945492,
+          "alpha_iou": 0.970821
+        },
+        {
+          "view": "view_013_tier2_mid_el+10_az150.png",
+          "psnr_db": 26.3631,
+          "ssim": 0.925087,
+          "alpha_iou": 0.95476
+        },
+        {
+          "view": "view_016_tier2_mid_el+10_az240.png",
+          "psnr_db": 26.3803,
+          "ssim": 0.929441,
+          "alpha_iou": 0.969024
+        },
+        {
+          "view": "view_018_tier2_mid_el+10_az300.png",
+          "psnr_db": 22.92,
+          "ssim": 0.904182,
+          "alpha_iou": 0.939531
+        }
+      ],
+      "geometry_regularizers": {
+        "loss_out": 8.545539386003142e-05,
+        "loss_sdf": 3.2052072317112755e-06,
+        "loss_rad": 1.304393183382706e-05,
+        "loss_conn": 2.7963422806559265e-06,
+        "loss_lap": 1.1822552081827687e-05,
+        "loss_aniso": 0.000556745087177244,
+        "loss_opac": 3.26196637863993e-05,
+        "loss_radial_total": 0.00010170453292556976,
+        "loss_knn_total": 1.4618894362483613e-05,
+        "loss_iso_opac_total": 0.0005893647509636434
+      },
+      "scheduled_updates": 280,
+      "selection_score": 0.780005796426032
+    },
+    "history": [
+      {
+        "mean_psnr_db": 24.559309449240818,
+        "mean_ssim": 0.9131078124046326,
+        "mean_alpha_iou": 0.9457387626171112,
+        "worst_psnr_db": 22.630857116786242,
+        "worst_alpha_iou": 0.9326214790344238,
+        "per_view": [
+          {
+            "view": "view_006_tier1_top_el+38_az292.png",
+            "psnr_db": 22.6309,
+            "ssim": 0.888914,
+            "alpha_iou": 0.932621
+          },
+          {
+            "view": "view_009_tier2_mid_el+10_az030.png",
+            "psnr_db": 22.8763,
+            "ssim": 0.903317,
+            "alpha_iou": 0.946887
+          },
+          {
+            "view": "view_010_tier2_mid_el+10_az060.png",
+            "psnr_db": 27.3974,
+            "ssim": 0.939552,
+            "alpha_iou": 0.959202
+          },
+          {
+            "view": "view_013_tier2_mid_el+10_az150.png",
+            "psnr_db": 25.9467,
+            "ssim": 0.921615,
+            "alpha_iou": 0.948096
+          },
+          {
+            "view": "view_016_tier2_mid_el+10_az240.png",
+            "psnr_db": 25.8607,
+            "ssim": 0.926147,
+            "alpha_iou": 0.954948
+          },
+          {
+            "view": "view_018_tier2_mid_el+10_az300.png",
+            "psnr_db": 22.644,
+            "ssim": 0.899103,
+            "alpha_iou": 0.932678
+          }
+        ],
+        "geometry_regularizers": {
+          "loss_out": 1.6127092492612002e-05,
+          "loss_sdf": 1.118159810456005e-06,
+          "loss_rad": 1.6320554106861577e-05,
+          "loss_conn": 2.496681734596585e-06,
+          "loss_lap": 1.1629476338893398e-05,
+          "loss_aniso": 0.0004976783097685946,
+          "loss_opac": 3.501674078979436e-05,
+          "loss_radial_total": 3.3565806409929584e-05,
+          "loss_knn_total": 1.4126158073489983e-05,
+          "loss_iso_opac_total": 0.0005326950505583889
+        },
+        "scheduled_updates": 120,
+        "selection_score": 0.7717030118709461
+      },
+      {
+        "mean_psnr_db": 24.62421461025256,
+        "mean_ssim": 0.9138098259766897,
+        "mean_alpha_iou": 0.9462669988473257,
+        "worst_psnr_db": 22.693896959624553,
+        "worst_alpha_iou": 0.9334085583686829,
+        "per_view": [
+          {
+            "view": "view_006_tier1_top_el+38_az292.png",
+            "psnr_db": 22.6939,
+            "ssim": 0.889736,
+            "alpha_iou": 0.933409
+          },
+          {
+            "view": "view_009_tier2_mid_el+10_az030.png",
+            "psnr_db": 22.916,
+            "ssim": 0.903755,
+            "alpha_iou": 0.947193
+          },
+          {
+            "view": "view_010_tier2_mid_el+10_az060.png",
+            "psnr_db": 27.4465,
+            "ssim": 0.940251,
+            "alpha_iou": 0.958955
+          },
+          {
+            "view": "view_013_tier2_mid_el+10_az150.png",
+            "psnr_db": 26.0316,
+            "ssim": 0.922157,
+            "alpha_iou": 0.949195
+          },
+          {
+            "view": "view_016_tier2_mid_el+10_az240.png",
+            "psnr_db": 25.9507,
+            "ssim": 0.926553,
+            "alpha_iou": 0.955065
+          },
+          {
+            "view": "view_018_tier2_mid_el+10_az300.png",
+            "psnr_db": 22.7065,
+            "ssim": 0.900407,
+            "alpha_iou": 0.933785
+          }
+        ],
+        "geometry_regularizers": {
+          "loss_out": 2.3345415444216596e-05,
+          "loss_sdf": 1.3341466857497687e-06,
+          "loss_rad": 1.3683199482856096e-05,
+          "loss_conn": 2.7460621833591627e-06,
+          "loss_lap": 1.170530881545839e-05,
+          "loss_aniso": 0.0005130153478761873,
+          "loss_opac": 3.3409824511705274e-05,
+          "loss_radial_total": 3.836276161282246e-05,
+          "loss_knn_total": 1.4451370998817551e-05,
+          "loss_iso_opac_total": 0.0005464251723878926
+        },
+        "scheduled_updates": 140,
+        "selection_score": 0.7728218888341609
+      },
+      {
+        "mean_psnr_db": 24.780165320272687,
+        "mean_ssim": 0.9159141282240549,
+        "mean_alpha_iou": 0.9508643448352814,
+        "worst_psnr_db": 22.755234816848976,
+        "worst_alpha_iou": 0.9365822672843933,
+        "per_view": [
+          {
+            "view": "view_006_tier1_top_el+38_az292.png",
+            "psnr_db": 22.7552,
+            "ssim": 0.891073,
+            "alpha_iou": 0.936582
+          },
+          {
+            "view": "view_009_tier2_mid_el+10_az030.png",
+            "psnr_db": 23.0555,
+            "ssim": 0.905613,
+            "alpha_iou": 0.952423
+          },
+          {
+            "view": "view_010_tier2_mid_el+10_az060.png",
+            "psnr_db": 27.8048,
+            "ssim": 0.943242,
+            "alpha_iou": 0.965728
+          },
+          {
+            "view": "view_013_tier2_mid_el+10_az150.png",
+            "psnr_db": 26.1365,
+            "ssim": 0.924215,
+            "alpha_iou": 0.95186
+          },
+          {
+            "view": "view_016_tier2_mid_el+10_az240.png",
+            "psnr_db": 26.1363,
+            "ssim": 0.928347,
+            "alpha_iou": 0.961809
+          },
+          {
+            "view": "view_018_tier2_mid_el+10_az300.png",
+            "psnr_db": 22.7928,
+            "ssim": 0.902995,
+            "alpha_iou": 0.936784
+          }
+        ],
+        "geometry_regularizers": {
+          "loss_out": 3.174709544577162e-05,
+          "loss_sdf": 1.4483692618580882e-06,
+          "loss_rad": 1.4221707559609522e-05,
+          "loss_conn": 2.538978967102162e-06,
+          "loss_lap": 1.1698694325028379e-05,
+          "loss_aniso": 0.0005243663505972553,
+          "loss_opac": 3.30508439125866e-05,
+          "loss_radial_total": 4.741717226723923e-05,
+          "loss_knn_total": 1.423767329213054e-05,
+          "loss_iso_opac_total": 0.0005574171945098419
+        },
+        "scheduled_updates": 160,
+        "selection_score": 0.7764466847682426
+      },
+      {
+        "mean_psnr_db": 24.828196929916615,
+        "mean_ssim": 0.9163595736026764,
+        "mean_alpha_iou": 0.9525767664114634,
+        "worst_psnr_db": 22.7961730083437,
+        "worst_alpha_iou": 0.9374265670776367,
+        "per_view": [
+          {
+            "view": "view_006_tier1_top_el+38_az292.png",
+            "psnr_db": 22.7962,
+            "ssim": 0.891355,
+            "alpha_iou": 0.937427
+          },
+          {
+            "view": "view_009_tier2_mid_el+10_az030.png",
+            "psnr_db": 23.0858,
+            "ssim": 0.906,
+            "alpha_iou": 0.954292
+          },
+          {
+            "view": "view_010_tier2_mid_el+10_az060.png",
+            "psnr_db": 27.8716,
+            "ssim": 0.944006,
+            "alpha_iou": 0.968223
+          },
+          {
+            "view": "view_013_tier2_mid_el+10_az150.png",
+            "psnr_db": 26.1753,
+            "ssim": 0.92426,
+            "alpha_iou": 0.952808
+          },
+          {
+            "view": "view_016_tier2_mid_el+10_az240.png",
+            "psnr_db": 26.2107,
+            "ssim": 0.929007,
+            "alpha_iou": 0.965125
+          },
+          {
+            "view": "view_018_tier2_mid_el+10_az300.png",
+            "psnr_db": 22.8296,
+            "ssim": 0.903529,
+            "alpha_iou": 0.937586
+          }
+        ],
+        "geometry_regularizers": {
+          "loss_out": 5.16804513226249e-05,
+          "loss_sdf": 2.108066644950645e-06,
+          "loss_rad": 1.3706019723657903e-05,
+          "loss_conn": 2.578149658913535e-06,
+          "loss_lap": 1.1730593388135277e-05,
+          "loss_aniso": 0.0005348772534755639,
+          "loss_opac": 3.289664291758611e-05,
+          "loss_radial_total": 6.749453769123346e-05,
+          "loss_knn_total": 1.4308743047048813e-05,
+          "loss_iso_opac_total": 0.00056777389639315
+        },
+        "scheduled_updates": 180,
+        "selection_score": 0.7775865466274926
+      },
+      {
+        "mean_psnr_db": 24.878565445949476,
+        "mean_ssim": 0.9167340894540151,
+        "mean_alpha_iou": 0.9536988337834676,
+        "worst_psnr_db": 22.834179124363278,
+        "worst_alpha_iou": 0.9377079010009766,
+        "per_view": [
+          {
+            "view": "view_006_tier1_top_el+38_az292.png",
+            "psnr_db": 22.8342,
+            "ssim": 0.891614,
+            "alpha_iou": 0.937708
+          },
+          {
+            "view": "view_009_tier2_mid_el+10_az030.png",
+            "psnr_db": 23.1211,
+            "ssim": 0.906311,
+            "alpha_iou": 0.955678
+          },
+          {
+            "view": "view_010_tier2_mid_el+10_az060.png",
+            "psnr_db": 27.9405,
+            "ssim": 0.944535,
+            "alpha_iou": 0.969603
+          },
+          {
+            "view": "view_013_tier2_mid_el+10_az150.png",
+            "psnr_db": 26.2449,
+            "ssim": 0.92481,
+            "alpha_iou": 0.953472
+          },
+          {
+            "view": "view_016_tier2_mid_el+10_az240.png",
+            "psnr_db": 26.2705,
+            "ssim": 0.929337,
+            "alpha_iou": 0.96742
+          },
+          {
+            "view": "view_018_tier2_mid_el+10_az300.png",
+            "psnr_db": 22.8602,
+            "ssim": 0.903798,
+            "alpha_iou": 0.938313
+          }
+        ],
+        "geometry_regularizers": {
+          "loss_out": 6.479115805573207e-05,
+          "loss_sdf": 2.536309792554729e-06,
+          "loss_rad": 1.3557706820665298e-05,
+          "loss_conn": 2.6314245872617123e-06,
+          "loss_lap": 1.1764069443643916e-05,
+          "loss_aniso": 0.0005415942047982886,
+          "loss_opac": 3.2784786303182094e-05,
+          "loss_radial_total": 8.088517466895211e-05,
+          "loss_knn_total": 1.4395494030905628e-05,
+          "loss_iso_opac_total": 0.0005743789911014707
+        },
+        "scheduled_updates": 200,
+        "selection_score": 0.7785902988837392
+      },
+      {
+        "mean_psnr_db": 24.894718347660245,
+        "mean_ssim": 0.9168598155180613,
+        "mean_alpha_iou": 0.9540903369585673,
+        "worst_psnr_db": 22.85809612730125,
+        "worst_alpha_iou": 0.9380441904067993,
+        "per_view": [
+          {
+            "view": "view_006_tier1_top_el+38_az292.png",
+            "psnr_db": 22.8581,
+            "ssim": 0.891731,
+            "alpha_iou": 0.938044
+          },
+          {
+            "view": "view_009_tier2_mid_el+10_az030.png",
+            "psnr_db": 23.1327,
+            "ssim": 0.906464,
+            "alpha_iou": 0.956134
+          },
+          {
+            "view": "view_010_tier2_mid_el+10_az060.png",
+            "psnr_db": 27.953,
+            "ssim": 0.944749,
+            "alpha_iou": 0.969964
+          },
+          {
+            "view": "view_013_tier2_mid_el+10_az150.png",
+            "psnr_db": 26.2731,
+            "ssim": 0.924989,
+            "alpha_iou": 0.953814
+          },
+          {
+            "view": "view_016_tier2_mid_el+10_az240.png",
+            "psnr_db": 26.2804,
+            "ssim": 0.929339,
+            "alpha_iou": 0.967918
+          },
+          {
+            "view": "view_018_tier2_mid_el+10_az300.png",
+            "psnr_db": 22.8711,
+            "ssim": 0.903888,
+            "alpha_iou": 0.938669
+          }
+        ],
+        "geometry_regularizers": {
+          "loss_out": 7.070986413681994e-05,
+          "loss_sdf": 2.7309919079200274e-06,
+          "loss_rad": 1.19642923127252e-05,
+          "loss_conn": 2.6660652793757202e-06,
+          "loss_lap": 1.1793214171177692e-05,
+          "loss_aniso": 0.0005469260977937671,
+          "loss_opac": 3.275676793370071e-05,
+          "loss_radial_total": 8.540514835746516e-05,
+          "loss_knn_total": 1.4459279450553413e-05,
+          "loss_iso_opac_total": 0.0005796828657274678
+        },
+        "scheduled_updates": 220,
+        "selection_score": 0.7789215174649101
+      },
+      {
+        "mean_psnr_db": 24.916530601582902,
+        "mean_ssim": 0.9168667793273926,
+        "mean_alpha_iou": 0.9544205367565155,
+        "worst_psnr_db": 22.86069945720388,
+        "worst_alpha_iou": 0.9383352398872375,
+        "per_view": [
+          {
+            "view": "view_006_tier1_top_el+38_az292.png",
+            "psnr_db": 22.8607,
+            "ssim": 0.891505,
+            "alpha_iou": 0.938335
+          },
+          {
+            "view": "view_009_tier2_mid_el+10_az030.png",
+            "psnr_db": 23.1452,
+            "ssim": 0.906545,
+            "alpha_iou": 0.956452
+          },
+          {
+            "view": "view_010_tier2_mid_el+10_az060.png",
+            "psnr_db": 27.9799,
+            "ssim": 0.944958,
+            "alpha_iou": 0.970261
+          },
+          {
+            "view": "view_013_tier2_mid_el+10_az150.png",
+            "psnr_db": 26.3063,
+            "ssim": 0.925038,
+            "alpha_iou": 0.954179
+          },
+          {
+            "view": "view_016_tier2_mid_el+10_az240.png",
+            "psnr_db": 26.3227,
+            "ssim": 0.929299,
+            "alpha_iou": 0.96835
+          },
+          {
+            "view": "view_018_tier2_mid_el+10_az300.png",
+            "psnr_db": 22.8844,
+            "ssim": 0.903856,
+            "alpha_iou": 0.938947
+          }
+        ],
+        "geometry_regularizers": {
+          "loss_out": 7.697010039351154e-05,
+          "loss_sdf": 2.9312920436461017e-06,
+          "loss_rad": 1.2128811247134265e-05,
+          "loss_conn": 2.7185620519270193e-06,
+          "loss_lap": 1.1794600396474968e-05,
+          "loss_aniso": 0.000552141054979832,
+          "loss_opac": 3.2761857607983856e-05,
+          "loss_radial_total": 9.203020368429191e-05,
+          "loss_knn_total": 1.4513162448401988e-05,
+          "loss_iso_opac_total": 0.0005849029125878159
+        },
+        "scheduled_updates": 240,
+        "selection_score": 0.7792784615407633
+      },
+      {
+        "mean_psnr_db": 24.941393920337926,
+        "mean_ssim": 0.9170006314913431,
+        "mean_alpha_iou": 0.9546632965405782,
+        "worst_psnr_db": 22.875917383191773,
+        "worst_alpha_iou": 0.9386267066001892,
+        "per_view": [
+          {
+            "view": "view_006_tier1_top_el+38_az292.png",
+            "psnr_db": 22.8759,
+            "ssim": 0.891572,
+            "alpha_iou": 0.938627
+          },
+          {
+            "view": "view_009_tier2_mid_el+10_az030.png",
+            "psnr_db": 23.1646,
+            "ssim": 0.906701,
+            "alpha_iou": 0.956621
+          },
+          {
+            "view": "view_010_tier2_mid_el+10_az060.png",
+            "psnr_db": 28.0282,
+            "ssim": 0.945243,
+            "alpha_iou": 0.970514
+          },
+          {
+            "view": "view_013_tier2_mid_el+10_az150.png",
+            "psnr_db": 26.3369,
+            "ssim": 0.925022,
+            "alpha_iou": 0.954423
+          },
+          {
+            "view": "view_016_tier2_mid_el+10_az240.png",
+            "psnr_db": 26.3388,
+            "ssim": 0.929377,
+            "alpha_iou": 0.968591
+          },
+          {
+            "view": "view_018_tier2_mid_el+10_az300.png",
+            "psnr_db": 22.9039,
+            "ssim": 0.90409,
+            "alpha_iou": 0.939203
+          }
+        ],
+        "geometry_regularizers": {
+          "loss_out": 8.106545283676687e-05,
+          "loss_sdf": 3.0631968436225928e-06,
+          "loss_rad": 1.2396162363603276e-05,
+          "loss_conn": 2.7529088538792593e-06,
+          "loss_lap": 1.1818535919310787e-05,
+          "loss_aniso": 0.000553861872563849,
+          "loss_opac": 3.2703862993798054e-05,
+          "loss_radial_total": 9.652481204399274e-05,
+          "loss_knn_total": 1.4571444773190046e-05,
+          "loss_iso_opac_total": 0.0005865657355576471
+        },
+        "scheduled_updates": 260,
+        "selection_score": 0.7796834060122044
+      },
+      {
+        "mean_psnr_db": 24.960300022243974,
+        "mean_ssim": 0.9170339703559875,
+        "mean_alpha_iou": 0.9549742142359415,
+        "worst_psnr_db": 22.88405297869716,
+        "worst_alpha_iou": 0.9388171434402466,
+        "per_view": [
+          {
+            "view": "view_006_tier1_top_el+38_az292.png",
+            "psnr_db": 22.8841,
+            "ssim": 0.891318,
+            "alpha_iou": 0.938817
+          },
+          {
+            "view": "view_009_tier2_mid_el+10_az030.png",
+            "psnr_db": 23.1696,
+            "ssim": 0.906684,
+            "alpha_iou": 0.956892
+          },
+          {
+            "view": "view_010_tier2_mid_el+10_az060.png",
+            "psnr_db": 28.0448,
+            "ssim": 0.945492,
+            "alpha_iou": 0.970821
+          },
+          {
+            "view": "view_013_tier2_mid_el+10_az150.png",
+            "psnr_db": 26.3631,
+            "ssim": 0.925087,
+            "alpha_iou": 0.95476
+          },
+          {
+            "view": "view_016_tier2_mid_el+10_az240.png",
+            "psnr_db": 26.3803,
+            "ssim": 0.929441,
+            "alpha_iou": 0.969024
+          },
+          {
+            "view": "view_018_tier2_mid_el+10_az300.png",
+            "psnr_db": 22.92,
+            "ssim": 0.904182,
+            "alpha_iou": 0.939531
+          }
+        ],
+        "geometry_regularizers": {
+          "loss_out": 8.545539386003142e-05,
+          "loss_sdf": 3.2052072317112755e-06,
+          "loss_rad": 1.304393183382706e-05,
+          "loss_conn": 2.7963422806559265e-06,
+          "loss_lap": 1.1822552081827687e-05,
+          "loss_aniso": 0.000556745087177244,
+          "loss_opac": 3.26196637863993e-05,
+          "loss_radial_total": 0.00010170453292556976,
+          "loss_knn_total": 1.4618894362483613e-05,
+          "loss_iso_opac_total": 0.0005893647509636434
+        },
+        "scheduled_updates": 280,
+        "selection_score": 0.780005796426032
+      }
+    ],
+    "previously_reported_views": true
+  },
+  "final_reg_breakdown": {
+    "loss_out": 8.545539386003142e-05,
+    "loss_sdf": 3.2052072317112755e-06,
+    "loss_rad": 1.304393183382706e-05,
+    "loss_conn": 2.7963422806559265e-06,
+    "loss_lap": 1.1822552081827687e-05,
+    "loss_aniso": 0.000556745087177244,
+    "loss_opac": 3.26196637863993e-05,
+    "loss_radial_total": 0.00010170453292556976,
+    "loss_knn_total": 1.4618894362483613e-05,
+    "loss_iso_opac_total": 0.0005893647509636434
+  },
+  "final_proj_report": {
+    "step_idx": 144,
+    "alpha_carved_count": 12,
+    "n_components_before": 4,
+    "n_components_after": 2,
+    "pulled_ghost_count": 2,
+    "shell_pulled_count": 55
+  }
+}

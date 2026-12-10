@@ -1,0 +1,440 @@
+{
+  "mode": "connected",
+  "input_views": [
+    "upper",
+    "lower",
+    "upper",
+    "lower",
+    "upper",
+    "lower"
+  ],
+  "ray_weight": 4.0,
+  "kl_weight": 0.15,
+  "elapsed_s": 324.544,
+  "peak_vram_mb": 1224.76,
+  "n_final_splats": 53600,
+  "psnr_4view_1024": 31.7687,
+  "ssim_4view_1024": 0.97666,
+  "psnr_4view_1024_studio": 33.19,
+  "ssim_4view_1024_studio": 0.978887,
+  "accepted_groups": 72,
+  "rejected_groups": 28,
+  "total_groups": 100,
+  "total_attempted_updates": 200,
+  "max_kkt": 9.999934826234752e-09,
+  "ply_path": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_6view_validation_es_20261210\\gs_out\\connected_4view_stage2.ply",
+  "per_view_black_1024": [
+    {
+      "label": "upper",
+      "psnr_db": 29.6411,
+      "ssim": 0.969445
+    },
+    {
+      "label": "lower",
+      "psnr_db": 33.3594,
+      "ssim": 0.980267
+    },
+    {
+      "label": "upper",
+      "psnr_db": 32.6831,
+      "ssim": 0.978283
+    },
+    {
+      "label": "lower",
+      "psnr_db": 29.4094,
+      "ssim": 0.974036
+    },
+    {
+      "label": "upper",
+      "psnr_db": 34.1066,
+      "ssim": 0.97983
+    },
+    {
+      "label": "lower",
+      "psnr_db": 31.4129,
+      "ssim": 0.978098
+    }
+  ],
+  "per_view_studio_1024": [
+    {
+      "label": "upper",
+      "psnr_db": 31.0101,
+      "ssim": 0.971673
+    },
+    {
+      "label": "lower",
+      "psnr_db": 34.4915,
+      "ssim": 0.981919
+    },
+    {
+      "label": "upper",
+      "psnr_db": 34.096,
+      "ssim": 0.979959
+    },
+    {
+      "label": "lower",
+      "psnr_db": 30.8511,
+      "ssim": 0.976405
+    },
+    {
+      "label": "upper",
+      "psnr_db": 35.6764,
+      "ssim": 0.982841
+    },
+    {
+      "label": "lower",
+      "psnr_db": 33.0146,
+      "ssim": 0.980528
+    }
+  ],
+  "timeline": [
+    {
+      "phase": "Conn-768-P1a",
+      "res": 768,
+      "scheduled_updates": 40,
+      "n_gaussians": 53600,
+      "accepted_groups": 14,
+      "rejected_groups": 6,
+      "elapsed_s": 44.16,
+      "psnr_4view_1024_black": 28.011,
+      "ssim_4view_1024_black": 0.94891,
+      "peak_vram_mb": 805.26
+    },
+    {
+      "phase": "Conn-768-P1b",
+      "res": 768,
+      "scheduled_updates": 120,
+      "n_gaussians": 53600,
+      "accepted_groups": 43,
+      "rejected_groups": 17,
+      "elapsed_s": 159.67,
+      "psnr_4view_1024_black": 30.89,
+      "ssim_4view_1024_black": 0.9717,
+      "peak_vram_mb": 917.36
+    }
+  ],
+  "validation": {
+    "source_meta": "C:\\doan\\colmap_sift\\stage1_ryzen5_output\\eastern_swordsman_uniform36_4tier\\gt_eval\\cameras_meta.json",
+    "view_indices": [
+      6,
+      9,
+      10,
+      13,
+      16,
+      18
+    ],
+    "input_images_used_for_gradients": [
+      "upper",
+      "lower",
+      "upper",
+      "lower",
+      "upper",
+      "lower"
+    ],
+    "validation_views_used_for_gradients": false,
+    "check_every_updates": 20,
+    "minimum_updates": 120,
+    "plateau_patience": 4,
+    "max_updates_guard": 400,
+    "stop_reason": "validation_plateau_patience",
+    "last_step": 200,
+    "best_step": 200,
+    "best_metrics": {
+      "mean_psnr_db": 20.43940322947903,
+      "mean_ssim": 0.8762383361657461,
+      "mean_alpha_iou": 0.8543058314447123,
+      "worst_view_psnr_db": 19.36711037070663,
+      "worst_view_alpha_iou": 0.8122618503276939,
+      "per_view": [
+        {
+          "name": "view_006_eval",
+          "psnr_db": 19.3671,
+          "ssim": 0.860255,
+          "alpha_iou": 0.890325
+        },
+        {
+          "name": "view_009_eval",
+          "psnr_db": 19.6837,
+          "ssim": 0.866265,
+          "alpha_iou": 0.812262
+        },
+        {
+          "name": "view_010_eval",
+          "psnr_db": 21.8199,
+          "ssim": 0.881163,
+          "alpha_iou": 0.848142
+        },
+        {
+          "name": "view_013_eval",
+          "psnr_db": 20.726,
+          "ssim": 0.878878,
+          "alpha_iou": 0.856953
+        },
+        {
+          "name": "view_016_eval",
+          "psnr_db": 21.6215,
+          "ssim": 0.909455,
+          "alpha_iou": 0.886764
+        },
+        {
+          "name": "view_018_eval",
+          "psnr_db": 19.4181,
+          "ssim": 0.861414,
+          "alpha_iou": 0.83139
+        }
+      ]
+    },
+    "history": [
+      {
+        "step": 120,
+        "mean_psnr_db": 20.391891628641247,
+        "mean_ssim": 0.8762520054976145,
+        "mean_alpha_iou": 0.8517092231806517,
+        "worst_view_psnr_db": 19.289258814229143,
+        "worst_view_alpha_iou": 0.8109042294398118,
+        "per_view": [
+          {
+            "name": "view_006_eval",
+            "psnr_db": 19.2893,
+            "ssim": 0.860549,
+            "alpha_iou": 0.886704
+          },
+          {
+            "name": "view_009_eval",
+            "psnr_db": 19.6112,
+            "ssim": 0.866309,
+            "alpha_iou": 0.810904
+          },
+          {
+            "name": "view_010_eval",
+            "psnr_db": 21.7619,
+            "ssim": 0.881171,
+            "alpha_iou": 0.845919
+          },
+          {
+            "name": "view_013_eval",
+            "psnr_db": 20.711,
+            "ssim": 0.878673,
+            "alpha_iou": 0.854459
+          },
+          {
+            "name": "view_016_eval",
+            "psnr_db": 21.5709,
+            "ssim": 0.908861,
+            "alpha_iou": 0.88322
+          },
+          {
+            "name": "view_018_eval",
+            "psnr_db": 19.407,
+            "ssim": 0.86195,
+            "alpha_iou": 0.829048
+          }
+        ]
+      },
+      {
+        "step": 140,
+        "mean_psnr_db": 20.41563805370407,
+        "mean_ssim": 0.8769381443659464,
+        "mean_alpha_iou": 0.8526472836597976,
+        "worst_view_psnr_db": 19.30127237113171,
+        "worst_view_alpha_iou": 0.8111864163132771,
+        "per_view": [
+          {
+            "name": "view_006_eval",
+            "psnr_db": 19.3013,
+            "ssim": 0.860968,
+            "alpha_iou": 0.887588
+          },
+          {
+            "name": "view_009_eval",
+            "psnr_db": 19.6523,
+            "ssim": 0.866833,
+            "alpha_iou": 0.811186
+          },
+          {
+            "name": "view_010_eval",
+            "psnr_db": 21.7964,
+            "ssim": 0.881825,
+            "alpha_iou": 0.846975
+          },
+          {
+            "name": "view_013_eval",
+            "psnr_db": 20.7283,
+            "ssim": 0.880003,
+            "alpha_iou": 0.855257
+          },
+          {
+            "name": "view_016_eval",
+            "psnr_db": 21.5943,
+            "ssim": 0.909691,
+            "alpha_iou": 0.885067
+          },
+          {
+            "name": "view_018_eval",
+            "psnr_db": 19.4213,
+            "ssim": 0.862309,
+            "alpha_iou": 0.829809
+          }
+        ]
+      },
+      {
+        "step": 160,
+        "mean_psnr_db": 20.417230457991895,
+        "mean_ssim": 0.876619557539622,
+        "mean_alpha_iou": 0.853172257187059,
+        "worst_view_psnr_db": 19.32715943650379,
+        "worst_view_alpha_iou": 0.8117124360005078,
+        "per_view": [
+          {
+            "name": "view_006_eval",
+            "psnr_db": 19.3272,
+            "ssim": 0.860648,
+            "alpha_iou": 0.888575
+          },
+          {
+            "name": "view_009_eval",
+            "psnr_db": 19.6471,
+            "ssim": 0.866441,
+            "alpha_iou": 0.811712
+          },
+          {
+            "name": "view_010_eval",
+            "psnr_db": 21.7847,
+            "ssim": 0.881499,
+            "alpha_iou": 0.847337
+          },
+          {
+            "name": "view_013_eval",
+            "psnr_db": 20.7224,
+            "ssim": 0.879391,
+            "alpha_iou": 0.855814
+          },
+          {
+            "name": "view_016_eval",
+            "psnr_db": 21.5965,
+            "ssim": 0.909606,
+            "alpha_iou": 0.885547
+          },
+          {
+            "name": "view_018_eval",
+            "psnr_db": 19.4254,
+            "ssim": 0.862133,
+            "alpha_iou": 0.830047
+          }
+        ]
+      },
+      {
+        "step": 180,
+        "mean_psnr_db": 20.430763376372607,
+        "mean_ssim": 0.8765020370483398,
+        "mean_alpha_iou": 0.8538747435470148,
+        "worst_view_psnr_db": 19.35119413172432,
+        "worst_view_alpha_iou": 0.8123018443030634,
+        "per_view": [
+          {
+            "name": "view_006_eval",
+            "psnr_db": 19.3512,
+            "ssim": 0.860674,
+            "alpha_iou": 0.889574
+          },
+          {
+            "name": "view_009_eval",
+            "psnr_db": 19.6592,
+            "ssim": 0.866462,
+            "alpha_iou": 0.812302
+          },
+          {
+            "name": "view_010_eval",
+            "psnr_db": 21.812,
+            "ssim": 0.881424,
+            "alpha_iou": 0.847946
+          },
+          {
+            "name": "view_013_eval",
+            "psnr_db": 20.7173,
+            "ssim": 0.879214,
+            "alpha_iou": 0.856172
+          },
+          {
+            "name": "view_016_eval",
+            "psnr_db": 21.6199,
+            "ssim": 0.909437,
+            "alpha_iou": 0.8866
+          },
+          {
+            "name": "view_018_eval",
+            "psnr_db": 19.425,
+            "ssim": 0.861802,
+            "alpha_iou": 0.830655
+          }
+        ]
+      },
+      {
+        "step": 200,
+        "mean_psnr_db": 20.43940322947903,
+        "mean_ssim": 0.8762383361657461,
+        "mean_alpha_iou": 0.8543058314447123,
+        "worst_view_psnr_db": 19.36711037070663,
+        "worst_view_alpha_iou": 0.8122618503276939,
+        "per_view": [
+          {
+            "name": "view_006_eval",
+            "psnr_db": 19.3671,
+            "ssim": 0.860255,
+            "alpha_iou": 0.890325
+          },
+          {
+            "name": "view_009_eval",
+            "psnr_db": 19.6837,
+            "ssim": 0.866265,
+            "alpha_iou": 0.812262
+          },
+          {
+            "name": "view_010_eval",
+            "psnr_db": 21.8199,
+            "ssim": 0.881163,
+            "alpha_iou": 0.848142
+          },
+          {
+            "name": "view_013_eval",
+            "psnr_db": 20.726,
+            "ssim": 0.878878,
+            "alpha_iou": 0.856953
+          },
+          {
+            "name": "view_016_eval",
+            "psnr_db": 21.6215,
+            "ssim": 0.909455,
+            "alpha_iou": 0.886764
+          },
+          {
+            "name": "view_018_eval",
+            "psnr_db": 19.4181,
+            "ssim": 0.861414,
+            "alpha_iou": 0.83139
+          }
+        ]
+      }
+    ]
+  },
+  "final_reg_breakdown": {
+    "loss_out": 1.2179373361676907e-05,
+    "loss_sdf": 7.572757943583904e-07,
+    "loss_rad": 1.1272037836469487e-05,
+    "loss_conn": 2.2138257119282982e-06,
+    "loss_lap": 1.332877126358641e-05,
+    "loss_aniso": 0.0005597401866485324,
+    "loss_opac": 3.742425144778781e-05,
+    "loss_radial_total": 2.4208686992504784e-05,
+    "loss_knn_total": 1.5542596975514708e-05,
+    "loss_iso_opac_total": 0.0005971644380963203
+  },
+  "final_proj_report": {
+    "step_idx": 200,
+    "alpha_carved_count": 351,
+    "n_components_before": 1,
+    "n_components_after": 1,
+    "pulled_ghost_count": 0,
+    "shell_pulled_count": 111
+  }
+}

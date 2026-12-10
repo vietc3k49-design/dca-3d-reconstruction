@@ -1,0 +1,9 @@
+========================================================================
+[Step 1] 10-View Visual Hull & Adaptive Superellipse (Lp) Hull
+========================================================================
+Loaded 10 views | scene_center=[-0.3277040123939514, 0.21565599739551544, 0.8001195788383484] | cam_extent=6.3226 m
+Grid (256, 201, 225) | voxel=8.76 mm | origin=[-1.4800848960876465, -0.5909421443939209, -0.2343522608280182] | span=[2.2349205017089844, 1.7528789043426514, 1.9632242918014526]
+Raw Visual Hull voxels: 816,699
+Saved init_baseline_visual_hull.npz (N=32000, median_nn=14.00 mm)
+Saved init_connected_superellipse.npz (N=50000, 3D comps=2, median_nn=9.33 mm)
+[DONE in 18.53s] Metrics: {"elapsed_s": 18.528, "grid_shape": [256, 201, 225], "voxel_mm": 8.7644, "raw_vh_voxels": 816699, "carved_voxels": 778777, "carved_pct": 4.643, "n_3d_components": 2, "n_base_pts": 32000, "n_up_pts": 50000, "median_nn_mm": 9.329, "topdown_fill_raw_mid": 0.3841, "topdown_fill_carved_mid": 0.4012, "base_median_nn_mm": 13.998, "mid_slice_iz": 130, "mid_slice_z_m": 0.905, "p_min": 2.0, "p_max": 4.8}
