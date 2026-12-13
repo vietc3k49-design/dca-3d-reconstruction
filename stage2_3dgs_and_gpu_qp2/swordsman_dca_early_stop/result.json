@@ -1,0 +1,38 @@
+{
+  "best": {
+    "mode": "free",
+    "step": 2175,
+    "N": 231318,
+    "wall_s": 224.85120490000008,
+    "train_export_s": 214.16569800000002,
+    "eval_s": 0.6061929000006785,
+    "passed": true,
+    "psnr_db": 27.856064283671696,
+    "foreground_psnr_db": 23.51590577261028,
+    "alpha_iou": 0.9587060689926148,
+    "foreground_edge_mae": 0.026512579619884492,
+    "rmse255": 17.018504731862187,
+    "relative_change": 0.01941718940730952,
+    "streak": 3,
+    "stop": true
+  },
+  "last": {
+    "mode": "free",
+    "step": 2175,
+    "N": 231318,
+    "wall_s": 224.85120490000008,
+    "train_export_s": 214.16569800000002,
+    "eval_s": 0.6061929000006785,
+    "passed": true,
+    "psnr_db": 27.856064283671696,
+    "foreground_psnr_db": 23.51590577261028,
+    "alpha_iou": 0.9587060689926148,
+    "foreground_edge_mae": 0.026512579619884492,
+    "rmse255": 17.018504731862187,
+    "relative_change": 0.01941718940730952,
+    "streak": 3,
+    "stop": true
+  },
+  "elapsed": 225.1244244999998,
+  "sha256": "9a7617cbe2abc1cf9bdf3bfd759c7cfad6333aa798f35367211de9321321144b"
+}
