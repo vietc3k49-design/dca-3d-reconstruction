@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DCA Studio · Dựng 3D từ ảnh</title>
+<link rel="icon" href="/web/mark.svg">
+<link rel="stylesheet" href="/web/style.css">
+<script defer src="/web/studio.js"></script>
+</head>
+<body>
+<header><div class="bar">
+  <a class="brand" href="#new"><img src="/web/mark.svg" alt="" width="36" height="40">DCA Studio</a>
+  <nav><a href="#new" id="navNew"><i data-icon="cube"></i>Dựng mô hình</a>
+       <a href="#projects" id="navProjects"><i data-icon="folder"></i>Dự án của tôi</a></nav>
+  <span id="local"><b></b>Chạy trên máy này</span>
+  <button class="link" data-help><i data-icon="help"></i>Hướng dẫn</button>
+</div></header>
+<main>
+ <div id="notice" role="alert" hidden></div>
+ <section id="create" hidden>
+  <p id="upgrade" role="alert" hidden>Phiên đang mở chưa có tách nền. Mở lại <strong>Mo DCA Studio.cmd</strong> và dùng <a href="http://127.0.0.1:8766/">DCA Studio đã cập nhật</a>.</p>
+  <div class="heading"><h1>Dựng 3D từ ảnh</h1><p>Chọn từ 2 đến 50 ảnh chụp cùng một vật thể hoặc khung cảnh từ nhiều góc.</p></div>
+  <form id="setup">
+   <section class="upload panel">
+    <div class="row"><h2>Ảnh đầu vào <span id="count" aria-live="polite">0 / 50</span></h2>
+      <button type="button" id="clear" class="link" hidden><i data-icon="trash"></i>Bỏ tất cả</button>
+    </div>
+    <input type="file" multiple id="photos" accept="image/jpeg,image/png,image/webp" hidden>
+    <div id="drop">
+     <div id="empty">
+      <div class="art" aria-hidden="true"><span></span><span></span><span></span></div>
+      <h3>Kéo và thả ảnh vào đây</h3>
+      <p>JPG, PNG hoặc WebP · Tối đa 25 MB mỗi ảnh</p>
+      <button type="button" data-pick class="btn"><i data-icon="plus"></i>Chọn ảnh</button>
+     </div>
+     <div id="filled" hidden>
+      <div id="grid"></div>
+      <div class="row"><p id="weight"></p><button data-pick class="btn outline" type="button"><i data-icon="plus"></i>Thêm ảnh</button></div>
+     </div>
+    </div>
+    <div class="tip"><i data-icon="bulb"></i><span id="tip">Nên dùng 12–36 ảnh rõ nét, có vùng chồng lấp.</span><button type="button" data-help class="link">Mẹo chụp ảnh<i data-icon="arrow"></i></button></div>
+   </section>
+   <aside class="panel settings">
+    <h2>Thiết lập mô hình</h2>
+    <label for="name">Tên dự án</label>
+    <input id="name" maxlength="80" type="text" placeholder="Mô hình của tôi" autocomplete="off">
+    <fieldset><legend>Chất lượng dựng</legend>
+      <label class="choice"><input name="quality" value="quick" type="radio"><i data-icon="bolt"></i><span>Nhanh<small>Xem thử bố cục và góc chụp</small></span></label>
+      <label class="choice"><input name="quality" value="standard" type="radio" checked><i data-icon="layers"></i><span>Tiêu chuẩn<small>Nhiều chi tiết hơn, dựng lâu hơn</small></span></label>
+    </fieldset>
+    <fieldset id="background" aria-describedby="bgHint"><legend>Xử lý nền</legend>
+      <div class="modes">
+        <label><input name="background" value="gpu" type="radio">AI GPU 288</label>
+        <label><input name="background" value="template" type="radio">Dùng mẫu ảnh đầu</label>
+        <label><input name="background" value="auto" type="radio" checked>Tự động (AI)</label>
+        <label><input name="background" value="fast" type="radio">Không AI</label>
+        <label><input name="background" value="keep" type="radio">Giữ nền</label>
+        <label><input name="background" value="point" type="radio">Chọn vật</label>
+      </div>
+      <p id="bgHint" aria-live="polite"></p>
+      <button hidden type="button" id="pickPoint" aria-label="Chọn vật cần giữ trên ảnh đầu tiên" aria-describedby="bgHint">
+        <img id="firstPhoto" alt="Ảnh đầu tiên" draggable="false"><span id="pin" hidden></span>
+      </button>
+    </fieldset>
+    <div class="output"><b>Tệp đầu ra</b><span>PLY</span><span>SPLAT</span><span>HTML</span></div>
+    <button id="start" class="btn" type="submit" disabled><i data-icon="cube"></i>Bắt đầu dựng 3D</button>
+    <p id="hint" aria-live="polite">Chọn ít nhất 2 ảnh để bắt đầu</p>
+   </aside>
+  </form>
+ </section>
+ <section id="projects" hidden>
+  <div class="heading row"><h1>Dự án của tôi</h1><a class="btn" href="#new"><i data-icon="plus"></i>Dựng mô hình</a></div>
+  <div id="list"></div>
+ </section>
+ <section id="job" hidden>
+  <a href="#projects" class="link back"><i data-icon="left"></i>Dự án của tôi</a>
+  <div class="row heading"><div><h1 id="title"></h1><p id="info"></p></div><a id="other" href="#new" class="btn outline"><i data-icon="plus"></i>Dựng mô hình mới</a></div>
+  <div id="working" class="panel">
+    <div id="cover"></div>
+    <div id="progress">
+     <div class="row"><h2 id="status"></h2><span id="time"></span></div>
+     <div id="track"><div class="row"><progress max="100" value="0"></progress><b id="pct"></b></div>
+     <ol id="steps"><li>Đọc ảnh</li><li>Ghép góc chụp</li><li>Dựng 3D</li><li>Xuất tệp</li></ol></div>
+     <p id="message" aria-live="polite"></p>
+     <div class="row"><button id="stop" class="btn outline">Dừng dựng</button><a id="retry" href="#new" class="btn">Chọn lại ảnh</a><a id="log" target="_blank" class="link">Nhật ký<i data-icon="arrow"></i></a></div>
+    </div>
+  </div>
+  <div id="ready" hidden>
+   <p id="partial" hidden></p>
+   <p id="maskCount" hidden></p>
+   <div id="viewport"></div>
+   <div class="row files"><h2>Tải về</h2><a class="btn outline" data-download="model.ply"><i data-icon="download"></i>PLY</a><a class="btn outline" data-download="model.splat"><i data-icon="download"></i>SPLAT</a><a class="btn" data-download="viewer.html"><i data-icon="download"></i>Trình xem HTML</a></div>
+   <figure id="masks" hidden>
+    <figcaption><a target="_blank" rel="noopener" class="link">Xem ảnh tách nền<i data-icon="arrow"></i></a></figcaption>
+    <img alt="Ảnh xem trước kết quả tách nền">
+   </figure>
+  </div>
+ </section>
+ <footer><i data-icon="shield"></i>Ảnh và mô hình được xử lý trên máy của bạn.<span>3D Gaussian Splatting</span></footer>
+</main>
+<dialog id="help"><div class="row"><h2>Mẹo chụp ảnh</h2><button aria-label="Đóng" class="link" id="closeHelp"><i data-icon="x"></i></button></div><div id="article"></div></dialog>
+<dialog id="confirm"><h2>Dừng dựng mô hình?</h2><p>Tiến trình hiện tại sẽ mất. Ảnh gốc vẫn còn trên máy.</p><div class="row"><button class="btn outline" id="keep">Tiếp tục dựng</button><button class="btn" id="cancel">Dừng dựng</button></div></dialog>
+</body></html>

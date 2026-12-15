@@ -1,0 +1,7 @@
+numpy>=1.26,<3
+opencv-python>=4.10
+Pillow>=10
+python-multipart>=0.0.20
+starlette>=0.47
+uvicorn>=0.30
+onnxruntime>=1.20

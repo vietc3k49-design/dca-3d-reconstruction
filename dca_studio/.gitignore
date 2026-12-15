@@ -1,0 +1,4 @@
+.gpu_deps/
+__pycache__/
+brush_dca/target/
+!brush_dca/crates/lpips/burn_mapped.bin

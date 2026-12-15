@@ -1,5 +1,7 @@
 # DCA 3D Reconstruction — Multi-View SfM, Stochastic DCA Bundle Adjustment & 3D Gaussian Splatting
 
+**[DCA Studio cho Windows](dca_studio/README.md)** dựng 3D từ 2–50 ảnh với COLMAP, Brush + DCA Free và trình xem HTML ngoại tuyến. Xem hướng dẫn cài đặt và kết quả đo chế độ Nhanh, Tiêu chuẩn trên bộ 34 và 36 ảnh.
+
 Hệ thống tái tạo mô hình 3D độ nét cao từ ảnh đa góc nhìn / đa cự ly sử dụng **Quy hoạch DC & Thuật toán DCA (Difference-of-Convex Algorithms)** kết hợp xuyên suốt từ khâu định vị khung camera thưa trên CPU tới tối ưu đốm **3D Gaussian Splatting (`3DGS` / `CUDA GPU-QP2` / `DCA Surface-Splats`)** trên GPU.
 
 > **Lưu trữ nhánh nghiên cứu cũ:** Phiên bản thử nghiệm biến dạng lưới vòng 360° trước đây được lưu riêng tại nhánh [`archive/legacy-mesh-dca`](https://github.com/vietc3k49-design/dca-3d-reconstruction/tree/archive/legacy-mesh-dca). Nhánh `main` hiện tại tập trung trọn vẹn vào pipeline chuẩn hóa **Giai đoạn 0 $\rightarrow$ Giai đoạn 1 $\rightarrow$ Giai đoạn 2**.
