@@ -111,5 +111,7 @@ jobs:
           pattern: junit-*
           path: junit
           merge-multiple: true
+      # Báo đỏ khi có test bị bỏ qua hoặc tệp test không được chạy.
       - run: python3 tests/summary.py junit >> "$GITHUB_STEP_SUMMARY"
-      - run: test "${{ needs.test.result }}" = success && test "${{ needs.static.result }}" = success && test "${{ needs.giao-dien.result }}" = success
+      - if: always()
+        run: test "${{ needs.test.result }}" = success && test "${{ needs.static.result }}" = success && test "${{ needs.giao-dien.result }}" = success

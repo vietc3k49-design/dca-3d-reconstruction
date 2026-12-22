@@ -3,6 +3,7 @@
 Các unit test của DCA Studio nằm cạnh mã nguồn, pytest.ini gom chúng vào cùng lượt chạy.
 """
 import csv
+import math
 
 import pytest
 
@@ -17,6 +18,9 @@ def rule(load):
 def test_rmse(rule):
     view = {"foreground_psnr_db": 20.0}
     assert rule.rmse([view]*5) == pytest.approx(25.5)
+    ratio = (10, 20, 50, 3, 7)  # PSNR = 20 log10(k) thì RMSE = 255 / k
+    views = [{"foreground_psnr_db": 20 * math.log10(k)} for k in ratio]
+    assert rule.rmse(views) == pytest.approx(sum(255 / k for k in ratio) / 5)
     with pytest.raises(ValueError):
         rule.rmse([view]*4)
     with pytest.raises(ValueError):
@@ -27,6 +31,7 @@ def test_can_du_ba_moc_lien_tiep(rule):
     assert rule.check([10.]*5) == (None, 0, False)
     assert rule.check([10.]*7) == (0., 2, False)
     assert rule.check([10.]*8) == (0., 3, True)
+    assert rule.check([10.]*9) == (0., 4, True)
     assert rule.check([10.]*8 + [20.])[1:] == (0, False)
 
 

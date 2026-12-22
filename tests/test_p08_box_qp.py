@@ -5,7 +5,6 @@ import numpy as np
 import pytest
 from scipy.optimize import lsq_linear
 
-pytest.importorskip("torch")
 from gpu_check import DIR, evidence_path, source_hashes
 
 
@@ -14,14 +13,15 @@ def qp(load):
     return load(DIR + "/nvrtc_gpu_qp2.py")
 
 
+@pytest.mark.parametrize("scale", [1., 1e-7])  # 1e-7: đường chéo nhỏ, sát sàn 1e-8 của Hessian
 @pytest.mark.parametrize("size", [13, 26])
-def test_kkt_va_doi_chung_scipy(qp, size, record_property):
+def test_kkt_va_doi_chung_scipy(qp, size, scale, record_property):
     rng = np.random.default_rng(size)
     worst = 0.
     for _ in range(60):
         M = rng.normal(size=(size, size))
-        H = M @ M.T
-        g = rng.normal(size=size) * 10
+        H = scale * M @ M.T
+        g = scale * rng.normal(size=size) * 10
         x = rng.normal(size=size)
         trust = rng.uniform(.05, .5, size)
         lower, upper = np.full(size, -1.), np.full(size, 1.)
@@ -30,16 +30,36 @@ def test_kkt_va_doi_chung_scipy(qp, size, record_property):
         step, kkt, gap = qp.solve_box_qp_cpu_fp64(H, x, g, trust, lower, upper, lam)
         lo, hi = np.maximum(-trust, lower - x), np.minimum(trust, upper - x)
         assert kkt <= 1e-8 and gap < 1e-5
+        A = H + lam * np.diag(np.maximum(np.diag(H), 1e-8))
+        # KKT tính lại từ nghiệm, theo biến d/trust như trong bài. Nghiệm trả về ở float32.
+        d = step.astype(float)
+        weight = trust**2 * np.diag(A)
+        slope = trust * (g + A @ d) / weight.max()
+        at_lo, at_hi = d <= lo + 1e-6*trust, d >= hi - 1e-6*trust
+        slope = np.where(at_lo, np.minimum(slope, 0), np.where(at_hi, np.maximum(slope, 0), slope))
+        own = np.abs(slope).max() / (1 + np.abs(trust * g).max() / weight.max())
+        assert own < 2e-7
         assert np.all(step >= lo - 1e-6) and np.all(step <= hi + 1e-6)
-        A = H + lam * np.diag(np.diag(H))
         L = np.linalg.cholesky(A)
         wide = np.maximum(hi, lo + 1e-12)
-        other = lsq_linear(L.T, -np.linalg.solve(L, g), (lo, wide), tol=1e-14).x
+        reference = lsq_linear(L.T, -np.linalg.solve(L, g), (lo, wide), tol=1e-14)
+        assert reference.success
+        other = reference.x
         model = lambda d: g @ d + d @ A @ d / 2
         assert model(step) <= 0
         assert model(step) == pytest.approx(model(other), rel=1e-5)
-        worst = max(worst, kkt)
-    record_property(f"KKT lớn nhất, {size} biến", f"{worst:.1e}")
+        worst = max(worst, own)
+    record_property(f"KKT tính lại, lớn nhất, {size} biến, tỷ lệ {scale:g}", f"{worst:.1e}")
+
+
+def test_san_duong_cheo(qp):
+    """Đường chéo ở hai phía của sàn 1e-8. Bài toán tách biến nên có nghiệm tính tay."""
+    h, target = np.array([0, 1e-10, 1e-7, 1e-6]), np.array([.1, -.2, .3, -.9])
+    for lam in (.25, 4.):
+        curvature = h + lam * np.maximum(h, 1e-8)
+        step, _, _ = qp.solve_box_qp_cpu_fp64(np.diag(h), np.zeros(4), -curvature * target, np.full(4, .5),
+                                              np.full(4, -1.), np.full(4, 1.), lam)
+        assert step == pytest.approx([.1, -.2, .3, -.5], rel=1e-5)
 
 
 def test_chia_cap_morton(qp):
