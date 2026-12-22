@@ -32,6 +32,8 @@ jobs:
             paths: tests/test_p01_riemann.py tests/test_p03_tang_toc.py tests/test_p07_hamiltonian.py tests/test_p08_box_qp.py tests/test_p09_be_mat.py
           - name: Dựng hình (Bài 04)
             id: dung-hinh
+            # Bản Linux của ipctk 1.6.1 cần AVX-512, máy GitHub không phải lúc nào cũng có.
+            os: windows-latest
             paths: tests/test_p04_dung_hinh.py
           - name: Bundle adjustment C++ (Bài 05, Linux)
             id: cpp-linux
