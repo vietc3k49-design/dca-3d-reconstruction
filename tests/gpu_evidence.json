@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-22",
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "torch": "2.5.1+cu121",
+  "sources": {
+    "nvrtc_gpu_qp2.py": "b3993fb6481ca8fce9da04288c07220422e49f8747650e8efad70e5e3ae15143",
+    "gpu_qp2_kernels.cu": "5e1c540119d3467d4dd0f91dffbb2cec29fbaa47fc5104b774ac79a4d989f1c3"
+  },
+  "result": {
+    "nvrtc_ptx_bytes": 706122,
+    "num_gaussians": 48,
+    "num_groups": 25,
+    "num_pairs_26var": 23,
+    "num_singletons_13var": 2,
+    "max_directional_grad_rel_err_pct": 0.5676,
+    "max_gpu_qp_kkt_residual": 1.098901317186712e-12,
+    "max_cpu_qp_kkt_residual": 1.0989015740710947e-12,
+    "max_cpu_vs_gpu_fp32_step_diff": 0.0,
+    "elapsed_s": 7.04,
+    "all_checks_passed": true
+  }
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "anchors": 0,
+    "method": "ceres",
+    "runs": 5,
+    "seconds": 2.508665100001963,
+    "linear_solver_seconds": 1.1051419999857899,
+    "assembly_and_control_seconds": 1.4096246001136024,
+    "final_cost": 4766.458342459553,
+    "camera_center_rmse_mm_sim3": 0.4710491741692652,
+    "rotation_mean_deg": 0.0449820666835693,
+    "heldout_reprojection_rmse_px": 1.1945713994337557
+  },
+  {
+    "anchors": 0,
+    "method": "numba",
+    "runs": 5,
+    "seconds": 1.4358263000031002,
+    "linear_solver_seconds": 0.3172787000366952,
+    "assembly_and_control_seconds": 1.1280953001696616,
+    "final_cost": 4766.458341239951,
+    "camera_center_rmse_mm_sim3": 0.4710492215820796,
+    "rotation_mean_deg": 0.044982075646667584,
+    "heldout_reprojection_rmse_px": 1.1945723463229267
+  },
+  {
+    "anchors": 0,
+    "method": "cpp",
+    "runs": 5,
+    "seconds": 0.2545462,
+    "linear_solver_seconds": 0.10747940000000004,
+    "assembly_and_control_seconds": 0.14917319999999995,
+    "final_cost": 4766.458341239954,
+    "camera_center_rmse_mm_sim3": 0.4710492215821084,
+    "rotation_mean_deg": 0.044982075699485875,
+    "heldout_reprojection_rmse_px": 1.1945723463229336
+  },
+  {
+    "anchors": 0,
+    "method": "cpp_full",
+    "runs": 5,
+    "seconds": 0.2389357,
+    "linear_solver_seconds": 0.09895240000000004,
+    "assembly_and_control_seconds": 0.13998329999999998,
+    "final_cost": 4766.458341239954,
+    "camera_center_rmse_mm_sim3": 0.4710492394492703,
+    "rotation_mean_deg": 0.044982077633976256,
+    "heldout_reprojection_rmse_px": 1.1945719802692014
+  },
+  {
+    "anchors": 8,
+    "method": "ceres",
+    "runs": 5,
+    "seconds": 1.9336507000261918,
+    "linear_solver_seconds": 0.5926170999300666,
+    "assembly_and_control_seconds": 1.3410336000961252,
+    "final_cost": 4767.008004937736,
+    "camera_center_rmse_mm_sim3": 0.4622080671537149,
+    "rotation_mean_deg": 0.04389487504364291,
+    "heldout_reprojection_rmse_px": 1.1945368196243995
+  },
+  {
+    "anchors": 8,
+    "method": "numba",
+    "runs": 5,
+    "seconds": 1.4372689000156242,
+    "linear_solver_seconds": 0.30913660002988763,
+    "assembly_and_control_seconds": 1.12818130015512,
+    "final_cost": 4767.008003858162,
+    "camera_center_rmse_mm_sim3": 0.4622081229586033,
+    "rotation_mean_deg": 0.04389488432509548,
+    "heldout_reprojection_rmse_px": 1.1945372478929253
+  },
+  {
+    "anchors": 8,
+    "method": "cpp",
+    "runs": 5,
+    "seconds": 0.256024,
+    "linear_solver_seconds": 0.10709949999999994,
+    "assembly_and_control_seconds": 0.14844469999999996,
+    "final_cost": 4767.008003858179,
+    "camera_center_rmse_mm_sim3": 0.46220812295852737,
+    "rotation_mean_deg": 0.04389488436636388,
+    "heldout_reprojection_rmse_px": 1.1945372478929208
+  },
+  {
+    "anchors": 8,
+    "method": "cpp_full",
+    "runs": 5,
+    "seconds": 0.2566558,
+    "linear_solver_seconds": 0.11220449999999998,
+    "assembly_and_control_seconds": 0.1444513,
+    "final_cost": 4767.008003858179,
+    "camera_center_rmse_mm_sim3": 0.46220812295852737,
+    "rotation_mean_deg": 0.04389488436636388,
+    "heldout_reprojection_rmse_px": 1.1945372478929208
+  }
+]

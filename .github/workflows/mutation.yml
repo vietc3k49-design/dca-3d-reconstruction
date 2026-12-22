@@ -1,0 +1,45 @@
+# Cài 21 lỗi vào bản sao của mã nguồn để kiểm tra chính bộ test. Chỉ chạy khi test hoặc mã liên quan thay đổi.
+name: Cài lỗi thử
+
+on:
+  push:
+    paths:
+      - .github/workflows/mutation.yml
+      - pytest.ini
+      - tests/**
+      - '!tests/README.md'
+      - 01_Riemannian_Geometry_Optimization/source_code/paper01_checks.py
+      - colmap_sift/output/reflected_vs_v8/benchmark.py
+      - 05_SIFT_Camera_Pose/source_code/colmap_sift/CPP_Stochastic_DCA/work/cpp_stochastic_dca/**
+      - 06_3DGS_DCA/results/runs/swordsman36_brush_diag_compete_20261212/phaseA/early_stop.py
+      - 07_Hamiltonian_Quantum_Mechanics/source_code/src/model_sdf.py
+      - 08_DCA_Block_Quadratic_Gaussian_Splatting/source_code/runs/lego_gpu_qp2_paper2/**
+      - 09_3D_Surface_Reconstruction_DCA/source_code/runs/stage3_dca_surface_refiner/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mutation-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  OMP_NUM_THREADS: 1
+  OPENBLAS_NUM_THREADS: 1
+  PYTHONUTF8: 1
+
+jobs:
+  mutation:
+    name: 21 lỗi cài thử
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: tests/requirements*.txt
+      - run: pip install -r tests/requirements.txt -r tests/requirements-torch.txt
+      - run: python tests/mutation.py >> "$GITHUB_STEP_SUMMARY"

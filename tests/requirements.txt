@@ -1,0 +1,16 @@
+# Cùng phiên bản với reconstruction_dca_3d/code/requirements-reconstruction.txt (Python 3.12).
+numpy==2.5.4
+scipy==1.18.1
+Pillow==13.0.0
+matplotlib==3.11.2
+opencv-python-headless==4.10.0.84
+ipctk==1.6.1
+libigl==2.6.3
+starlette==1.11.2
+httpx==0.29.0
+python-multipart==0.0.37
+uvicorn==0.58.0
+pytest==9.2.0
+pytest-timeout==2.4.0
+pytest-xdist==3.9.0
+ruff==0.17.8
