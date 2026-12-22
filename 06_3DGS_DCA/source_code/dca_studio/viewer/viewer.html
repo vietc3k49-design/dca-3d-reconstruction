@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>DCA Studio · Mô hình 3D</title>
+<style>
+  *{box-sizing:border-box}
+  :root{font-family:"Segoe UI",system-ui,sans-serif;font-size:13px;color:#153f37;
+    --paper:#f8f8f4;--card:rgba(255,255,253,.94);--line:#163c3224;--muted:#566c63;
+    --accent:#105849;--active:#e0f1e8;--shadow:0 3px 14px #20382e0d,0 1px 3px #20382e06}
+  body.dark{--paper:#101916;--card:rgba(26,42,38,.94);--line:#ffffff27;--muted:#b6c9c2;
+    --accent:#b5efd9;--active:#305345;color:#e9fff7}
+  body{margin:0;isolation:isolate;overflow:hidden;background:var(--paper)}
+  canvas{display:block;width:100vw;height:100vh;height:100dvh;cursor:grab;touch-action:none}
+  canvas:active{cursor:grabbing}
+  svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;width:19px;height:19px;flex:none}
+  button{margin:0;appearance:none;display:flex;align-items:center;justify-content:center;gap:7px;color:inherit;
+    background:transparent;border:0;min-width:36px;height:36px;border-radius:9px;padding:0 8px;
+    cursor:pointer;font:inherit;font-weight:600;white-space:nowrap}
+  button:hover,button[aria-pressed=true]{background:var(--active);color:var(--accent)}
+  button:focus-visible,canvas:focus-visible{outline:2px solid #268a73;outline-offset:-2px}
+  button:disabled{opacity:.4;cursor:default}
+  #spin[aria-pressed=true]{background:#115646;color:#f2fff8}
+  #spin[aria-pressed=true] .play,#spin[aria-pressed=false] .pause{display:none}
+  .bar{display:flex;align-items:center;gap:2px;background:var(--card);border:1px solid var(--line);
+    box-shadow:var(--shadow);border-radius:14px;padding:4px;backdrop-filter:blur(14px)}
+  .top,.bottom{position:fixed;pointer-events:none;left:16px;right:16px;display:flex;align-items:center;gap:10px}
+  .top{top:max(env(safe-area-inset-top),16px);justify-content:space-between}
+  .bar{pointer-events:auto}
+  .mark{padding:8px 12px;gap:10px;pointer-events:none}
+  .mark svg{width:25px;height:25px;color:var(--accent)}
+  .mark b{font-size:13px;letter-spacing:-.3px;line-height:1.1}
+  .mark small{display:block;color:var(--muted);font-weight:500;font-size:11px}
+  .bottom{bottom:max(env(safe-area-inset-bottom),15px);justify-content:center;flex-direction:column}
+  .hint{color:var(--muted);font-size:12px;margin:0;background:var(--paper);padding:4px 9px;border-radius:7px}
+  #angle,#zoom{font-variant-numeric:tabular-nums;font-size:12px;text-align:center;font-weight:650}
+  #angle{min-width:72px}#zoom{min-width:42px}
+  .divider{width:1px;height:19px;margin:0 4px;background:var(--line)}
+  #status{position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(88%,400px);
+    background:var(--card);color:var(--muted);text-align:center;padding:16px;border-radius:14px;
+    box-shadow:var(--shadow);border:1px solid var(--line);font-size:14px;line-height:1.45}
+  .touch{display:none}
+  @media(pointer:coarse){.touch{display:inline}.mouse{display:none}}
+  @media(max-width:570px),(max-height:440px){
+    .top,.bottom{left:8px;right:8px}.top{top:8px}.bottom{bottom:8px}.label,.hint{display:none}
+    .mark{padding:7px}.mark svg{display:none}button{min-width:34px;height:34px;padding:0 6px}
+    .bar{gap:0}.divider{margin:0 2px}#zoom{min-width:37px}
+  }
+  @media(max-width:325px){.mark{display:none}.top{justify-content:center}button{min-width:30px;padding:0 4px}}
+</style>
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="Mô hình 3D. Kéo để xoay, cuộn để thu phóng, kéo chuột phải để di chuyển. Dùng mũi tên trái và phải để đổi góc. Nhấn R để đặt lại."></canvas>
+<div class="top">
+  <div class="bar mark">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zm-9 5 9 5 9-5m-9 5v10M7.5 4.5l9 5v5"/></svg>
+    <div><b>DCA Studio</b><small id="stats"></small></div>
+  </div>
+  <nav class="bar" aria-label="Góc chụp">
+    <button id="prev" title="Góc trước" aria-label="Góc trước"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
+    <span id="angle" aria-live="polite">Góc chụp</span>
+    <button id="next" title="Góc tiếp theo" aria-label="Góc tiếp theo"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button>
+  </nav>
+</div>
+<div class="bottom">
+  <div class="bar" role="group" aria-label="Điều khiển mô hình">
+    <button id="spin" aria-pressed="false" aria-label="Tự xoay" title="Tự xoay">
+      <svg viewBox="0 0 24 24"><path class="play" d="M7 4v16l13-8Z" fill="currentColor"/><path class="pause" d="M9 6v12m6-12v12" stroke-width="3.5"/></svg>
+      <span class="label">Tự xoay</span>
+    </button>
+    <div class="divider"></div>
+    <button id="out" title="Thu nhỏ" aria-label="Thu nhỏ"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <span id="zoom">100%</span>
+    <button id="in" title="Phóng to" aria-label="Phóng to"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+    <button id="reset" title="Đặt lại góc nhìn" aria-label="Đặt lại góc nhìn"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/><circle cx="12" cy="12" r="3"/></svg></button>
+    <div class="divider"></div>
+    <button id="points" title="Hiển thị đám mây điểm" aria-label="Hiển thị đám mây điểm" aria-pressed="false">
+      <svg viewBox="0 0 24 24" style="stroke-width:3.5"><path d="M5 6h.01M12 6h.01M19 6h.01M8.5 12h.01M15.5 12h.01M5 18h.01M12 18h.01M19 18h.01"/></svg>
+      <span class="label">Đám mây điểm</span>
+    </button>
+    <button id="paper" title="Nền tối" aria-label="Nền tối" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17Z" fill="currentColor"/></svg>
+    </button>
+  </div>
+  <p class="hint"><span class="mouse">Kéo để xoay · Cuộn để thu phóng · Kéo chuột phải để di chuyển</span><span class="touch">Kéo để xoay · Dùng hai ngón để thu phóng và di chuyển</span></p>
+</div>
+<div id="status" role="status">Đang mở mô hình 3D…</div>
+<script>
+/*SCENE*/
+/*RENDERER*/
+</script>
+</body>
+</html>
